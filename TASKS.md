@@ -12,7 +12,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 ---
 
-## Phase 1 — Runtime Skeleton (Progress: 50% — 2/4 completed)
+## Phase 1 — Runtime Skeleton (Progress: 75% — 3/4 completed)
 
 > Depends on: nothing. Unblocks: every later phase.
 > Merge order: P1-1 through P1-4 can be opened in parallel; they touch separate files.
@@ -21,7 +21,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 |------|--------|--------|--------|
 | P1-1 · Settings (`config.py`), JSON structured logging, and `get_llm()` / `get_embedding_model()` factory (8 providers) | `feature/backend-config-logging` | N1, N2 | Completed ✅ |
 | P1-2 · FastAPI app factory, lifespan, `/health`, `/health/ready` with per-service status, and `X-Request-ID` middleware | `feature/backend-health-request-id` | N1, N5 | Completed ✅ |
-| P1-3 · Offline pytest harness: `conftest.py`, fake LLM provider, in-memory vector store, fakeredis, SQLite fixture | `feature/test-harness-offline` | N1, N4 | Pending ❌ |
+| P1-3 · Offline pytest harness: `conftest.py`, fake LLM provider, in-memory vector store, fakeredis, SQLite fixture | `feature/test-harness-offline` | N1, N4 | Completed ✅ |
 | P1-4 · `Makefile` targets (`setup`, `demo`, `ingest`, `backend`, `frontend`, `test`, `eval`) and `.env.example` with every variable | `feature/makefile-env-example` | N1, N4 | Pending ❌ |
 
 ---

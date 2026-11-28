@@ -2,22 +2,12 @@
 
 import uuid
 
-import pytest
-from starlette.testclient import TestClient
-
 from backend.app.main import create_app
 
 
-@pytest.fixture
-def client():
-    app = create_app()
-    with TestClient(app) as test_client:
-        yield test_client
-
-
-def test_middleware_generates_fresh_ids_when_missing(client):
+def test_middleware_generates_fresh_ids_when_missing(test_client):
     """Verify middleware assigns new UUIDs for X-Request-ID and X-Trace-Id when omitted."""
-    response = client.get("/health")
+    response = test_client.get("/health")
     assert response.status_code == 200
 
     req_id = response.headers.get("x-request-id")
@@ -31,7 +21,7 @@ def test_middleware_generates_fresh_ids_when_missing(client):
     uuid.UUID(trace_id)
 
 
-def test_middleware_preserves_incoming_ids(client):
+def test_middleware_preserves_incoming_ids(test_client):
     """Verify middleware respects client-provided request and trace IDs."""
     custom_req_id = "req-custom-client-12345"
     custom_trace_id = "trace-custom-distributed-67890"
@@ -40,7 +30,7 @@ def test_middleware_preserves_incoming_ids(client):
         "X-Request-ID": custom_req_id,
         "X-Trace-Id": custom_trace_id,
     }
-    response = client.get("/health", headers=headers)
+    response = test_client.get("/health", headers=headers)
     assert response.status_code == 200
 
     assert response.headers.get("x-request-id") == custom_req_id

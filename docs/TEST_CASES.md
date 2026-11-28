@@ -24,3 +24,11 @@
 | TC-MID-001 | `backend.app.middleware` | RequestContextMiddleware generates UUID4 X-Request-ID and X-Trace-Id | PASSED | 2026-11-28 |
 | TC-MID-002 | `backend.app.middleware` | RequestContextMiddleware preserves incoming client-supplied IDs | PASSED | 2026-11-28 |
 | TC-APP-001 | `backend.app.main` | Application factory `create_app()` configures CORS, routes, and OpenAPI | PASSED | 2026-11-28 |
+| TC-HARN-001 | `tests.conftest` | Autouse offline_env fixture strictly enforces offline mock configuration | PASSED | 2026-11-28 |
+| TC-HARN-002 | `tests.conftest` | fake_llm fixture executes offline and returns valid message objects | PASSED | 2026-11-28 |
+| TC-HARN-003 | `tests.conftest` | fake_embeddings fixture generates normalized 1536-dimensional vectors | PASSED | 2026-11-28 |
+| TC-HARN-004 | `tests.conftest` | in_memory_vector_store fixture indexes vectors and runs cosine search | PASSED | 2026-11-28 |
+| TC-HARN-005 | `tests.conftest` | fake_redis fixture executes sync get/set/incr without external daemon | PASSED | 2026-11-28 |
+| TC-HARN-006 | `tests.conftest` | fake_async_redis fixture executes async operations cleanly | PASSED | 2026-11-28 |
+| TC-HARN-007 | `tests.conftest` | sqlite_session fixture provides isolated in-memory transactional database | PASSED | 2026-11-28 |
+| TC-HARN-008 | `tests.conftest` | mock_mcp_broker fixture provides offline adapters for CRM, Cal, Web, Email | PASSED | 2026-11-28 |
