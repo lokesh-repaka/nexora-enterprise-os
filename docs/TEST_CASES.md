@@ -83,3 +83,7 @@
 | TC-AUD-003 | `backend.app.middleware.audit` | State-changing POST, PUT, DELETE requests immutable persistence to ExecutionAuditLog with trace_id (N5) | PASSED | 2026-11-28 |
 | TC-AUD-004 | `backend.app.middleware.audit` | Authenticated actor resolution from JWT token claims into audit record agent_name | PASSED | 2026-11-28 |
 | TC-AUD-005 | `backend.app.main` | Middleware stack order lock: RequestContextMiddleware (outermost) -> RateLimitMiddleware -> AuditMiddleware (innermost) | PASSED | 2026-11-28 |
+| TC-API-001 | `docs/API_CONTRACT.md` | Verification of API contract document presence, structure, and comprehensive completeness | PASSED | 2026-11-28 |
+| TC-API-002 | `docs/API_CONTRACT.md` | Coverage of all eight core platform API groups across operational and devops modes | PASSED | 2026-11-28 |
+| TC-API-003 | `docs/API_CONTRACT.md` | Explicit endpoint, HTTP method, and path parameter specifications | PASSED | 2026-11-28 |
+| TC-API-004 | `docs/API_CONTRACT.md` | Documentation of four-tier RBAC matrix, standard middleware headers, and HTTP status codes | PASSED | 2026-11-28 |

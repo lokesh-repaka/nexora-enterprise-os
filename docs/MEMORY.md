@@ -4,8 +4,8 @@
 - **Phase 1 — Runtime Skeleton:** 100% (4 of 4 tasks completed: P1-1, P1-2, P1-3, P1-4)
 - **Phase 2 — Persistence and Domain Data:** 100% (4 of 4 tasks completed: P2-1, P2-2, P2-3, P2-4)
 - **Phase 3 — Identity and Request Guards:** 100% (4 of 4 tasks completed: P3-1, P3-2, P3-3, P3-4)
-- **Phase 4 — Browse API and Core Contracts:** 0% (0 of 3 tasks completed)
-- **Overall Platform Progress:** 12 / 44 tasks completed (~27.3%)
+- **Phase 4 — Browse API and Core Contracts:** 33.3% (1 of 3 tasks completed: P4-1)
+- **Overall Platform Progress:** 13 / 44 tasks completed (~29.5%)
 
 ### Honest Status
 - **Implemented:**
@@ -21,12 +21,13 @@
   - P3-2: Demo auth routes (`POST /auth/login`, `POST /auth/refresh`, `GET /auth/me` with `/api/v1/auth/` aliases) in `backend/app/api/auth.py`: JSON and `x-www-form-urlencoded` OpenAPI form support, credential validation against `DEMO_USERS`, refresh token validation, and current user identity resolution.
   - P3-3: Redis token-bucket rate limiter middleware (`RateLimitMiddleware`) and core engine (`TokenBucketRateLimiter`, `backend/app/core/redis.py`) proving N6: per-operator and per-client token buckets, replenishment fill rate ($C / 60$), HTTP 429 Too Many Requests enforcement, and standard `X-RateLimit-*` / `Retry-After` headers.
   - P3-4: Audit middleware (`AuditMiddleware`, `backend/app/middleware/audit.py`) and middleware order lock in `main.py` proving N5: logs every state-changing request (POST, PUT, PATCH, DELETE) to append-only `ExecutionAuditLog`, sanitizes sensitive credentials, and guarantees `X-Request-ID` and `X-Trace-Id` propagation even through 429 rate limit responses.
+  - P4-1: Comprehensive `docs/API_CONTRACT.md` detailing full route and schema specifications across all 8 platform groups, RBAC hierarchy matrix, standard RFC error envelope, SSE events, and header contracts (unblocks frontend Phase 12).
 - **Validated Locally:**
-  - 110 unit and API integration tests passing in 4.75s with 93% overall code coverage (`pytest tests/ --cov=backend/app --cov=database`).
-  - Linters clean (`ruff check backend database tests`, `ruff format --check backend database tests`, `mypy backend database tests` with 0 issues in 59 source files).
+  - 114 unit and API integration tests passing in 11.27s with 93% overall code coverage (`pytest tests/ --cov=backend/app --cov=database`).
+  - Linters clean (`ruff check backend database tests`, `ruff format --check backend database tests`, `mypy backend database tests` with 0 issues in 60 source files).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 4 Task P4-1: `docs/API_CONTRACT.md` — full route and schema specification for all API groups on branch `feature/api-contract-docs`.
+  - Phase 4 Task P4-2: Account and contact browse endpoints (`GET /api/v1/accounts`, `/{id}`, `/contacts`) on branch `feature/api-browse-accounts`.
