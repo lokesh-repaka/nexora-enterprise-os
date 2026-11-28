@@ -3,8 +3,9 @@
 ### Phase Progress
 - **Phase 1 — Runtime Skeleton:** 100% (4 of 4 tasks completed: P1-1, P1-2, P1-3, P1-4)
 - **Phase 2 — Persistence and Domain Data:** 100% (4 of 4 tasks completed: P2-1, P2-2, P2-3, P2-4)
-- **Phase 3 — Identity and Request Guards:** 75% (3 of 4 tasks completed: P3-1, P3-2, P3-3)
-- **Overall Platform Progress:** 11 / 44 tasks completed (~25.0%)
+- **Phase 3 — Identity and Request Guards:** 100% (4 of 4 tasks completed: P3-1, P3-2, P3-3, P3-4)
+- **Phase 4 — Browse API and Core Contracts:** 0% (0 of 3 tasks completed)
+- **Overall Platform Progress:** 12 / 44 tasks completed (~27.3%)
 
 ### Honest Status
 - **Implemented:**
@@ -19,12 +20,13 @@
   - P3-1: JWT authentication and 4-role RBAC security module (`backend/app/core/security.py`): direct bcrypt password hashing, cryptographically signed JWT access and refresh token lifecycle, `get_current_user` FastAPI dependency, role hierarchy matrix (`admin` > `operator`/`sdr` > `viewer`), and deterministic `require_role` route guards. Proves F20 approval gate isolation (operator/admin can approve, SDR gets 403 Forbidden).
   - P3-2: Demo auth routes (`POST /auth/login`, `POST /auth/refresh`, `GET /auth/me` with `/api/v1/auth/` aliases) in `backend/app/api/auth.py`: JSON and `x-www-form-urlencoded` OpenAPI form support, credential validation against `DEMO_USERS`, refresh token validation, and current user identity resolution.
   - P3-3: Redis token-bucket rate limiter middleware (`RateLimitMiddleware`) and core engine (`TokenBucketRateLimiter`, `backend/app/core/redis.py`) proving N6: per-operator and per-client token buckets, replenishment fill rate ($C / 60$), HTTP 429 Too Many Requests enforcement, and standard `X-RateLimit-*` / `Retry-After` headers.
+  - P3-4: Audit middleware (`AuditMiddleware`, `backend/app/middleware/audit.py`) and middleware order lock in `main.py` proving N5: logs every state-changing request (POST, PUT, PATCH, DELETE) to append-only `ExecutionAuditLog`, sanitizes sensitive credentials, and guarantees `X-Request-ID` and `X-Trace-Id` propagation even through 429 rate limit responses.
 - **Validated Locally:**
-  - 104 unit and API integration tests passing in 4.15s with 93% overall code coverage (`pytest tests/ --cov=backend/app --cov=database`).
-  - Linters clean (`ruff check backend database tests`, `ruff format --check backend database tests`, `mypy backend database tests` with 0 issues in 57 source files).
+  - 110 unit and API integration tests passing in 4.75s with 93% overall code coverage (`pytest tests/ --cov=backend/app --cov=database`).
+  - Linters clean (`ruff check backend database tests`, `ruff format --check backend database tests`, `mypy backend database tests` with 0 issues in 59 source files).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 3 Task P3-4: Audit middleware (log every state-changing request) and middleware order lock on branch `feature/audit-middleware`.
+  - Phase 4 Task P4-1: `docs/API_CONTRACT.md` — full route and schema specification for all API groups on branch `feature/api-contract-docs`.
