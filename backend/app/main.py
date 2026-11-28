@@ -10,6 +10,7 @@ from backend.app.api.auth import router as auth_router
 from backend.app.api.health import router as health_router
 from backend.app.core.config import get_settings
 from backend.app.core.logging import get_logger, setup_logging
+from backend.app.middleware.audit import AuditMiddleware
 from backend.app.middleware.rate_limit import RateLimitMiddleware
 from backend.app.middleware.request_context import RequestContextMiddleware
 
@@ -45,7 +46,17 @@ def create_app() -> FastAPI:
         openapi_url="/openapi.json",
     )
 
-    # CORS configuration
+    # Canonical locked middleware stack (executed in reverse of addition):
+    # 1. Audit middleware (innermost, intercepts state-changing requests and records execution)
+    app.add_middleware(AuditMiddleware)
+
+    # 2. Rate limit middleware for Redis token-bucket throttling (N6)
+    app.add_middleware(RateLimitMiddleware)
+
+    # 3. Request context middleware for X-Request-ID and X-Trace-Id propagation (N5)
+    app.add_middleware(RequestContextMiddleware)
+
+    # 4. CORS configuration (outermost, handles cross-origin preflight)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.CORS_ORIGINS,
@@ -53,12 +64,6 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-
-    # Rate limit middleware for Redis token-bucket throttling (N6)
-    app.add_middleware(RateLimitMiddleware)
-
-    # Request context middleware for X-Request-ID and X-Trace-Id propagation (N5)
-    app.add_middleware(RequestContextMiddleware)
 
     # Mount unprefixed health routes (/health, /health/ready)
     app.include_router(health_router)

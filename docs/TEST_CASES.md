@@ -78,3 +78,8 @@
 | TC-RATE-003 | `backend.app.core.redis` | Multi-client and multi-operator isolated token bucket boundaries | PASSED | 2026-11-28 |
 | TC-RATE-004 | `backend.app.middleware.rate_limit` | Health routes and OpenAPI documentation rate limiting exemption | PASSED | 2026-11-28 |
 | TC-RATE-005 | `backend.app.middleware.rate_limit` | RateLimitMiddleware HTTP 429 Too Many Requests enforcement with Retry-After and X-RateLimit headers (N6) | PASSED | 2026-11-28 |
+| TC-AUD-001 | `backend.app.middleware.audit` | Sensitive credential, token, and secret sanitization across audit request payloads | PASSED | 2026-11-28 |
+| TC-AUD-002 | `backend.app.middleware.audit` | Read-only GET requests and health endpoints zero-audit invariant | PASSED | 2026-11-28 |
+| TC-AUD-003 | `backend.app.middleware.audit` | State-changing POST, PUT, DELETE requests immutable persistence to ExecutionAuditLog with trace_id (N5) | PASSED | 2026-11-28 |
+| TC-AUD-004 | `backend.app.middleware.audit` | Authenticated actor resolution from JWT token claims into audit record agent_name | PASSED | 2026-11-28 |
+| TC-AUD-005 | `backend.app.main` | Middleware stack order lock: RequestContextMiddleware (outermost) -> RateLimitMiddleware -> AuditMiddleware (innermost) | PASSED | 2026-11-28 |
