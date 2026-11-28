@@ -32,3 +32,9 @@
 | TC-HARN-006 | `tests.conftest` | fake_async_redis fixture executes async operations cleanly | PASSED | 2026-11-28 |
 | TC-HARN-007 | `tests.conftest` | sqlite_session fixture provides isolated in-memory transactional database | PASSED | 2026-11-28 |
 | TC-HARN-008 | `tests.conftest` | mock_mcp_broker fixture provides offline adapters for CRM, Cal, Web, Email | PASSED | 2026-11-28 |
+| TC-MAKE-001 | `Makefile` | Makefile exists at repository root | PASSED | 2026-11-28 |
+| TC-MAKE-002 | `Makefile` | Required targets declared: setup, demo, ingest, backend, frontend, test, eval, lint, format, clean | PASSED | 2026-11-28 |
+| TC-MAKE-003 | `Makefile` | Dry run make -n succeeds for all targets with valid syntax and recipes | PASSED | 2026-11-28 |
+| TC-MAKE-004 | `.env.example` | .env.example exists and documents every field declared in Settings | PASSED | 2026-11-28 |
+| TC-MAKE-005 | `backend.app.core.config` | Settings instantiates cleanly from .env.example with correct Decimal types | PASSED | 2026-11-28 |
+| TC-MAKE-006 | `.env.example` | Provider API keys and sensitive tokens are empty in template | PASSED | 2026-11-28 |
