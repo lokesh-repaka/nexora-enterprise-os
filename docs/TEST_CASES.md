@@ -49,3 +49,7 @@
 | TC-MOD-009 | `backend.app.core.db` | AsyncEngine singleton retrieval via get_engine() | PASSED | 2026-11-28 |
 | TC-MOD-010 | `backend.app.core.db` | async_sessionmaker singleton retrieval via get_sessionmaker() | PASSED | 2026-11-28 |
 | TC-MOD-011 | `backend.app.core.db` | get_async_session FastAPI dependency and init_db table initialization | PASSED | 2026-11-28 |
+| TC-DB-001 | `database/schema.sql` | Canonical PostgreSQL 16 schema declaring all 8 domain tables, indexes, and extensions | PASSED | 2026-11-28 |
+| TC-DB-002 | `database/rls_policies.sql` | Supabase RLS policies coverage across 4 roles (admin, operator, sdr, viewer) | PASSED | 2026-11-28 |
+| TC-DB-003 | `database/rls_policies.sql` | Append-only invariant verification on execution_audit_logs (zero update/delete policies) | PASSED | 2026-11-28 |
+| TC-DB-004 | `database/migrations` | Alembic async migration lifecycle: upgrade head, table inspection, downgrade base | PASSED | 2026-11-28 |
