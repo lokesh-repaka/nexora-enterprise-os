@@ -53,3 +53,8 @@
 | TC-DB-002 | `database/rls_policies.sql` | Supabase RLS policies coverage across 4 roles (admin, operator, sdr, viewer) | PASSED | 2026-11-28 |
 | TC-DB-003 | `database/rls_policies.sql` | Append-only invariant verification on execution_audit_logs (zero update/delete policies) | PASSED | 2026-11-28 |
 | TC-DB-004 | `database/migrations` | Alembic async migration lifecycle: upgrade head, table inspection, downgrade base | PASSED | 2026-11-28 |
+| TC-REPO-001 | `backend.app.repositories.account` | AccountRepository and ContactRepository async CRUD, domain lookups, and primary contact queries | PASSED | 2026-11-28 |
+| TC-REPO-002 | `backend.app.repositories.workflow` | WorkflowSessionRepository and InboundInquiryRepository lifecycle and status updates | PASSED | 2026-11-28 |
+| TC-REPO-003 | `backend.app.repositories.approval` | HitlApprovalQueueRepository pending item listings, resolution, and Decimal deal values | PASSED | 2026-11-28 |
+| TC-REPO-004 | `backend.app.repositories.audit` | ExecutionAuditLogRepository append-only invariant, trace_id lookups, and exclusion of update/delete | PASSED | 2026-11-28 |
+| TC-REPO-005 | `backend.app.repositories.knowledge` | KnowledgeDocumentRepository and KnowledgeChunkRepository hash lookups and section citations | PASSED | 2026-11-28 |

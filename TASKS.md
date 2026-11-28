@@ -26,7 +26,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 ---
 
-## Phase 2 — Persistence and Domain Data (Progress: 50% — 2/4 completed)
+## Phase 2 — Persistence and Domain Data (Progress: 75% — 3/4 completed)
 
 > Depends on: P1-1. Unblocks: Phases 3, 4, 5, 7, and 8.
 > Merge order: P2-1 first. P2-2 and P2-3 in parallel after it. P2-4 after P2-3.
@@ -35,7 +35,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 |------|--------|-------|--------|--------|
 | P2-1 · SQLAlchemy 2.0 async models: `WorkflowSession`, `InboundInquiry`, `HitlApprovalQueue`, `ExecutionAuditLog`, `Account`, `Contact`, `KnowledgeDocument`, `KnowledgeChunk` | `feature/sqlalchemy-models` | P1-1 | — | Completed ✅ |
 | P2-2 · DB schema migrations (Alembic or plain SQL), `schema.sql`, and Supabase RLS policies (`database/rls_policies.sql`) | `feature/db-schema-rls` | P2-1 | — | Completed ✅ |
-| P2-3 · Repository layer: async CRUD for all entities; SQLAlchemy sessions never leak into agents | `feature/repository-layer` | P2-1 | — | Pending ❌ |
+| P2-3 · Repository layer: async CRUD for all entities; SQLAlchemy sessions never leak into agents | `feature/repository-layer` | P2-1 | — | Completed ✅ |
 | P2-4 · Sample data seed: load `accounts.json`, `contacts.json`, `org_facts.json`; validate seed counts in a test | `feature/sample-data-bootstrap` | P2-3 | F5 | Pending ❌ |
 
 ---
