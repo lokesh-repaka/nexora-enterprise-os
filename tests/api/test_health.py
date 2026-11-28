@@ -1,22 +1,9 @@
 """API integration tests for /health and /health/ready endpoints (N1, N5)."""
 
-import pytest
-from starlette.testclient import TestClient
 
-from backend.app.main import create_app
-
-
-@pytest.fixture
-def client():
-    """Create test client for FastAPI application."""
-    app = create_app()
-    with TestClient(app) as test_client:
-        yield test_client
-
-
-def test_health_liveness(client):
+def test_health_liveness(test_client):
     """Verify /health returns 200 OK and valid service metadata."""
-    response = client.get("/health")
+    response = test_client.get("/health")
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "ok"
@@ -31,9 +18,9 @@ def test_health_liveness(client):
     assert len(response.headers["x-trace-id"]) > 0
 
 
-def test_health_readiness_healthy(client):
+def test_health_readiness_healthy(test_client):
     """Verify /health/ready reports per-service status (db, vector, redis, llm)."""
-    response = client.get("/health/ready")
+    response = test_client.get("/health/ready")
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "ready"
@@ -50,7 +37,7 @@ def test_health_readiness_healthy(client):
     assert services["llm_provider"]["status"] in {"ready", "healthy"}
 
 
-def test_health_readiness_degraded_status(monkeypatch, client):
+def test_health_readiness_degraded_status(monkeypatch, test_client):
     """Verify failing integration marks readiness as 'degraded' rather than 500 error."""
     from backend.app.api import health
 
@@ -61,7 +48,7 @@ def test_health_readiness_degraded_status(monkeypatch, client):
         lambda: {"status": "degraded", "error": "simulated connection timeout"},
     )
 
-    response = client.get("/health/ready")
+    response = test_client.get("/health/ready")
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "degraded"

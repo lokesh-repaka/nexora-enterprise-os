@@ -2,7 +2,7 @@
 
 You have access to the project's authoritative documentation: `TASKS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/rules/`, and architecture specifications in `docs/` (`HLD_*.md`, `LLD_*.md`, `PRD_*.md`, `BRD_*.md`, `FRD_*.md`).
 
-**Current Status:** Next task to execute is **P1-3** (`Offline pytest harness: conftest.py, fake LLM provider, in-memory vector store, fakeredis, SQLite fixture` on branch `feature/test-harness-offline`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
+**Current Status:** Next task to execute is **P1-4** (`Makefile targets (setup, demo, ingest, backend, frontend, test, eval) and .env.example with every variable` on branch `feature/makefile-env-example`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
 
 ---
 
