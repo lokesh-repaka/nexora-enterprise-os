@@ -38,3 +38,14 @@
 | TC-MAKE-004 | `.env.example` | .env.example exists and documents every field declared in Settings | PASSED | 2026-11-28 |
 | TC-MAKE-005 | `backend.app.core.config` | Settings instantiates cleanly from .env.example with correct Decimal types | PASSED | 2026-11-28 |
 | TC-MAKE-006 | `.env.example` | Provider API keys and sensitive tokens are empty in template | PASSED | 2026-11-28 |
+| TC-MOD-001 | `backend.app.models` | Table metadata registration for all 8 domain models on Base.metadata | PASSED | 2026-11-28 |
+| TC-MOD-002 | `backend.app.models.account` | Account and Contact lifecycle, UUID generation, and relationships | PASSED | 2026-11-28 |
+| TC-MOD-003 | `backend.app.models.account` | Account domain uniqueness constraint enforcement | PASSED | 2026-11-28 |
+| TC-MOD-004 | `backend.app.models.workflow` | WorkflowSession and InboundInquiry persistence and foreign key links | PASSED | 2026-11-28 |
+| TC-MOD-005 | `backend.app.models.approval` | HitlApprovalQueue strict Decimal monetary precision (Numeric(12,2)) | PASSED | 2026-11-28 |
+| TC-MOD-006 | `backend.app.models.approval` | Anti-replay task_id uniqueness enforcement on HitlApprovalQueue | PASSED | 2026-11-28 |
+| TC-MOD-007 | `backend.app.models.audit` | ExecutionAuditLog append-only logging, trace_id, and autoincrement ID | PASSED | 2026-11-28 |
+| TC-MOD-008 | `backend.app.models.knowledge` | KnowledgeDocument and KnowledgeChunk indexing and cascading delete | PASSED | 2026-11-28 |
+| TC-MOD-009 | `backend.app.core.db` | AsyncEngine singleton retrieval via get_engine() | PASSED | 2026-11-28 |
+| TC-MOD-010 | `backend.app.core.db` | async_sessionmaker singleton retrieval via get_sessionmaker() | PASSED | 2026-11-28 |
+| TC-MOD-011 | `backend.app.core.db` | get_async_session FastAPI dependency and init_db table initialization | PASSED | 2026-11-28 |

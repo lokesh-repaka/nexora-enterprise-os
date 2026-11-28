@@ -2,7 +2,7 @@
 
 You have access to the project's authoritative documentation: `TASKS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/rules/`, and architecture specifications in `docs/` (`HLD_*.md`, `LLD_*.md`, `PRD_*.md`, `BRD_*.md`, `FRD_*.md`).
 
-**Current Status:** Next task to execute is **P2-1** (`SQLAlchemy 2.0 async models: WorkflowSession, InboundInquiry, HitlApprovalQueue, ExecutionAuditLog, Account, Contact, KnowledgeDocument, KnowledgeChunk` on branch `feature/sqlalchemy-models`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
+**Current Status:** Next task to execute is **P2-2** (`DB schema migrations (Alembic or plain SQL), schema.sql, and Supabase RLS policies (database/rls_policies.sql)` on branch `feature/db-schema-rls`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
 
 ---
 
