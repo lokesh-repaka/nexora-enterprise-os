@@ -18,6 +18,7 @@ from backend.app.core.llm import (
     get_llm,
 )
 from backend.app.main import create_app
+from backend.app.models.base import Base
 from tests.mocks.mock_mcp_broker import get_mock_mcp_broker
 from tests.mocks.mock_vector_store import InMemoryVectorStore
 
@@ -76,10 +77,16 @@ async def fake_async_redis() -> AsyncGenerator[fakeredis.aioredis.FakeRedis, Non
 async def sqlite_session() -> AsyncGenerator[AsyncSession, None]:
     """Provide isolated in-memory SQLite async database session with automatic teardown."""
     engine = create_async_engine("sqlite+aiosqlite:///:memory:", echo=False)
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+
     session_factory = async_sessionmaker(bind=engine, expire_on_commit=False)
 
     async with session_factory() as session:
         yield session
+
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.drop_all)
 
     await engine.dispose()
 
