@@ -1,0 +1,322 @@
+[
+  {
+    "domain": "acme-corp.com",
+    "company_name": "Acme Corporation",
+    "industry": "Manufacturing & Supply Chain",
+    "headcount_range": "1001-5000",
+    "headquarters": "Chicago, IL",
+    "tier": "TIER_1_ENTERPRISE",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 2012,
+      "annual_revenue": "$120M",
+      "crm_status": "Existing Customer",
+      "deal_history": ["2023 Enterprise Expansion - $60k", "2024 Renewal - $75k"],
+      "tech_stack": ["Salesforce", "Okta", "SAP ERP", "Workday"]
+    }
+  },
+  {
+    "domain": "apex-fintech.io",
+    "company_name": "Apex Financial Technologies",
+    "industry": "Financial Services",
+    "headcount_range": "501-1000",
+    "headquarters": "New York, NY",
+    "tier": "TIER_1_ENTERPRISE",
+    "assigned_ae_id": "ae-elena-rostova",
+    "account_dossier": {
+      "founded": 2017,
+      "annual_revenue": "$85M",
+      "crm_status": "Active Opportunity",
+      "deal_history": ["2025 Q1 Pilot Proposal - $45k"],
+      "tech_stack": ["HubSpot", "Okta", "AWS", "Snowflake"]
+    }
+  },
+  {
+    "domain": "dataflow-systems.com",
+    "company_name": "DataFlow Systems",
+    "industry": "Data Infrastructure & Analytics",
+    "headcount_range": "251-500",
+    "headquarters": "Seattle, WA",
+    "tier": "TIER_2_GROWTH",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 2019,
+      "annual_revenue": "$35M",
+      "crm_status": "Qualified Prospect",
+      "deal_history": [],
+      "tech_stack": ["PostgreSQL", "Kafka", "Kubernetes", "GCP"]
+    }
+  },
+  {
+    "domain": "hyperion-health.org",
+    "company_name": "Hyperion Healthcare Solutions",
+    "industry": "Healthcare & Life Sciences",
+    "headcount_range": "5001-10000",
+    "headquarters": "Boston, MA",
+    "tier": "TIER_1_ENTERPRISE",
+    "assigned_ae_id": "ae-elena-rostova",
+    "account_dossier": {
+      "founded": 2008,
+      "annual_revenue": "$450M",
+      "crm_status": "Existing Customer",
+      "deal_history": ["2022 Multi-facility License - $180k", "2024 Compliance Add-on - $50k"],
+      "tech_stack": ["Epic EHR", "Salesforce Health Cloud", "Azure", "Okta"]
+    }
+  },
+  {
+    "domain": "stratus-cloud.net",
+    "company_name": "Stratus Cloud Operations",
+    "industry": "Cloud Hosting & Telecom",
+    "headcount_range": "501-1000",
+    "headquarters": "Denver, CO",
+    "tier": "TIER_1_ENTERPRISE",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 2015,
+      "annual_revenue": "$95M",
+      "crm_status": "Prospect - Demo Scheduled",
+      "deal_history": [],
+      "tech_stack": ["Terraform", "OpenStack", "AWS", "Datadog"]
+    }
+  },
+  {
+    "domain": "nexus-global.com",
+    "company_name": "Nexus Global Logistics",
+    "industry": "Transportation & Logistics",
+    "headcount_range": "1001-5000",
+    "headquarters": "Atlanta, GA",
+    "tier": "TIER_1_ENTERPRISE",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 2011,
+      "annual_revenue": "$210M",
+      "crm_status": "Existing Customer",
+      "deal_history": ["2024 Core Operations - $90k"],
+      "tech_stack": ["Oracle Cloud", "Salesforce", "Google Workspace"]
+    }
+  },
+  {
+    "domain": "vertex-ai-labs.com",
+    "company_name": "Vertex AI Research Labs",
+    "industry": "Artificial Intelligence",
+    "headcount_range": "101-250",
+    "headquarters": "San Francisco, CA",
+    "tier": "TIER_2_GROWTH",
+    "assigned_ae_id": "ae-elena-rostova",
+    "account_dossier": {
+      "founded": 2022,
+      "annual_revenue": "$18M",
+      "crm_status": "Fast Growth Prospect",
+      "deal_history": [],
+      "tech_stack": ["PyTorch", "Kubernetes", "Ray", "GCP"]
+    }
+  },
+  {
+    "domain": "solaris-energy.com",
+    "company_name": "Solaris Clean Energy",
+    "industry": "Energy & Utilities",
+    "headcount_range": "501-1000",
+    "headquarters": "Phoenix, AZ",
+    "tier": "TIER_2_GROWTH",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 2014,
+      "annual_revenue": "$65M",
+      "crm_status": "Active Opportunity",
+      "deal_history": ["2023 Grid Monitoring - $35k"],
+      "tech_stack": ["Azure IoT", "PowerBI", "Salesforce"]
+    }
+  },
+  {
+    "domain": "bluefin-capital.com",
+    "company_name": "Bluefin Asset Management",
+    "industry": "Financial Services",
+    "headcount_range": "251-500",
+    "headquarters": "London, UK",
+    "tier": "TIER_2_GROWTH",
+    "assigned_ae_id": "ae-elena-rostova",
+    "account_dossier": {
+      "founded": 2016,
+      "annual_revenue": "$42M",
+      "crm_status": "Evaluation Stage",
+      "deal_history": [],
+      "tech_stack": ["Bloomberg Terminal", "Salesforce Financial Services", "AWS"]
+    }
+  },
+  {
+    "domain": "vanguard-logistics.com",
+    "company_name": "Vanguard Freight Solutions",
+    "industry": "Transportation & Logistics",
+    "headcount_range": "501-1000",
+    "headquarters": "Dallas, TX",
+    "tier": "TIER_2_GROWTH",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 2013,
+      "annual_revenue": "$78M",
+      "crm_status": "Inquiry Stage",
+      "deal_history": [],
+      "tech_stack": ["Geotab", "HubSpot", "Microsoft 365"]
+    }
+  },
+  {
+    "domain": "omni-retail.com",
+    "company_name": "Omni Retail Group",
+    "industry": "Retail & E-commerce",
+    "headcount_range": "5001-10000",
+    "headquarters": "Minneapolis, MN",
+    "tier": "TIER_1_ENTERPRISE",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 2005,
+      "annual_revenue": "$820M",
+      "crm_status": "Existing Enterprise Account",
+      "deal_history": ["2023 Digital Operations - $150k", "2024 Support Automation - $90k"],
+      "tech_stack": ["Shopify Plus", "Salesforce Commerce", "AWS", "Stripe"]
+    }
+  },
+  {
+    "domain": "cipher-security.io",
+    "company_name": "Cipher Cyber Defense",
+    "industry": "Cybersecurity",
+    "headcount_range": "101-250",
+    "headquarters": "Austin, TX",
+    "tier": "TIER_2_GROWTH",
+    "assigned_ae_id": "ae-elena-rostova",
+    "account_dossier": {
+      "founded": 2020,
+      "annual_revenue": "$22M",
+      "crm_status": "Discovery Call Completed",
+      "deal_history": [],
+      "tech_stack": ["CrowdStrike", "Splunk", "AWS", "Okta"]
+    }
+  },
+  {
+    "domain": "quantum-compute.tech",
+    "company_name": "Quantum Logic Technologies",
+    "industry": "Deep Tech & Computing",
+    "headcount_range": "51-100",
+    "headquarters": "Boulder, CO",
+    "tier": "TIER_3_SELFSERVE",
+    "assigned_ae_id": "ae-elena-rostova",
+    "account_dossier": {
+      "founded": 2023,
+      "annual_revenue": "$6M",
+      "crm_status": "Self-Serve Trial Active",
+      "deal_history": [],
+      "tech_stack": ["Qiskit", "Google Cloud", "Slack"]
+    }
+  },
+  {
+    "domain": "aerotech-dynamics.com",
+    "company_name": "AeroTech Aerospace Dynamics",
+    "industry": "Aerospace & Defense",
+    "headcount_range": "1001-5000",
+    "headquarters": "Seattle, WA",
+    "tier": "TIER_1_ENTERPRISE",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 2009,
+      "annual_revenue": "$340M",
+      "crm_status": "Enterprise Contract - Year 2",
+      "deal_history": ["2023 GovCloud Ingest - $125k", "2024 Multi-region - $140k"],
+      "tech_stack": ["AWS GovCloud", "Jira", "Siemens NX", "Okta FedRAMP"]
+    }
+  },
+  {
+    "domain": "catalyst-media.com",
+    "company_name": "Catalyst Creative Media",
+    "industry": "Media & Entertainment",
+    "headcount_range": "251-500",
+    "headquarters": "Los Angeles, CA",
+    "tier": "TIER_2_GROWTH",
+    "assigned_ae_id": "ae-elena-rostova",
+    "account_dossier": {
+      "founded": 2018,
+      "annual_revenue": "$38M",
+      "crm_status": "Negotiation",
+      "deal_history": [],
+      "tech_stack": ["Adobe Creative Cloud", "Asana", "Google Workspace"]
+    }
+  },
+  {
+    "domain": "horizon-telecom.net",
+    "company_name": "Horizon Telecom Group",
+    "industry": "Telecommunications",
+    "headcount_range": "10001+",
+    "headquarters": "Philadelphia, PA",
+    "tier": "TIER_1_ENTERPRISE",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 1998,
+      "annual_revenue": "$1.4B",
+      "crm_status": "Existing Strategic Customer",
+      "deal_history": ["2022 Initial Ops Pilot - $110k", "2023 Enterprise License - $320k", "2024 Add-on - $95k"],
+      "tech_stack": ["Salesforce Telecom", "Snowflake", "Cisco", "ServiceNow"]
+    }
+  },
+  {
+    "domain": "zenith-pharma.com",
+    "company_name": "Zenith Therapeutics",
+    "industry": "Pharmaceuticals",
+    "headcount_range": "1001-5000",
+    "headquarters": "Basel, Switzerland",
+    "tier": "TIER_1_ENTERPRISE",
+    "assigned_ae_id": "ae-elena-rostova",
+    "account_dossier": {
+      "founded": 2011,
+      "annual_revenue": "$290M",
+      "crm_status": "Contract Pending Legal Review",
+      "deal_history": [],
+      "tech_stack": ["Veeva Vault", "SAP", "AWS EU", "Microsoft 365"]
+    }
+  },
+  {
+    "domain": "crestview-partners.com",
+    "company_name": "Crestview Private Equity",
+    "industry": "Private Equity & M&A",
+    "headcount_range": "51-100",
+    "headquarters": "New York, NY",
+    "tier": "TIER_3_SELFSERVE",
+    "assigned_ae_id": "ae-elena-rostova",
+    "account_dossier": {
+      "founded": 2021,
+      "annual_revenue": "$12M",
+      "crm_status": "Active Trial",
+      "deal_history": [],
+      "tech_stack": ["DealCloud", "Google Workspace", "Notion"]
+    }
+  },
+  {
+    "domain": "novastream-media.io",
+    "company_name": "NovaStream Broadcasting",
+    "industry": "Media & Entertainment",
+    "headcount_range": "501-1000",
+    "headquarters": "Toronto, Canada",
+    "tier": "TIER_2_GROWTH",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 2017,
+      "annual_revenue": "$52M",
+      "crm_status": "Qualified Lead",
+      "deal_history": [],
+      "tech_stack": ["Fastly CDN", "AWS MediaLive", "Salesforce"]
+    }
+  },
+  {
+    "domain": "pinnacle-robotics.com",
+    "company_name": "Pinnacle Industrial Robotics",
+    "industry": "Robotics & Automation",
+    "headcount_range": "251-500",
+    "headquarters": "Pittsburgh, PA",
+    "tier": "TIER_2_GROWTH",
+    "assigned_ae_id": "ae-marcus-vance",
+    "account_dossier": {
+      "founded": 2019,
+      "annual_revenue": "$34M",
+      "crm_status": "Technical Evaluation",
+      "deal_history": [],
+      "tech_stack": ["ROS 2", "NVIDIA Isaac", "Azure", "Jira"]
+    }
+  }
+]

@@ -58,3 +58,6 @@
 | TC-REPO-003 | `backend.app.repositories.approval` | HitlApprovalQueueRepository pending item listings, resolution, and Decimal deal values | PASSED | 2026-11-28 |
 | TC-REPO-004 | `backend.app.repositories.audit` | ExecutionAuditLogRepository append-only invariant, trace_id lookups, and exclusion of update/delete | PASSED | 2026-11-28 |
 | TC-REPO-005 | `backend.app.repositories.knowledge` | KnowledgeDocumentRepository and KnowledgeChunkRepository hash lookups and section citations | PASSED | 2026-11-28 |
+| TC-SEED-001 | `sample_data/`, `database.seed` | Sample dataset integrity: exactly 20 enterprise accounts, 40 contacts (2 per account, 1 primary), org facts schemas | PASSED | 2026-11-28 |
+| TC-SEED-002 | `sample_data/` | Canonical prospect isolation: techcorp.com domain strictly excluded to enforce net-new evaluation | PASSED | 2026-11-28 |
+| TC-SEED-003 | `database.seed` | Database seed lifecycle and idempotency: repeated execution maintains exact counts without duplicate records | PASSED | 2026-11-28 |
