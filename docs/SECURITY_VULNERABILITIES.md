@@ -1,0 +1,7 @@
+# Security Vulnerabilities & Threat Audit Ledger
+
+| Finding ID | Date Audited | Severity | CWE / Threat Category | Description | Status & Remediation |
+|---|---|---|---|---|---|
+| SEC-001 | 2026-11-28 | LOW (Precautionary) | CWE-532 (Information Exposure Through Log Files) | PII (emails and phone numbers) in logs | **Remediated**: Built-in regex scrubbing via `mask_pii()` in `JSONFormatter` masks all emails and phone numbers. |
+| SEC-002 | 2026-11-28 | HIGH (Design Governance) | Floating-point inaccuracy in financial calculations | Inappropriate float representation for monetary thresholds | **Remediated**: Enforced `Decimal` for `HITL_DEAL_VALUE_THRESHOLD` (`Decimal("25000.00")`). |
+| SEC-003 | 2026-11-28 | MEDIUM (Credential Leakage) | CWE-798 (Hardcoded Credentials) | Raw API keys in settings | **Remediated**: Provider secrets typed as `str | None` with `SecretStr` encapsulation in LLM factory. |
