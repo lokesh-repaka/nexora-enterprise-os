@@ -3,8 +3,8 @@
 ### Phase Progress
 - **Phase 1 — Runtime Skeleton:** 100% (4 of 4 tasks completed: P1-1, P1-2, P1-3, P1-4)
 - **Phase 2 — Persistence and Domain Data:** 100% (4 of 4 tasks completed: P2-1, P2-2, P2-3, P2-4)
-- **Phase 3 — Identity and Request Guards:** 50% (2 of 4 tasks completed: P3-1, P3-2)
-- **Overall Platform Progress:** 10 / 44 tasks completed (~22.7%)
+- **Phase 3 — Identity and Request Guards:** 75% (3 of 4 tasks completed: P3-1, P3-2, P3-3)
+- **Overall Platform Progress:** 11 / 44 tasks completed (~25.0%)
 
 ### Honest Status
 - **Implemented:**
@@ -18,12 +18,13 @@
   - P2-4: Sample data seed bootstrap: `sample_data/accounts.json` (20 enterprise/mid-market accounts), `sample_data/contacts.json` (40 contacts, 2 per account with 1 primary), `sample_data/org_facts.json` (TechOps Corp facts, tiers, SLAs, and security compliance), and idempotent seeder (`database/seed.py`). Canonical prospect `techcorp.com` strictly isolated as net-new.
   - P3-1: JWT authentication and 4-role RBAC security module (`backend/app/core/security.py`): direct bcrypt password hashing, cryptographically signed JWT access and refresh token lifecycle, `get_current_user` FastAPI dependency, role hierarchy matrix (`admin` > `operator`/`sdr` > `viewer`), and deterministic `require_role` route guards. Proves F20 approval gate isolation (operator/admin can approve, SDR gets 403 Forbidden).
   - P3-2: Demo auth routes (`POST /auth/login`, `POST /auth/refresh`, `GET /auth/me` with `/api/v1/auth/` aliases) in `backend/app/api/auth.py`: JSON and `x-www-form-urlencoded` OpenAPI form support, credential validation against `DEMO_USERS`, refresh token validation, and current user identity resolution.
+  - P3-3: Redis token-bucket rate limiter middleware (`RateLimitMiddleware`) and core engine (`TokenBucketRateLimiter`, `backend/app/core/redis.py`) proving N6: per-operator and per-client token buckets, replenishment fill rate ($C / 60$), HTTP 429 Too Many Requests enforcement, and standard `X-RateLimit-*` / `Retry-After` headers.
 - **Validated Locally:**
-  - 98 unit and API integration tests passing in 3.94s with 93% overall code coverage (`pytest tests/ --cov=backend/app --cov=database`).
-  - Linters clean (`ruff check backend database tests`, `ruff format --check backend database tests`, `mypy backend database tests` with 0 issues in 54 source files).
+  - 104 unit and API integration tests passing in 4.15s with 93% overall code coverage (`pytest tests/ --cov=backend/app --cov=database`).
+  - Linters clean (`ruff check backend database tests`, `ruff format --check backend database tests`, `mypy backend database tests` with 0 issues in 57 source files).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 3 Task P3-3: Redis token-bucket rate limiter middleware (`RATE_LIMIT_PER_MINUTE`) on branch `feature/rate-limit-redis`.
+  - Phase 3 Task P3-4: Audit middleware (log every state-changing request) and middleware order lock on branch `feature/audit-middleware`.

@@ -73,3 +73,8 @@
 | TC-AUTH-004 | `backend.app.api.auth` | POST /auth/refresh valid refresh token rotation and access token generation | PASSED | 2026-11-28 |
 | TC-AUTH-005 | `backend.app.api.auth` | POST /auth/refresh malformed or token-type mismatch rejection with 401 Unauthorized | PASSED | 2026-11-28 |
 | TC-AUTH-006 | `backend.app.api.auth` | GET /auth/me authenticated profile resolution and unauthenticated 401 enforcement | PASSED | 2026-11-28 |
+| TC-RATE-001 | `backend.app.core.redis` | TokenBucketRateLimiter initial capacity allocation, consumption, and exhaustion | PASSED | 2026-11-28 |
+| TC-RATE-002 | `backend.app.core.redis` | TokenBucketRateLimiter fill-rate replenishment over elapsed time deltas | PASSED | 2026-11-28 |
+| TC-RATE-003 | `backend.app.core.redis` | Multi-client and multi-operator isolated token bucket boundaries | PASSED | 2026-11-28 |
+| TC-RATE-004 | `backend.app.middleware.rate_limit` | Health routes and OpenAPI documentation rate limiting exemption | PASSED | 2026-11-28 |
+| TC-RATE-005 | `backend.app.middleware.rate_limit` | RateLimitMiddleware HTTP 429 Too Many Requests enforcement with Retry-After and X-RateLimit headers (N6) | PASSED | 2026-11-28 |

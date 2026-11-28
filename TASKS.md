@@ -40,7 +40,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 ---
 
-## Phase 3 — Identity and Request Guards (Progress: 50% — 2/4 completed)
+## Phase 3 — Identity and Request Guards (Progress: 75% — 3/4 completed)
 
 > Depends on: P1-2 and P2-1. Unblocks: protected routes in Phases 4, 11, and 12.
 > Merge order: P3-1 and P3-3 in parallel. P3-2 after P3-1. P3-4 last (owns middleware order).
@@ -49,7 +49,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 |------|--------|-------|--------|--------|
 | P3-1 · JWT decode, `require_role` guard, and four-role RBAC model (`viewer`, `sdr`, `operator`, `admin`) | `feature/jwt-rbac-security` | P2-1 | F20 | Completed ✅ |
 | P3-2 · Demo auth routes (`POST /auth/login`, `POST /auth/refresh`) and test user seed | `feature/auth-demo-tokens` | P3-1 | F20 | Completed ✅ |
-| P3-3 · Redis token-bucket rate limiter middleware (`RATE_LIMIT_PER_MINUTE`) | `feature/rate-limit-redis` | P1-2 | N6 | Pending ❌ |
+| P3-3 · Redis token-bucket rate limiter middleware (`RATE_LIMIT_PER_MINUTE`) | `feature/rate-limit-redis` | P1-2 | N6 | Completed ✅ |
 | P3-4 · Audit middleware (log every state-changing request) and middleware order lock | `feature/audit-middleware` | P3-1, P3-3 | N5 | Pending ❌ |
 
 ---
