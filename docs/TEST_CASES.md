@@ -18,3 +18,9 @@
 | TC-LLM-005 | `backend.app.core.llm` | Unsupported provider validation and error handling | PASSED | 2026-11-28 |
 | TC-LLM-006 | `backend.app.core.llm` | Unconfigured live providers fail safely without live credentials | PASSED | 2026-11-28 |
 | TC-LLM-007 | `backend.app.core.llm` | Provider factory instantiation with configured credentials | PASSED | 2026-11-28 |
+| TC-HEALTH-001 | `backend.app.api.health` | Service liveness probe `/health` returns 200 and X-Request-ID / X-Trace-Id | PASSED | 2026-11-28 |
+| TC-HEALTH-002 | `backend.app.api.health` | Service readiness probe `/health/ready` reports per-service status | PASSED | 2026-11-28 |
+| TC-HEALTH-003 | `backend.app.api.health` | Graceful degradation: failing subsystem sets status to degraded (200 OK) | PASSED | 2026-11-28 |
+| TC-MID-001 | `backend.app.middleware` | RequestContextMiddleware generates UUID4 X-Request-ID and X-Trace-Id | PASSED | 2026-11-28 |
+| TC-MID-002 | `backend.app.middleware` | RequestContextMiddleware preserves incoming client-supplied IDs | PASSED | 2026-11-28 |
+| TC-APP-001 | `backend.app.main` | Application factory `create_app()` configures CORS, routes, and OpenAPI | PASSED | 2026-11-28 |
