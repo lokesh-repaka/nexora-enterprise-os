@@ -1,0 +1,65 @@
+"""Main application entrypoint and FastAPI application factory."""
+
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from starlette.middleware.cors import CORSMiddleware
+
+from backend.app.api.health import router as health_router
+from backend.app.core.config import get_settings
+from backend.app.core.logging import get_logger, setup_logging
+from backend.app.middleware.request_context import RequestContextMiddleware
+
+logger = get_logger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+    """Application lifespan context manager managing startup and shutdown tasks."""
+    settings = get_settings()
+    setup_logging(level="DEBUG" if settings.DEBUG else "INFO")
+    logger.info(
+        "Starting TechOps Corp Platform API",
+        extra={"env": settings.ENV, "version": "1.0.0"},
+    )
+
+    try:
+        yield
+    finally:
+        logger.info("Shutting down TechOps Corp Platform API cleanly")
+
+
+def create_app() -> FastAPI:
+    """Create and configure the FastAPI application instance."""
+    settings = get_settings()
+
+    app = FastAPI(
+        title=settings.PROJECT_NAME,
+        version="1.0.0",
+        lifespan=lifespan,
+        docs_url="/docs",
+        redoc_url="/redoc",
+        openapi_url="/openapi.json",
+    )
+
+    # CORS configuration
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.CORS_ORIGINS,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    # Request context middleware for X-Request-ID and X-Trace-Id propagation (N5)
+    app.add_middleware(RequestContextMiddleware)
+
+    # Mount unprefixed health routes (/health, /health/ready)
+    app.include_router(health_router)
+
+    return app
+
+
+# Root FastAPI app instance
+app = create_app()
