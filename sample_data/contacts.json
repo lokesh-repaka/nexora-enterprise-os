@@ -1,0 +1,322 @@
+[
+  {
+    "account_domain": "acme-corp.com",
+    "name": "David Miller",
+    "email": "dmiller@acme-corp.com",
+    "role": "Chief Information Officer",
+    "phone": "+1 312 555 0101",
+    "is_primary": true
+  },
+  {
+    "account_domain": "acme-corp.com",
+    "name": "Karen O'Reilly",
+    "email": "koreilly@acme-corp.com",
+    "role": "VP of Supply Chain Systems",
+    "phone": "+1 312 555 0102",
+    "is_primary": false
+  },
+  {
+    "account_domain": "apex-fintech.io",
+    "name": "Marcus Sterling",
+    "email": "msterling@apex-fintech.io",
+    "role": "Chief Technology Officer",
+    "phone": "+1 212 555 0201",
+    "is_primary": true
+  },
+  {
+    "account_domain": "apex-fintech.io",
+    "name": "Priya Sharma",
+    "email": "psharma@apex-fintech.io",
+    "role": "Director of Compliance & Security",
+    "phone": "+1 212 555 0202",
+    "is_primary": false
+  },
+  {
+    "account_domain": "dataflow-systems.com",
+    "name": "Ethan Hunt",
+    "email": "ehunt@dataflow-systems.com",
+    "role": "Head of Data Engineering",
+    "phone": "+1 206 555 0301",
+    "is_primary": true
+  },
+  {
+    "account_domain": "dataflow-systems.com",
+    "name": "Chloe Sullivan",
+    "email": "csullivan@dataflow-systems.com",
+    "role": "Principal DevOps Architect",
+    "phone": "+1 206 555 0302",
+    "is_primary": false
+  },
+  {
+    "account_domain": "hyperion-health.org",
+    "name": "Dr. Aris Thorne",
+    "email": "athorne@hyperion-health.org",
+    "role": "Chief Information Security Officer",
+    "phone": "+1 617 555 0401",
+    "is_primary": true
+  },
+  {
+    "account_domain": "hyperion-health.org",
+    "name": "Rebecca Davis",
+    "email": "rdavis@hyperion-health.org",
+    "role": "VP of Health Informatics",
+    "phone": "+1 617 555 0402",
+    "is_primary": false
+  },
+  {
+    "account_domain": "stratus-cloud.net",
+    "name": "Julian Vance",
+    "email": "jvance@stratus-cloud.net",
+    "role": "VP of Infrastructure Operations",
+    "phone": "+1 303 555 0501",
+    "is_primary": true
+  },
+  {
+    "account_domain": "stratus-cloud.net",
+    "name": "Tina Meyer",
+    "email": "tmeyer@stratus-cloud.net",
+    "role": "Senior Cloud SRE Manager",
+    "phone": "+1 303 555 0502",
+    "is_primary": false
+  },
+  {
+    "account_domain": "nexus-global.com",
+    "name": "Carlos Gomez",
+    "email": "cgomez@nexus-global.com",
+    "role": "VP of Global Fleet Systems",
+    "phone": "+1 404 555 0601",
+    "is_primary": true
+  },
+  {
+    "account_domain": "nexus-global.com",
+    "name": "Angela Martin",
+    "email": "amartin@nexus-global.com",
+    "role": "Director of Enterprise Procurement",
+    "phone": "+1 404 555 0602",
+    "is_primary": false
+  },
+  {
+    "account_domain": "vertex-ai-labs.com",
+    "name": "Liam Zhao",
+    "email": "lzhao@vertex-ai-labs.com",
+    "role": "Head of Engineering",
+    "phone": "+1 415 555 0701",
+    "is_primary": true
+  },
+  {
+    "account_domain": "vertex-ai-labs.com",
+    "name": "Sophie Moreau",
+    "email": "smoreau@vertex-ai-labs.com",
+    "role": "Lead Platform Engineer",
+    "phone": "+1 415 555 0702",
+    "is_primary": false
+  },
+  {
+    "account_domain": "solaris-energy.com",
+    "name": "Brian Cox",
+    "email": "bcox@solaris-energy.com",
+    "role": "Chief Operations Officer",
+    "phone": "+1 602 555 0801",
+    "is_primary": true
+  },
+  {
+    "account_domain": "solaris-energy.com",
+    "name": "Laura Hayes",
+    "email": "lhayes@solaris-energy.com",
+    "role": "VP of Digital Grid Systems",
+    "phone": "+1 602 555 0802",
+    "is_primary": false
+  },
+  {
+    "account_domain": "bluefin-capital.com",
+    "name": "Nigel Thornbury",
+    "email": "nthornbury@bluefin-capital.com",
+    "role": "Partner & Head of Quantitative Systems",
+    "phone": "+44 20 7946 0901",
+    "is_primary": true
+  },
+  {
+    "account_domain": "bluefin-capital.com",
+    "name": "Emma Watson",
+    "email": "ewatson@bluefin-capital.com",
+    "role": "Chief Risk Officer",
+    "phone": "+44 20 7946 0902",
+    "is_primary": false
+  },
+  {
+    "account_domain": "vanguard-logistics.com",
+    "name": "Raymond Castillo",
+    "email": "rcastillo@vanguard-logistics.com",
+    "role": "Director of Supply Chain IT",
+    "phone": "+1 214 555 1001",
+    "is_primary": true
+  },
+  {
+    "account_domain": "vanguard-logistics.com",
+    "name": "Hannah Abbott",
+    "email": "habbott@vanguard-logistics.com",
+    "role": "Vendor Management Lead",
+    "phone": "+1 214 555 1002",
+    "is_primary": false
+  },
+  {
+    "account_domain": "omni-retail.com",
+    "name": "Gregory House",
+    "email": "ghouse@omni-retail.com",
+    "role": "Chief Information Officer",
+    "phone": "+1 612 555 1101",
+    "is_primary": true
+  },
+  {
+    "account_domain": "omni-retail.com",
+    "name": "Lisa Cuddy",
+    "email": "lcuddy@omni-retail.com",
+    "role": "VP of E-Commerce Operations",
+    "phone": "+1 612 555 1102",
+    "is_primary": false
+  },
+  {
+    "account_domain": "cipher-security.io",
+    "name": "Victor Creed",
+    "email": "vcreed@cipher-security.io",
+    "role": "VP of Product Engineering",
+    "phone": "+1 512 555 1201",
+    "is_primary": true
+  },
+  {
+    "account_domain": "cipher-security.io",
+    "name": "Jean Grey",
+    "email": "jgrey@cipher-security.io",
+    "role": "Director of Security Architecture",
+    "phone": "+1 512 555 1202",
+    "is_primary": false
+  },
+  {
+    "account_domain": "quantum-compute.tech",
+    "name": "Walter Bishop",
+    "email": "wbishop@quantum-compute.tech",
+    "role": "Lead Research Scientist",
+    "phone": "+1 720 555 1301",
+    "is_primary": true
+  },
+  {
+    "account_domain": "quantum-compute.tech",
+    "name": "Peter Bishop",
+    "email": "pbishop@quantum-compute.tech",
+    "role": "Systems Engineer",
+    "phone": "+1 720 555 1302",
+    "is_primary": false
+  },
+  {
+    "account_domain": "aerotech-dynamics.com",
+    "name": "Col. John Sheppard",
+    "email": "jsheppard@aerotech-dynamics.com",
+    "role": "Director of Flight Systems Engineering",
+    "phone": "+1 206 555 1401",
+    "is_primary": true
+  },
+  {
+    "account_domain": "aerotech-dynamics.com",
+    "name": "Dr. Rodney McKay",
+    "email": "rmckay@aerotech-dynamics.com",
+    "role": "Chief Avionics Architect",
+    "phone": "+1 206 555 1402",
+    "is_primary": false
+  },
+  {
+    "account_domain": "catalyst-media.com",
+    "name": "Dominic Cobb",
+    "email": "dcobb@catalyst-media.com",
+    "role": "Chief Production Officer",
+    "phone": "+1 310 555 1501",
+    "is_primary": true
+  },
+  {
+    "account_domain": "catalyst-media.com",
+    "name": "Ariadne Miles",
+    "email": "amiles@catalyst-media.com",
+    "role": "VP of Digital Media Workflows",
+    "phone": "+1 310 555 1502",
+    "is_primary": false
+  },
+  {
+    "account_domain": "horizon-telecom.net",
+    "name": "Stephen Strange",
+    "email": "sstrange@horizon-telecom.net",
+    "role": "Chief Information Officer",
+    "phone": "+1 215 555 1601",
+    "is_primary": true
+  },
+  {
+    "account_domain": "horizon-telecom.net",
+    "name": "Christine Palmer",
+    "email": "cpalmer@horizon-telecom.net",
+    "role": "VP of Telecom Enterprise Solutions",
+    "phone": "+1 215 555 1602",
+    "is_primary": false
+  },
+  {
+    "account_domain": "zenith-pharma.com",
+    "name": "Dr. Robert Banner",
+    "email": "rbanner@zenith-pharma.com",
+    "role": "VP of Clinical Informatics",
+    "phone": "+41 61 555 1701",
+    "is_primary": true
+  },
+  {
+    "account_domain": "zenith-pharma.com",
+    "name": "Dr. Helen Cho",
+    "email": "hcho@zenith-pharma.com",
+    "role": "Director of Regulatory Tech Compliance",
+    "phone": "+41 61 555 1702",
+    "is_primary": false
+  },
+  {
+    "account_domain": "crestview-partners.com",
+    "name": "Gordon Gekko",
+    "email": "ggekko@crestview-partners.com",
+    "role": "Managing Director",
+    "phone": "+1 212 555 1801",
+    "is_primary": true
+  },
+  {
+    "account_domain": "crestview-partners.com",
+    "name": "Bud Fox",
+    "email": "bfox@crestview-partners.com",
+    "role": "Senior Associate - Operations Tech",
+    "phone": "+1 212 555 1802",
+    "is_primary": false
+  },
+  {
+    "account_domain": "novastream-media.io",
+    "name": "Logan Roy",
+    "email": "lroy@novastream-media.io",
+    "role": "Executive Chairman",
+    "phone": "+1 416 555 1901",
+    "is_primary": true
+  },
+  {
+    "account_domain": "novastream-media.io",
+    "name": "Gerri Kellman",
+    "email": "gkellman@novastream-media.io",
+    "role": "General Counsel & VP of Procurement",
+    "phone": "+1 416 555 1902",
+    "is_primary": false
+  },
+  {
+    "account_domain": "pinnacle-robotics.com",
+    "name": "Miles Dyson",
+    "email": "mdyson@pinnacle-robotics.com",
+    "role": "Director of Advanced Systems",
+    "phone": "+1 412 555 2001",
+    "is_primary": true
+  },
+  {
+    "account_domain": "pinnacle-robotics.com",
+    "name": "Sarah Connor",
+    "email": "sconnor@pinnacle-robotics.com",
+    "role": "Head of Quality Assurance & Compliance",
+    "phone": "+1 412 555 2002",
+    "is_primary": false
+  }
+]

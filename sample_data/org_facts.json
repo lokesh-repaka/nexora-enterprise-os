@@ -1,0 +1,97 @@
+{
+  "company": {
+    "name": "TechOps Corp",
+    "domain": "techopscorp.com",
+    "tagline": "Autonomous Operations & Agentic DevOps for the Modern Enterprise",
+    "founded_year": 2021,
+    "headquarters": "San Francisco, CA",
+    "operating_status": "Enterprise Ready"
+  },
+  "leadership": {
+    "ceo": "Elena Rostova",
+    "cto": "Marcus Vance",
+    "head_of_security": "Nathaniel Cross"
+  },
+  "products": [
+    {
+      "name": "Autonomous Business Operations Agent",
+      "code": "AUTO-OPS",
+      "description": "Multi-agent orchestration system automating email classification, CRM synchronization, calendar scheduling, and grounded proposal drafting with deterministic human-in-the-loop governance.",
+      "features": [
+        "Inbound email triage with sentiment, urgency, and intent extraction",
+        "Deterministic ICP lead scoring and tier routing",
+        "Agentic RAG hybrid retrieval with [DocID:Section] source citations",
+        "Deterministic policy gate evaluating $25k deal threshold, discount requests, and customer sentiment",
+        "Bi-directional CRM (Salesforce/HubSpot) synchronization",
+        "Calendar availability negotiation with timezone intelligence"
+      ]
+    },
+    {
+      "name": "Agentic DevOps Platform",
+      "code": "DEVOPS-AGENT",
+      "description": "Autonomous DevOps assistant providing continuous telemetry analysis, CI/CD failure root-cause distillation, and multi-cloud Terraform plan impact assessment.",
+      "features": [
+        "Automated CI/CD telemetry and pytest failure analysis",
+        "Multi-cloud Terraform (AWS/Azure/GCP) impact and resource deletion risk analysis",
+        "Gated human sign-off interception for production deployments",
+        "Automated rollback recommendation engine"
+      ]
+    }
+  ],
+  "compliance_and_security": {
+    "soc2_type_2": {
+      "certified": true,
+      "audit_period": "Annual (2025-2026)",
+      "auditor": "Schellman Compliance LLC",
+      "scope": "Security, Confidentiality, and Availability Trust Service Criteria"
+    },
+    "data_protection": {
+      "encryption_in_transit": "TLS 1.3 mandatory",
+      "encryption_at_rest": "AES-256 with KMS key rotation",
+      "pii_masking": "Automatic regex-based redaction of emails, phone numbers, and credentials in logs and traces",
+      "data_residency": "Multi-region AWS, Azure, and GCP options (US, EU, APAC)"
+    },
+    "identity_and_access": {
+      "sso": "SAML 2.0 and OpenID Connect (OIDC)",
+      "scim": "Okta SCIM 2.0 automated provisioning and de-provisioning supported",
+      "rbac": ["admin", "operator", "sdr", "viewer"]
+    }
+  },
+  "pricing_and_commercials": {
+    "currency": "USD",
+    "tiers": [
+      {
+        "id": "tier_1_enterprise",
+        "name": "Tier 1 Enterprise",
+        "min_annual_commitment": 48000.00,
+        "max_seats": "Unlimited",
+        "sla": "99.99% uptime with 1-hour P1 critical response",
+        "features": ["Dedicated AE & Solutions Architect", "Custom MCP integrations", "Okta SCIM 2.0", "Private VPC / GovCloud deployment"]
+      },
+      {
+        "id": "tier_2_growth",
+        "name": "Tier 2 Growth",
+        "min_annual_commitment": 18000.00,
+        "max_seats": 250,
+        "sla": "99.9% uptime with 4-hour response",
+        "features": ["Standard integrations", "SAML SSO", "Community support"]
+      },
+      {
+        "id": "tier_3_selfserve",
+        "name": "Tier 3 Self-Serve",
+        "min_annual_commitment": 6000.00,
+        "max_seats": 50,
+        "sla": "Standard best-effort",
+        "features": ["Self-serve setup", "Email support"]
+      }
+    ]
+  },
+  "governance_rules": {
+    "hitl_deal_threshold": 25000.00,
+    "hitl_expiry_hours": 48,
+    "min_confidence_threshold": 0.90,
+    "followup_silence_days": 3,
+    "rate_limit_per_minute": 60,
+    "max_upload_mb": 10
+  }
+}
