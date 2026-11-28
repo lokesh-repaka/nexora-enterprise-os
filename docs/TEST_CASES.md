@@ -61,3 +61,9 @@
 | TC-SEED-001 | `sample_data/`, `database.seed` | Sample dataset integrity: exactly 20 enterprise accounts, 40 contacts (2 per account, 1 primary), org facts schemas | PASSED | 2026-11-28 |
 | TC-SEED-002 | `sample_data/` | Canonical prospect isolation: techcorp.com domain strictly excluded to enforce net-new evaluation | PASSED | 2026-11-28 |
 | TC-SEED-003 | `database.seed` | Database seed lifecycle and idempotency: repeated execution maintains exact counts without duplicate records | PASSED | 2026-11-28 |
+| TC-SEC-001 | `backend.app.core.security` | Direct bcrypt password hashing and verification against constant-time comparison | PASSED | 2026-11-28 |
+| TC-SEC-002 | `backend.app.core.security` | Canonical demo users structure conformance with CLAUDE.md §2 (admin, operator, sdr, viewer) | PASSED | 2026-11-28 |
+| TC-SEC-003 | `backend.app.core.security` | JWT access and refresh token creation, claim structure, cryptographic validation and typing | PASSED | 2026-11-28 |
+| TC-SEC-004 | `backend.app.core.security` | JWT expiration and malformed token handling with RFC-compliant 401 Unauthorized responses | PASSED | 2026-11-28 |
+| TC-SEC-005 | `backend.app.core.security` | Four-role RBAC hierarchy enforcement across FastAPI routes (viewer, sdr, operator, admin) | PASSED | 2026-11-28 |
+| TC-SEC-006 | `backend.app.core.security` | F20 approval gate proof: operator and admin permitted, SDR and viewer strictly blocked with 403 Forbidden | PASSED | 2026-11-28 |
