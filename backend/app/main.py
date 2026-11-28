@@ -10,6 +10,7 @@ from backend.app.api.auth import router as auth_router
 from backend.app.api.health import router as health_router
 from backend.app.core.config import get_settings
 from backend.app.core.logging import get_logger, setup_logging
+from backend.app.middleware.rate_limit import RateLimitMiddleware
 from backend.app.middleware.request_context import RequestContextMiddleware
 
 logger = get_logger(__name__)
@@ -52,6 +53,9 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    # Rate limit middleware for Redis token-bucket throttling (N6)
+    app.add_middleware(RateLimitMiddleware)
 
     # Request context middleware for X-Request-ID and X-Trace-Id propagation (N5)
     app.add_middleware(RequestContextMiddleware)
