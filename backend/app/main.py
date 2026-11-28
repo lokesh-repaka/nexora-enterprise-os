@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
+from backend.app.api.auth import router as auth_router
 from backend.app.api.health import router as health_router
 from backend.app.core.config import get_settings
 from backend.app.core.logging import get_logger, setup_logging
@@ -57,6 +58,10 @@ def create_app() -> FastAPI:
 
     # Mount unprefixed health routes (/health, /health/ready)
     app.include_router(health_router)
+
+    # Mount authentication routes under /auth and /api/v1/auth
+    app.include_router(auth_router, prefix="/auth")
+    app.include_router(auth_router, prefix="/api/v1/auth")
 
     return app
 

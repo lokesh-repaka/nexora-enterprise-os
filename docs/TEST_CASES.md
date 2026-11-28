@@ -67,3 +67,9 @@
 | TC-SEC-004 | `backend.app.core.security` | JWT expiration and malformed token handling with RFC-compliant 401 Unauthorized responses | PASSED | 2026-11-28 |
 | TC-SEC-005 | `backend.app.core.security` | Four-role RBAC hierarchy enforcement across FastAPI routes (viewer, sdr, operator, admin) | PASSED | 2026-11-28 |
 | TC-SEC-006 | `backend.app.core.security` | F20 approval gate proof: operator and admin permitted, SDR and viewer strictly blocked with 403 Forbidden | PASSED | 2026-11-28 |
+| TC-AUTH-001 | `backend.app.api.auth` | POST /auth/login authentication across all four demo roles returning access and refresh tokens | PASSED | 2026-11-28 |
+| TC-AUTH-002 | `backend.app.api.auth` | POST /auth/login credential failure handling (invalid password, unknown email) returning 401 | PASSED | 2026-11-28 |
+| TC-AUTH-003 | `backend.app.api.auth` | POST /auth/login application/x-www-form-urlencoded compatibility for OpenAPI Swagger UI | PASSED | 2026-11-28 |
+| TC-AUTH-004 | `backend.app.api.auth` | POST /auth/refresh valid refresh token rotation and access token generation | PASSED | 2026-11-28 |
+| TC-AUTH-005 | `backend.app.api.auth` | POST /auth/refresh malformed or token-type mismatch rejection with 401 Unauthorized | PASSED | 2026-11-28 |
+| TC-AUTH-006 | `backend.app.api.auth` | GET /auth/me authenticated profile resolution and unauthenticated 401 enforcement | PASSED | 2026-11-28 |
