@@ -104,3 +104,9 @@
 | TC-VEC-003 | `rag.vector_store` | QdrantVectorStore dense search, payload extraction, UUID normalization, and collection lifecycle | PASSED | 2026-11-30 |
 | TC-VEC-004 | `rag.vector_store` | get_vector_store factory configuration resolution from Settings and error validation for invalid types | PASSED | 2026-11-30 |
 | TC-VEC-005 | `rag.vector_store` | Replaceable integration invariant N3: polymorphic consumer execution across vector stores | PASSED | 2026-11-30 |
+| TC-CHUNK-001 | `rag.parser` | Multi-format document parser extracting structured sections and metadata for .md and .txt files | PASSED | 2026-11-30 |
+| TC-CHUNK-002 | `rag.parser` | PDF document parser extracting per-page text and page numbers via pypdf | PASSED | 2026-11-30 |
+| TC-CHUNK-003 | `rag.parser` | In-memory byte buffer parsing for uploaded files and rejection of unsupported file extensions | PASSED | 2026-11-30 |
+| TC-CHUNK-004 | `rag.chunker` | Markdown section-aware chunking producing exact section tags and [DocID:Section] citation tokens (F6) | PASSED | 2026-11-30 |
+| TC-CHUNK-005 | `rag.chunker` | Configurable chunk_size and chunk_overlap bounds with recursive natural boundary splitting | PASSED | 2026-11-30 |
+| TC-CHUNK-006 | `rag.chunker` | Multi-page PDF page preservation with :p{page} citation tokens and metadata inheritance | PASSED | 2026-11-30 |

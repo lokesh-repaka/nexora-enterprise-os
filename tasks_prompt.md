@@ -2,7 +2,7 @@
 
 You have access to the project's authoritative documentation: `TASKS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/rules/`, and architecture specifications in `docs/` (`HLD_*.md`, `LLD_*.md`, `PRD_*.md`, `BRD_*.md`, `FRD_*.md`).
 
-**Current Status:** Next task to execute is **P5-2** (`Document parser (.md, .txt, .pdf) and semantic chunker (configurable size/overlap)` on branch `feature/rag-document-chunking`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
+**Current Status:** Next task to execute is **P5-3** (`Entity extraction from chunks; populate knowledge_chunks table with embeddings` on branch `feature/rag-entity-extraction`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
 
 ---
 

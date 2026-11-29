@@ -67,7 +67,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 ---
 
-## Phase 5 — Knowledge Ingest Pipeline (Progress: 25.0% — 1/4 completed)
+## Phase 5 — Knowledge Ingest Pipeline (Progress: 50.0% — 2/4 completed)
 
 > Depends on: P2-4. Parallel with: Phases 3, 4, 7, and 8. Unblocks: Phase 6.
 > Merge order: sequential pipeline — P5-1 → P5-2 → P5-3 → P5-4.
@@ -75,7 +75,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
 | P5-1 · `VectorStoreService` protocol and `InMemory` / `Qdrant` adapters; nothing else knows which is active | `feature/rag-storage-protocols` | P2-4 | N3 | Completed ✅ |
-| P5-2 · Document parser (`.md`, `.txt`, `.pdf`) and semantic chunker (configurable size/overlap) | `feature/rag-document-chunking` | P5-1 | F6 | Pending ❌ |
+| P5-2 · Document parser (`.md`, `.txt`, `.pdf`) and semantic chunker (configurable size/overlap) | `feature/rag-document-chunking` | P5-1 | F6 | Completed ✅ |
 | P5-3 · Entity extraction from chunks; populate `knowledge_chunks` table with embeddings | `feature/rag-entity-extraction` | P5-2 | F6 | Pending ❌ |
 | P5-4 · `make ingest` command and `POST /api/v1/knowledge/upload` endpoint with size + extension validation | `feature/rag-ingest-api` | P5-3 | F6, N7 | Pending ❌ |
 
