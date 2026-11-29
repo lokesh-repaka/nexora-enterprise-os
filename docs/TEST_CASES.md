@@ -99,3 +99,8 @@
 | TC-WF-004 | `backend.app.api.workflows` | GET /api/v1/workflows/{id} detail schema matching API contract with state and node tracking | PASSED | 2026-11-30 |
 | TC-WF-005 | `backend.app.api.workflows` | GET /api/v1/workflows/{id} ICP scoring synthesis, estimated ACV, HITL reason, and RAG citations (F19) | PASSED | 2026-11-30 |
 | TC-WF-006 | `backend.app.api.workflows` | GET /api/v1/workflows/{id} 404 Not Found handling for invalid/non-existent IDs | PASSED | 2026-11-30 |
+| TC-VEC-001 | `rag.vector_store` | VectorStoreService protocol runtime conformance across InMemoryVectorStore and QdrantVectorStore | PASSED | 2026-11-30 |
+| TC-VEC-002 | `rag.vector_store` | InMemoryVectorStore indexing, cosine similarity ranking, score thresholding, deletion, and clear | PASSED | 2026-11-30 |
+| TC-VEC-003 | `rag.vector_store` | QdrantVectorStore dense search, payload extraction, UUID normalization, and collection lifecycle | PASSED | 2026-11-30 |
+| TC-VEC-004 | `rag.vector_store` | get_vector_store factory configuration resolution from Settings and error validation for invalid types | PASSED | 2026-11-30 |
+| TC-VEC-005 | `rag.vector_store` | Replaceable integration invariant N3: polymorphic consumer execution across vector stores | PASSED | 2026-11-30 |
