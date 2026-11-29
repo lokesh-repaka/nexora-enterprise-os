@@ -54,7 +54,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 ---
 
-## Phase 4 — Browse API and Core Contracts (Progress: 66.7% — 2/3 completed)
+## Phase 4 — Browse API and Core Contracts (Progress: 100% — 3/3 completed)
 
 > Depends on: P2-3 and P3-1. Unblocks: Phase 12 (frontend can start). Does not block Phases 5–10.
 > Merge order: P4-1 first. P4-2 and P4-3 in parallel after it.
@@ -63,7 +63,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 |------|--------|-------|--------|--------|
 | P4-1 · `docs/API_CONTRACT.md` — full route and schema specification for all API groups | `feature/api-contract-docs` | P3-1 | — | Completed ✅ |
 | P4-2 · Account and contact browse endpoints (`GET /api/v1/accounts`, `/{id}`, `/contacts`) | `feature/api-browse-accounts` | P4-1 | — | Completed ✅ |
-| P4-3 · Workflow session list and status endpoints (`GET /api/v1/workflows`, `/{id}`) | `feature/api-browse-workflows` | P4-1 | F1, F19 | Pending ❌ |
+| P4-3 · Workflow session list and status endpoints (`GET /api/v1/workflows`, `/{id}`) | `feature/api-browse-workflows` | P4-1 | F1, F19 | Completed ✅ |
 
 ---
 

@@ -4,8 +4,9 @@ import uuid
 from collections.abc import Sequence
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from backend.app.models.workflow import InboundInquiry, WorkflowSession
 from backend.app.repositories.base import BaseRepository
@@ -23,6 +24,42 @@ class WorkflowSessionRepository(BaseRepository[WorkflowSession]):
         stmt = select(WorkflowSession).where(WorkflowSession.task_id == task_id)
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
+
+    async def get_with_relations(
+        self, workflow_id: uuid.UUID
+    ) -> WorkflowSession | None:
+        """Fetch workflow session with eager-loaded inquiries and HITL approval items."""
+        stmt = (
+            select(WorkflowSession)
+            .where(WorkflowSession.id == workflow_id)
+            .options(
+                selectinload(WorkflowSession.inquiries),
+                selectinload(WorkflowSession.hitl_queue_items),
+            )
+        )
+        result = await self.session.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def search(
+        self,
+        status: str | None = None,
+        skip: int = 0,
+        limit: int = 20,
+    ) -> tuple[Sequence[WorkflowSession], int]:
+        """Search and filter workflow sessions with total count."""
+        stmt = select(WorkflowSession)
+        if status:
+            stmt = stmt.where(
+                func.upper(WorkflowSession.status) == status.strip().upper()
+            )
+
+        count_stmt = select(func.count()).select_from(stmt.subquery())
+        total = await self.session.scalar(count_stmt) or 0
+        stmt = (
+            stmt.order_by(WorkflowSession.created_at.desc()).offset(skip).limit(limit)
+        )
+        result = await self.session.execute(stmt)
+        return result.scalars().all(), total
 
     async def update_status(
         self,
