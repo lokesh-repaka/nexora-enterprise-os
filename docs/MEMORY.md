@@ -1,4 +1,5 @@
-# Honest Memory & Architecture Status
+# NEXORA — Honest Memory & Architecture Status
+> *The Autonomous Enterprise Operating System — An intelligent workforce engineered to reason, coordinate, and execute at scale.*
 
 ### Phase Progress
 - **Phase 1 — Runtime Skeleton:** 100% (4 of 4 tasks completed: P1-1, P1-2, P1-3, P1-4)

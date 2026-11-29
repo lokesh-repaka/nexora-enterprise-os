@@ -1,4 +1,5 @@
-# Task Execution Prompt: TechOps Corp Enterprise Autonomous Operations & Agentic DevOps Platform
+# Task Execution Prompt: NEXORA — The Autonomous Enterprise Operating System
+> *An intelligent workforce engineered to reason, coordinate, and execute at scale.*
 
 You have access to the project's authoritative documentation: `TASKS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/rules/`, and architecture specifications in `docs/` (`HLD_*.md`, `LLD_*.md`, `PRD_*.md`, `BRD_*.md`, `FRD_*.md`).
 

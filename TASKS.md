@@ -1,6 +1,8 @@
-# TechOps Corp — Task Tracker
+# NEXORA — Task Tracker
 
-> Concise checklist for GitHub-visible progress.
+> **The Autonomous Enterprise Operating System**
+> *An intelligent workforce engineered to reason, coordinate, and execute at scale.*
+>
 > Architecture & Spec: [CLAUDE.md](CLAUDE.md) · BRD: [BRD_Autonomous_Business_Operations_Agent.md](BRD_Autonomous_Business_Operations_Agent.md) · PRD: [PRD_Autonomous_Business_Operations_Agent.md](PRD_Autonomous_Business_Operations_Agent.md) · FRD: [FRD_Autonomous_Business_Operations_Agent.md](FRD_Autonomous_Business_Operations_Agent.md) · HLD: [HLD_Autonomous_Business_Operations_Agent.md](HLD_Autonomous_Business_Operations_Agent.md) · LLD: [LLD_Autonomous_Business_Operations_Agent.md](LLD_Autonomous_Business_Operations_Agent.md)
 
 **Branch convention:** `feature/<descriptive-name>` (one feature branch per sub-task; open the PR against `development`)
