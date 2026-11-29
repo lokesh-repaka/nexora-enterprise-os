@@ -46,9 +46,9 @@ async def test_accounts_accessible_by_all_roles():
     ) as ac:
         for role in [UserRole.VIEWER, UserRole.SDR, UserRole.OPERATOR, UserRole.ADMIN]:
             resp = await ac.get("/api/v1/accounts", headers=get_auth_header(role))
-            assert (
-                resp.status_code == 200
-            ), f"Role {role} failed with {resp.status_code}"
+            assert resp.status_code == 200, (
+                f"Role {role} failed with {resp.status_code}"
+            )
 
 
 @pytest.mark.asyncio
@@ -83,9 +83,7 @@ async def test_list_accounts_filtering_by_tier():
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://test"
     ) as ac:
-        resp = await ac.get(
-            "/api/v1/accounts?tier=TIER_1_ENTERPRISE", headers=headers
-        )
+        resp = await ac.get("/api/v1/accounts?tier=TIER_1_ENTERPRISE", headers=headers)
         assert resp.status_code == 200
         data = resp.json()
         assert data["total"] > 0
@@ -105,8 +103,7 @@ async def test_list_accounts_search_by_domain_or_name():
         data = resp.json()
         assert data["total"] >= 1
         assert any(
-            "apex" in item["domain"].lower()
-            or "apex" in item["company_name"].lower()
+            "apex" in item["domain"].lower() or "apex" in item["company_name"].lower()
             for item in data["items"]
         )
 
@@ -154,9 +151,7 @@ async def test_get_account_contacts_endpoint():
         list_resp = await ac.get("/api/v1/accounts?size=1", headers=headers)
         account_id = list_resp.json()["items"][0]["id"]
 
-        resp = await ac.get(
-            f"/api/v1/accounts/{account_id}/contacts", headers=headers
-        )
+        resp = await ac.get(f"/api/v1/accounts/{account_id}/contacts", headers=headers)
         assert resp.status_code == 200
         contacts = resp.json()
         assert isinstance(contacts, list)
@@ -172,9 +167,7 @@ async def test_get_nonexistent_account_contacts_returns_404():
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://test"
     ) as ac:
-        resp = await ac.get(
-            f"/api/v1/accounts/{random_id}/contacts", headers=headers
-        )
+        resp = await ac.get(f"/api/v1/accounts/{random_id}/contacts", headers=headers)
         assert resp.status_code == 404
 
 

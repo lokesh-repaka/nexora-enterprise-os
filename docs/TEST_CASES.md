@@ -93,3 +93,9 @@
 | TC-ACC-004 | `backend.app.api.accounts` | GET /api/v1/accounts/{id} full dossier with affiliated contacts and 404 for invalid ID | PASSED | 2026-11-29 |
 | TC-ACC-005 | `backend.app.api.accounts` | GET /api/v1/accounts/{id}/contacts affiliated contacts list and 404 for non-existent account | PASSED | 2026-11-29 |
 | TC-ACC-006 | `backend.app.api.accounts` | GET /api/v1/contacts and GET /api/v1/contacts/{id} pagination, search, and 404 handling | PASSED | 2026-11-29 |
+| TC-WF-001 | `backend.app.api.workflows` | GET /api/v1/workflows unauthenticated 401 and role-based access for all 4 roles | PASSED | 2026-11-30 |
+| TC-WF-002 | `backend.app.api.workflows` | GET /api/v1/workflows pagination metadata (total, page, size, pages) and summary fields | PASSED | 2026-11-30 |
+| TC-WF-003 | `backend.app.api.workflows` | GET /api/v1/workflows filtering by lifecycle status (PAUSED_HITL, COMPLETED, RUNNING) | PASSED | 2026-11-30 |
+| TC-WF-004 | `backend.app.api.workflows` | GET /api/v1/workflows/{id} detail schema matching API contract with state and node tracking | PASSED | 2026-11-30 |
+| TC-WF-005 | `backend.app.api.workflows` | GET /api/v1/workflows/{id} ICP scoring synthesis, estimated ACV, HITL reason, and RAG citations (F19) | PASSED | 2026-11-30 |
+| TC-WF-006 | `backend.app.api.workflows` | GET /api/v1/workflows/{id} 404 Not Found handling for invalid/non-existent IDs | PASSED | 2026-11-30 |
