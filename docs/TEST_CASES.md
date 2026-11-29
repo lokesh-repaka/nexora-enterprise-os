@@ -87,3 +87,9 @@
 | TC-API-002 | `docs/API_CONTRACT.md` | Coverage of all eight core platform API groups across operational and devops modes | PASSED | 2026-11-28 |
 | TC-API-003 | `docs/API_CONTRACT.md` | Explicit endpoint, HTTP method, and path parameter specifications | PASSED | 2026-11-28 |
 | TC-API-004 | `docs/API_CONTRACT.md` | Documentation of four-tier RBAC matrix, standard middleware headers, and HTTP status codes | PASSED | 2026-11-28 |
+| TC-ACC-001 | `backend.app.api.accounts` | GET /api/v1/accounts unauthenticated 401 and role-based access for all 4 roles | PASSED | 2026-11-29 |
+| TC-ACC-002 | `backend.app.api.accounts` | GET /api/v1/accounts pagination metadata (total, page, size, pages) and item structure | PASSED | 2026-11-29 |
+| TC-ACC-003 | `backend.app.api.accounts` | GET /api/v1/accounts filtering by ICP tier and keyword search across company name and domain | PASSED | 2026-11-29 |
+| TC-ACC-004 | `backend.app.api.accounts` | GET /api/v1/accounts/{id} full dossier with affiliated contacts and 404 for invalid ID | PASSED | 2026-11-29 |
+| TC-ACC-005 | `backend.app.api.accounts` | GET /api/v1/accounts/{id}/contacts affiliated contacts list and 404 for non-existent account | PASSED | 2026-11-29 |
+| TC-ACC-006 | `backend.app.api.accounts` | GET /api/v1/contacts and GET /api/v1/contacts/{id} pagination, search, and 404 handling | PASSED | 2026-11-29 |
