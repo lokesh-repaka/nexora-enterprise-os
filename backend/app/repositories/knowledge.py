@@ -45,6 +45,17 @@ class KnowledgeChunkRepository(BaseRepository[KnowledgeChunk]):
         """Initialize KnowledgeChunkRepository."""
         super().__init__(session, KnowledgeChunk)
 
+    async def create_many(
+        self,
+        chunks: Sequence[KnowledgeChunk],
+    ) -> Sequence[KnowledgeChunk]:
+        """Persist multiple knowledge chunks in a single transaction."""
+        self.session.add_all(chunks)
+        await self.session.commit()
+        for chunk in chunks:
+            await self.session.refresh(chunk)
+        return chunks
+
     async def list_by_document(
         self,
         document_id: uuid.UUID,

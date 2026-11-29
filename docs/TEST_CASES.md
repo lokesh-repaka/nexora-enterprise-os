@@ -110,3 +110,10 @@
 | TC-CHUNK-004 | `rag.chunker` | Markdown section-aware chunking producing exact section tags and [DocID:Section] citation tokens (F6) | PASSED | 2026-11-30 |
 | TC-CHUNK-005 | `rag.chunker` | Configurable chunk_size and chunk_overlap bounds with recursive natural boundary splitting | PASSED | 2026-11-30 |
 | TC-CHUNK-006 | `rag.chunker` | Multi-page PDF page preservation with :p{page} citation tokens and metadata inheritance | PASSED | 2026-11-30 |
+| TC-ENT-001 | `rag.entity_extractor` | Empty and whitespace text handling returning clean structured empty container | PASSED | 2026-11-30 |
+| TC-ENT-002 | `rag.entity_extractor` | Compliance entity extraction (SOC-2 Type II, MFA, FIDO2/WebAuthn, AES-256, TLS 1.3, Okta SCIM, RBAC) | PASSED | 2026-11-30 |
+| TC-ENT-003 | `rag.entity_extractor` | Pricing tiers, monetary amounts, SLAs, and infrastructure extraction from enterprise rate card | PASSED | 2026-11-30 |
+| TC-ENT-004 | `rag.entity_extractor` | Product catalog extraction (Autonomous Operations Agent, Agentic DevOps Platform, Salesforce, Tavily) | PASSED | 2026-11-30 |
+| TC-ENT-005 | `rag.indexer` | End-to-end document index lifecycle: chunking, entity extraction, 1536-dim embedding generation, relational persistence in knowledge_documents and knowledge_chunks tables with section citations [DocID:Section] | PASSED | 2026-11-30 |
+| TC-ENT-006 | `rag.indexer` | Multi-document indexing and vector store population with exact citation tokens and similarity retrieval | PASSED | 2026-11-30 |
+| TC-ENT-007 | `rag.indexer` | Document deduplication via SHA-256 content hash and standalone chunk ingestion without parent document | PASSED | 2026-11-30 |
