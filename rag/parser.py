@@ -1,5 +1,6 @@
 """Document parser module supporting .md, .txt, and .pdf formats (Phase 5 Task P5-2)."""
 
+import hashlib
 import io
 import re
 from dataclasses import dataclass, field
@@ -22,6 +23,8 @@ class ParsedDocument:
     doc_id: str
     file_type: str
     text: str
+    title: str = ""
+    file_hash: str = ""
     sections: list[dict[str, Any]] = field(default_factory=list)
     pages: list[dict[str, Any]] = field(default_factory=list)
     page_count: int = 1
@@ -46,7 +49,17 @@ class DocumentParser:
                 f"Unsupported file extension '{ext}'. Supported formats: {sorted(SUPPORTED_EXTENSIONS)}"
             )
 
-        resolved_doc_id = doc_id or path.stem
+        if doc_id:
+            resolved_doc_id = doc_id
+        elif path.parent.name and path.parent.name not in {
+            ".",
+            "",
+            "sample_data",
+            "data",
+        }:
+            resolved_doc_id = f"{path.parent.name}:{path.stem}"
+        else:
+            resolved_doc_id = path.stem
         raw_bytes = path.read_bytes()
         return cls.parse_bytes(
             content=raw_bytes,
@@ -86,6 +99,7 @@ class DocumentParser:
         cls, content: bytes, doc_id: str, metadata: dict[str, Any]
     ) -> ParsedDocument:
         """Parse markdown extracting headers and section bodies."""
+        f_hash = hashlib.sha256(content).hexdigest()
         text = content.decode("utf-8", errors="replace")
         sections: list[dict[str, Any]] = []
 
@@ -94,10 +108,13 @@ class DocumentParser:
         current_header = "overview"
         current_level = 1
         current_lines: list[str] = []
+        doc_title: str | None = metadata.get("title")
 
         for line in lines:
             header_match = re.match(r"^(#{1,6})\s+(.*)$", line)
             if header_match:
+                if not doc_title and len(header_match.group(1)) == 1:
+                    doc_title = header_match.group(2).strip()
                 if current_lines:
                     section_text = "\n".join(current_lines).strip()
                     if section_text:
@@ -128,10 +145,14 @@ class DocumentParser:
         if not sections:
             sections.append({"header": "body", "level": 1, "text": text.strip()})
 
+        resolved_title = doc_title or doc_id.replace("_", " ").replace(":", " ").title()
+
         return ParsedDocument(
             doc_id=doc_id,
             file_type="md",
             text=text,
+            title=resolved_title,
+            file_hash=f_hash,
             sections=sections,
             pages=[{"page_number": 1, "text": text}],
             page_count=1,
@@ -143,6 +164,7 @@ class DocumentParser:
         cls, content: bytes, doc_id: str, metadata: dict[str, Any]
     ) -> ParsedDocument:
         """Parse plain text documents splitting on paragraph boundaries."""
+        f_hash = hashlib.sha256(content).hexdigest()
         text = content.decode("utf-8", errors="replace")
         paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
         sections = [
@@ -152,10 +174,16 @@ class DocumentParser:
         if not sections:
             sections = [{"header": "body", "level": 1, "text": text.strip()}]
 
+        resolved_title = (
+            metadata.get("title") or doc_id.replace("_", " ").replace(":", " ").title()
+        )
+
         return ParsedDocument(
             doc_id=doc_id,
             file_type="txt",
             text=text,
+            title=resolved_title,
+            file_hash=f_hash,
             sections=sections,
             pages=[{"page_number": 1, "text": text}],
             page_count=1,
@@ -167,6 +195,7 @@ class DocumentParser:
         cls, content: bytes, doc_id: str, metadata: dict[str, Any]
     ) -> ParsedDocument:
         """Parse PDF document extracting per-page text."""
+        f_hash = hashlib.sha256(content).hexdigest()
         reader = PdfReader(io.BytesIO(content))
         pages: list[dict[str, Any]] = []
         full_text_parts: list[str] = []
@@ -186,10 +215,16 @@ class DocumentParser:
         if not sections:
             sections = [{"header": "body", "level": 1, "text": full_text}]
 
+        resolved_title = (
+            metadata.get("title") or doc_id.replace("_", " ").replace(":", " ").title()
+        )
+
         return ParsedDocument(
             doc_id=doc_id,
             file_type="pdf",
             text=full_text,
+            title=resolved_title,
+            file_hash=f_hash,
             sections=sections,
             pages=pages,
             page_count=len(reader.pages),
