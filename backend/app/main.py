@@ -9,6 +9,7 @@ from starlette.middleware.cors import CORSMiddleware
 from backend.app.api.accounts import router as accounts_router
 from backend.app.api.auth import router as auth_router
 from backend.app.api.health import router as health_router
+from backend.app.api.knowledge import router as knowledge_router
 from backend.app.api.workflows import router as workflows_router
 from backend.app.core.config import get_settings
 from backend.app.core.logging import get_logger, setup_logging
@@ -74,9 +75,10 @@ def create_app() -> FastAPI:
     app.include_router(auth_router, prefix="/auth")
     app.include_router(auth_router, prefix="/api/v1/auth")
 
-    # Mount browse endpoints under /api/v1
+    # Mount browse and ingest endpoints under /api/v1
     app.include_router(accounts_router, prefix="/api/v1")
     app.include_router(workflows_router, prefix="/api/v1")
+    app.include_router(knowledge_router, prefix="/api/v1")
 
     return app
 

@@ -24,6 +24,12 @@ def get_engine() -> AsyncEngine:
         connect_args = {}
         if settings.DATABASE_URL.startswith("sqlite"):
             connect_args = {"check_same_thread": False}
+            if "///" in settings.DATABASE_URL:
+                db_file_path = settings.DATABASE_URL.split("///")[-1]
+                if db_file_path and db_file_path != ":memory:":
+                    from pathlib import Path
+
+                    Path(db_file_path).parent.mkdir(parents=True, exist_ok=True)
         _engine = create_async_engine(
             settings.DATABASE_URL,
             echo=settings.DATABASE_ECHO,

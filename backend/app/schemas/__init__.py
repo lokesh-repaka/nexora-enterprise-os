@@ -7,6 +7,10 @@ from backend.app.schemas.account import (
     PaginatedAccountsResponse,
     PaginatedContactsResponse,
 )
+from backend.app.schemas.knowledge import (
+    KnowledgeDocumentSummary,
+    KnowledgeUploadResponse,
+)
 from backend.app.schemas.workflow import (
     PaginatedWorkflowsResponse,
     WorkflowSessionDetail,
@@ -17,6 +21,8 @@ __all__ = [
     "AccountDetail",
     "AccountSummary",
     "ContactRead",
+    "KnowledgeDocumentSummary",
+    "KnowledgeUploadResponse",
     "PaginatedAccountsResponse",
     "PaginatedContactsResponse",
     "PaginatedWorkflowsResponse",

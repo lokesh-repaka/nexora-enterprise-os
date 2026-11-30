@@ -6,8 +6,8 @@
 - **Phase 2 — Persistence and Domain Data:** 100% (4 of 4 tasks completed: P2-1, P2-2, P2-3, P2-4)
 - **Phase 3 — Identity and Request Guards:** 100% (4 of 4 tasks completed: P3-1, P3-2, P3-3, P3-4)
 - **Phase 4 — Browse API and Core Contracts:** 100% (3 of 3 tasks completed: P4-1, P4-2, P4-3)
-- **Phase 5 — Knowledge Ingest Pipeline:** 75.0% (3 of 4 tasks completed: P5-1, P5-2, P5-3)
-- **Overall Platform Progress:** 18 / 44 tasks completed (~40.9%)
+- **Phase 5 — Knowledge Ingest Pipeline:** 100% (4 of 4 tasks completed: P5-1, P5-2, P5-3, P5-4) — PHASE COMPLETE ✅
+- **Overall Platform Progress:** 19 / 44 tasks completed (~43.2%)
 
 ### Honest Status
 - **Implemented:**
@@ -29,12 +29,13 @@
   - P5-1: VectorStoreService protocol (`rag/vector_store.py`) and unified `InMemoryVectorStore` / `QdrantVectorStore` adapters proving N3 (replaceable external integrations); caller remains completely decoupled via `get_vector_store()` factory.
   - P5-2: Multi-format document parser (`rag/parser.py`, `.md`, `.txt`, `.pdf`) and section-aware semantic chunker (`rag/chunker.py`) with configurable size/overlap boundaries, natural sentence/paragraph splitting, and structured citation token generation (`[DocID:Section]`) proving F6.
   - P5-3: Named entity extraction service (`rag/entity_extractor.py`) across products, pricing tiers, compliance frameworks, SLAs, monetary amounts, and cloud infrastructure, plus knowledge chunk indexing pipeline (`rag/indexer.py`) computing 1536-dim embeddings and dual-persisting to relational `knowledge_chunks` and `VectorStoreService` with citations proving F6.
+  - P5-4: Knowledge upload endpoint (`POST /api/v1/knowledge/upload`, `backend/app/api/knowledge.py`) with strict admin RBAC, 10 MB payload cap and allowlist extension validation (`.md`, `.txt`, `.pdf`) proving N7, and `make ingest` automated pipeline (`rag/ingest.py`) discovering and indexing collateral across `sample_data/` proving F6.
 - **Validated Locally:**
-  - 158 unit and API integration tests passing in 7.53s with 92% overall code coverage (`pytest tests/ --cov=backend/app --cov=database --cov=rag`).
-  - Linters clean (`ruff check backend database rag tests`, `ruff format --check backend database rag tests`, `mypy backend database rag tests` with 0 issues in 77 source files).
+  - 173 unit and API integration tests passing in 5.40s with 92% overall code coverage (`pytest tests/ --cov=backend/app --cov=database --cov=rag`).
+  - Linters clean (`ruff check backend database rag tests`, `ruff format --check backend database rag tests`, `mypy backend database rag tests` with 0 issues in 82 source files).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 5 Task P5-4: `make ingest` command and `POST /api/v1/knowledge/upload` endpoint with size + extension validation on branch `feature/rag-ingest-api`.
+  - Phase 6 Task P6-1: `KnowledgeCitation` Pydantic schema (`doc_id`, `section`, `content`, `score`) shared by all retrieval paths on branch `feature/rag-citation-schema`.
