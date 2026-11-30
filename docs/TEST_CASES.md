@@ -117,3 +117,9 @@
 | TC-ENT-005 | `rag.indexer` | End-to-end document index lifecycle: chunking, entity extraction, 1536-dim embedding generation, relational persistence in knowledge_documents and knowledge_chunks tables with section citations [DocID:Section] | PASSED | 2026-11-30 |
 | TC-ENT-006 | `rag.indexer` | Multi-document indexing and vector store population with exact citation tokens and similarity retrieval | PASSED | 2026-11-30 |
 | TC-ENT-007 | `rag.indexer` | Document deduplication via SHA-256 content hash and standalone chunk ingestion without parent document | PASSED | 2026-11-30 |
+| TC-ING-001 | `backend.app.api.knowledge` | POST /api/v1/knowledge/upload unauthenticated 401 and strict admin RBAC (viewer/sdr/operator 403 Forbidden) | PASSED | 2026-11-30 |
+| TC-ING-002 | `backend.app.api.knowledge` | POST /api/v1/knowledge/upload unsupported file extension rejection with 400 Bad Request (N7) | PASSED | 2026-11-30 |
+| TC-ING-003 | `backend.app.api.knowledge` | POST /api/v1/knowledge/upload empty payload and 10 MB file size cap enforcement with 400 Bad Request (N7) | PASSED | 2026-11-30 |
+| TC-ING-004 | `backend.app.api.knowledge` | POST /api/v1/knowledge/upload markdown, plain text, and PDF document upload, chunking, and indexing returning 201 Created (F6) | PASSED | 2026-11-30 |
+| TC-ING-005 | `rag.ingest` | make ingest CLI and run_ingest discovery and indexing across sample_data collateral | PASSED | 2026-11-30 |
+| TC-ING-006 | `rag.ingest` | Ingest summary table formatting and error handling for missing/empty directories | PASSED | 2026-11-30 |
