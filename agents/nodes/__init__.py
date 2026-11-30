@@ -2,6 +2,12 @@
 
 from agents.nodes.crm_lookup import crm_lookup_node
 from agents.nodes.intake_classify import intake_classify_node
+from agents.nodes.knowledge_retrieval import knowledge_retrieval_node
 from agents.nodes.research_enrichment import research_enrichment_node
 
-__all__ = ["crm_lookup_node", "intake_classify_node", "research_enrichment_node"]
+__all__ = [
+    "crm_lookup_node",
+    "intake_classify_node",
+    "knowledge_retrieval_node",
+    "research_enrichment_node",
+]
