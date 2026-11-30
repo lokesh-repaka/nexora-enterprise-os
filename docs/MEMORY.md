@@ -9,8 +9,8 @@
 - **Phase 5 — Knowledge Ingest Pipeline:** 100% (4 of 4 tasks completed: P5-1, P5-2, P5-3, P5-4) — PHASE COMPLETE ✅
 - **Phase 7 — Agent Rules, ICP Formula, and Guardrails:** 100% (4 of 4 tasks completed: P7-1, P7-2, P7-3, P7-4) — PHASE COMPLETE ✅
 - **Phase 8 — Memory System:** 100% (3 of 3 tasks completed: P8-1, P8-2, P8-3) — PHASE COMPLETE ✅
-- **Phase 9 — Workflow Agent Nodes:** 91.7% (11 of 12 tasks completed: P9-1 through P9-11)
-- **Overall Platform Progress:** 41 / 63 tasks completed (~65.1%)
+- **Phase 9 — Workflow Agent Nodes:** 100% (12 of 12 tasks completed: P9-1 through P9-12) — PHASE COMPLETE ✅
+- **Overall Platform Progress:** 42 / 63 tasks completed (~66.7%)
 
 ### Honest Status
 - **Implemented:**
@@ -55,12 +55,13 @@
   - P9-9: `document_generate` specialist node (`agents/nodes/document_generate.py`): Document Agent node generating pre-meeting executive briefing packet (PDF) containing prospect dossier, firmographics, ICP score, grounded product highlights with citations, and meeting agenda; storing in local/object storage; producing deterministic SHA-256 metadata and URL; attaching URL to state for downstream calendar invites; and caching in working memory scratchpad proving F14, F18, and F19.
   - P9-10: `dispatch_sync` specialist node (`agents/nodes/dispatch_sync.py`): Tri-agent execution node uniting Email Agent (outbound dispatch with human-edited draft override priority), Calendar Agent (slot negotiation, booking with video link & attached briefing packet), and CRM Agent (Lead sync, Email Activity timeline logging, stage transition, and follow-up task creation with assignee and deadline); incorporates exponential backoff retries and error isolation proving F12, F13, F14, F15, F16, F18, and F19.
   - P9-11: `followup_schedule` specialist node (`agents/nodes/followup_schedule.py`): Follow-Up Agent node scheduling open opportunity monitoring and follow-up tasks based on configurable FOLLOWUP_SILENCE_DAYS (3 days); evaluating stale lead re-engagement cadences across multi-touch intervals (Step 2 check-in, Step 3 collateral, AE phone escalation); skipping spam/unqualified inquiries; and caching in working memory scratchpad proving F16, F17, F18, and F19.
+  - P9-12: `audit_close` specialist supervisor node (`agents/nodes/audit_close.py`): Business Operations Supervisor node concluding workflow execution: writes immutable episodic interaction record (`update_episodic`) capturing citations, actions taken, and human edit overrides; updates rolling long-term enterprise account dossier (`update_long_term`) with encounter notes, tech stack preferences, and health metrics; persists execution audit log; emits `WORKFLOW_COMPLETE` event via `tracer.event_writer`; and caches final disposition in working memory scratchpad proving F18 and F19.
 - **Validated Locally:**
-  - 365 unit and API integration tests passing with 100% statement coverage on intake, research, CRM, knowledge, qualification, response generator, policy eval, document generate, dispatch sync, and followup schedule nodes and 92% overall coverage (`pytest tests/`).
-  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 14 source files in agents/).
+  - 370 unit and API integration tests passing with 100% statement coverage across all 12 specialist nodes in Phase 9 and 92% overall coverage (`pytest tests/`).
+  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 15 source files in agents/).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 9 Task P9-12: `audit_close node: write episodic memory record; update long-term account dossier; emit final audit log event` on branch `feature/agent-node-audit-close`.
+  - Phase 10 Task P10-1: `LangGraph StateGraph builder wiring all 12 nodes, conditional edges, entry point, and compiling with checkpointer` on branch `feature/langgraph-graph-builder`.

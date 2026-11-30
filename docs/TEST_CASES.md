@@ -243,3 +243,8 @@
 | TC-AGT-042 | `agents.nodes.followup_schedule` | Meeting confirmation monitoring: schedules pre-meeting check-in when calendar event is booked | PASSED | 2026-11-30 |
 | TC-AGT-043 | `agents.nodes.followup_schedule` | Stale lead re-engagement evaluation across progressive silence windows and interaction counts (F17) | PASSED | 2026-11-30 |
 | TC-AGT-044 | `agents.nodes.followup_schedule` | Follow-up monitoring schedule caching in working memory scratchpad (F18) and telemetry tracing (F19) | PASSED | 2026-11-30 |
+| TC-AGT-045 | `agents.nodes.audit_close` | Canonical enterprise close: commits episodic memory record, updates long-term account dossier, and emits completion telemetry (F18, F19) | PASSED | 2026-11-30 |
+| TC-AGT-046 | `agents.nodes.audit_close` | Spam archival close: sets ARCHIVED_SPAM disposition, skips long-term memory updates, preserves immutable episodic audit trail | PASSED | 2026-11-30 |
+| TC-AGT-047 | `agents.nodes.audit_close` | Audit log repository persistence: appends structured audit entry with node action history, citations, and execution telemetry | PASSED | 2026-11-30 |
+| TC-AGT-048 | `agents.nodes.audit_close` | Telemetry event dispatch: emits WORKFLOW_COMPLETE event via tracer.event_writer with sanitized payload (F19) | PASSED | 2026-11-30 |
+| TC-AGT-049 | `agents.nodes.audit_close` | Working memory caching: writes final closing disposition and session metrics to scratchpad (F18) | PASSED | 2026-11-30 |

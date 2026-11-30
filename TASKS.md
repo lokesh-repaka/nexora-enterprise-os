@@ -142,7 +142,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 | P9-9 · `document_generate` node: Document Agent generates pre-meeting briefing packet (PDF) with prospect dossier + product highlights; store in object storage; attach URL to calendar invite | `feature/agent-node-document-gen` | P9-7 | F14 | Completed ✅ |
 | P9-10 · `dispatch_sync` node: Email + Calendar + CRM agents act in concert — send email, create calendar event with video link, write CRM Lead/Activity/Stage, create follow-up task | `feature/agent-node-dispatch-sync` | P9-8, P9-9 | F12, F13, F14, F15, F16 | Completed ✅ |
 | P9-11 · `followup_schedule` node: Follow-Up Agent monitors open opportunities; re-triggers outreach after `FOLLOWUP_SILENCE_DAYS`; continues workflow until closure or disqualification | `feature/agent-node-followup` | P9-10 | F16, F17 | Completed ✅ |
-| P9-12 · `audit_close` node: write episodic memory record; update long-term account dossier; emit final audit log event | `feature/agent-node-audit-close` | P9-11 | F18, F19 | Pending ❌ |
+| P9-12 · `audit_close` node: write episodic memory record; update long-term account dossier; emit final audit log event | `feature/agent-node-audit-close` | P9-11 | F18, F19 | Completed ✅ |
 
 ---
 
@@ -318,10 +318,10 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 6 | RAG retrieval and citation grounding | 4 | 4 ✅ (100%) |
 | 7 | Agent rules, ICP formula, and guardrails | 4 | 4 ✅ (100%) |
 | 8 | Memory system | 3 | 3 ✅ (100%) |
-| 9 | Workflow agent nodes | 12 | 11 ⏳ (91.7%) |
+| 9 | Workflow agent nodes | 12 | 12 ✅ (100%) |
 | 10 | LangGraph workflow engine | 4 | 0 ❌ (0%) |
 | 11 | HITL approval API and dispatch | 3 | 0 ❌ (0%) |
 | 12 | Frontend Operations Control Center | 4 | 0 ❌ (0%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ (0%) |
 | 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **41 (65.1%)** |
+| **Total** | | **63** | **42 (66.7%)** |
