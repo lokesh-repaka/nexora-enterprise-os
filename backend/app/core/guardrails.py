@@ -300,6 +300,10 @@ def process_inbound_content(
     return wrapped, scan_result
 
 
+# Alias for readability
+scan_and_wrap_untrusted_content = process_inbound_content
+
+
 def is_injection_safe(content: str) -> bool:
     """Quick boolean predicate: returns True if content contains no detected injection."""
     return scan_prompt_injection(content).is_safe

@@ -204,3 +204,7 @@
 | TC-AGT-003 | `agents.state` | Strongly-typed Pydantic output schemas for all 11 specialist agent nodes with to_state_update() | PASSED | 2026-11-30 |
 | TC-AGT-004 | `backend.app.core.llm` | FakeChatModel.with_structured_output sync and async execution returning validated Pydantic instances offline (N1, N2) | PASSED | 2026-11-30 |
 | TC-AGT-005 | `backend.app.core.llm` | Fake LLM registration of custom canned responses and validation against canonical TechOps Enterprise Reference Scenario | PASSED | 2026-11-30 |
+| TC-AGT-006 | `agents.nodes.intake_classify` | Ingest email, parse sender display name and domain, extract intent, sentiment, and urgency (F2) | PASSED | 2026-11-30 |
+| TC-AGT-007 | `agents.nodes.intake_classify` | Gate SPAM automatically: classify spam score, archive without human review (workflow_status="ARCHIVED_SPAM") (F3) | PASSED | 2026-11-30 |
+| TC-AGT-008 | `agents.nodes.intake_classify` | Deterministic heuristic spam detection fallback when external LLM is unconfigured or fails | PASSED | 2026-11-30 |
+| TC-AGT-009 | `agents.nodes.intake_classify` | Untrusted inbound email body prompt injection isolation container wrapping (<untrusted_inbound_data>) (N8) | PASSED | 2026-11-30 |
