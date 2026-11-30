@@ -69,7 +69,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 ---
 
-## Phase 5 — Knowledge Ingest Pipeline (Progress: 50.0% — 2/4 completed)
+## Phase 5 — Knowledge Ingest Pipeline (Progress: 100% — 4/4 completed)
 
 > Depends on: P2-4. Parallel with: Phases 3, 4, 7, and 8. Unblocks: Phase 6.
 > Merge order: sequential pipeline — P5-1 → P5-2 → P5-3 → P5-4.
@@ -83,7 +83,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 ---
 
-## Phase 6 — RAG Retrieval and Citation Grounding
+## Phase 6 — RAG Retrieval and Citation Grounding (Progress: 75% — 3/4 completed)
 
 > Depends on: P5-1. Unblocks: Phase 9. Parallel with: Phases 3, 4, 7, and 8.
 > Merge order: P6-1 first (shared citation shape). P6-2 and P6-3 in parallel after it. P6-4 after P6-2.
@@ -310,18 +310,18 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 
 | Phase | Name | Tasks | Done |
 |-------|------|-------|------|
-| 1 | Runtime skeleton | 4 | 0 ❌ |
-| 2 | Persistence and domain data | 4 | 0 ❌ |
-| 3 | Identity and request guards | 4 | 0 ❌ |
-| 4 | Browse API and core contracts | 3 | 0 ❌ |
-| 5 | Knowledge ingest pipeline | 4 | 0 ❌ |
-| 6 | RAG retrieval and citation grounding | 4 | 0 ❌ |
-| 7 | Agent rules, ICP formula, and guardrails | 4 | 0 ❌ |
-| 8 | Memory system | 3 | 0 ❌ |
-| 9 | Workflow agent nodes | 12 | 0 ❌ |
-| 10 | LangGraph workflow engine | 4 | 0 ❌ |
-| 11 | HITL approval API and dispatch | 3 | 0 ❌ |
-| 12 | Frontend Operations Control Center | 4 | 0 ❌ |
-| 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ |
-| 14 | Evaluation, testing, and delivery | 6 | 0 ❌ |
-| **Total** | | **63** | **0 (0%)** |
+| 1 | Runtime skeleton | 4 | 4 ✅ (100%) |
+| 2 | Persistence and domain data | 4 | 4 ✅ (100%) |
+| 3 | Identity and request guards | 4 | 4 ✅ (100%) |
+| 4 | Browse API and core contracts | 3 | 3 ✅ (100%) |
+| 5 | Knowledge ingest pipeline | 4 | 4 ✅ (100%) |
+| 6 | RAG retrieval and citation grounding | 4 | 3 ⏳ (75%) |
+| 7 | Agent rules, ICP formula, and guardrails | 4 | 0 ❌ (0%) |
+| 8 | Memory system | 3 | 0 ❌ (0%) |
+| 9 | Workflow agent nodes | 12 | 0 ❌ (0%) |
+| 10 | LangGraph workflow engine | 4 | 0 ❌ (0%) |
+| 11 | HITL approval API and dispatch | 3 | 0 ❌ (0%) |
+| 12 | Frontend Operations Control Center | 4 | 0 ❌ (0%) |
+| 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ (0%) |
+| 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
+| **Total** | | **63** | **22 (34.9%)** |
