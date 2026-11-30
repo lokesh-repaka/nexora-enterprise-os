@@ -111,7 +111,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 ---
 
-## Phase 8 — Memory System (Progress: 66.7% — 2/3 completed)
+## Phase 8 — Memory System (Progress: 100% — 3/3 completed) — PHASE COMPLETE ✅
 
 > Depends on: P2-3 and P3-3. Parallel with: Phases 4, 5, 6, and 7. Unblocks: Phase 9.
 > Merge order: P8-1 and P8-2 in parallel. P8-3 after both.
@@ -120,7 +120,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 |------|--------|-------|--------|--------|
 | P8-1 · Four-scope memory schemas and protocols: working (Redis), semantic (pgvector), episodic (PostgreSQL), long-term (PostgreSQL + pgvector) | `feature/memory-tier-schemas` | P2-3 | F18 | Completed ✅ |
 | P8-2 · `RedisSaver` LangGraph checkpointer for working state; org facts loader from `org_facts.json` | `feature/memory-redis-checkpointer` | P3-3 | F18 | Completed ✅ |
-| P8-3 · Unified `MemoryService`: `recall()`, `update_episodic()`, `update_long_term()`, `get_account_dossier()` | `feature/memory-service` | P8-1, P8-2 | F18 | Pending ❌ |
+| P8-3 · Unified `MemoryService`: `recall()`, `update_episodic()`, `update_long_term()`, `get_account_dossier()` | `feature/memory-service` | P8-1, P8-2 | F18 | Completed ✅ |
 
 ---
 
@@ -317,11 +317,11 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 5 | Knowledge ingest pipeline | 4 | 4 ✅ (100%) |
 | 6 | RAG retrieval and citation grounding | 4 | 4 ✅ (100%) |
 | 7 | Agent rules, ICP formula, and guardrails | 4 | 4 ✅ (100%) |
-| 8 | Memory system | 3 | 2 ⏳ (66.7%) |
+| 8 | Memory system | 3 | 3 ✅ (100%) |
 | 9 | Workflow agent nodes | 12 | 0 ❌ (0%) |
 | 10 | LangGraph workflow engine | 4 | 0 ❌ (0%) |
 | 11 | HITL approval API and dispatch | 3 | 0 ❌ (0%) |
 | 12 | Frontend Operations Control Center | 4 | 0 ❌ (0%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ (0%) |
 | 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **29 (46.0%)** |
+| **Total** | | **63** | **30 (47.6%)** |

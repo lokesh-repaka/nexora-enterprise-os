@@ -42,6 +42,7 @@ from memory.schemas import (
     WorkingMemoryState,
     validate_memory_scope_isolation,
 )
+from memory.service import MemoryService
 
 __all__ = [
     "AccountDossier",
@@ -58,6 +59,7 @@ __all__ = [
     "LongTermMemoryStore",
     "MemoryScope",
     "MemoryScopeViolationError",
+    "MemoryService",
     "OrgFacts",
     "OrgFactsLoader",
     "PricingAndCommercialsFacts",
