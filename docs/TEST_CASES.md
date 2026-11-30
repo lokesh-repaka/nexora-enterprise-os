@@ -194,3 +194,8 @@
 | TC-MEM-010 | `memory.checkpoint` | Synchronous RedisSaver checkpointer operations (put, get_tuple, list, delete_thread) backed by fakeredis | PASSED | 2026-11-30 |
 | TC-MEM-011 | `memory.checkpoint` | Asynchronous RedisSaver checkpointer operations (aput, aget_tuple, adelete_thread) with async FakeRedis | PASSED | 2026-11-30 |
 | TC-MEM-012 | `memory.checkpoint` | LangGraph StateGraph.compile(checkpointer=saver) state persistence, step execution, and resumption from checkpoint | PASSED | 2026-11-30 |
+| TC-MEM-013 | `memory.service` | MemoryService.update_long_term creation, incremental rolling notes, agreed constraints, and dossier retrieval | PASSED | 2026-11-30 |
+| TC-MEM-014 | `memory.service` | Cross-scope boundary isolation enforcement: MemoryScopeViolationError raised on promotion without explicit permission | PASSED | 2026-11-30 |
+| TC-MEM-015 | `memory.service` | MemoryService.update_episodic immutable interaction logging with actions taken, citations, and human edits | PASSED | 2026-11-30 |
+| TC-MEM-016 | `memory.service` | MemoryService.recall unified query aggregating semantic knowledge chunks, episodic history, and account dossier | PASSED | 2026-11-30 |
+| TC-MEM-017 | `memory.service` / `memory.memory_service` | test_memory_persistence_across_sessions: multi-session working state purge, episodic history tracking, and long-term dossier persistence (F18) | PASSED | 2026-11-30 |
