@@ -13,6 +13,7 @@ from typing import Any
 from langchain_core.embeddings import Embeddings
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from backend.app.core.guardrails import scan_prompt_injection
 from backend.app.core.llm import get_embedding_model
 from backend.app.core.logging import get_logger
 from backend.app.models.knowledge import KnowledgeChunk, KnowledgeDocument
@@ -141,6 +142,11 @@ class KnowledgeIndexer:
             for k, val_list in entities.to_dict().items():
                 aggregated_entities[k].update(val_list)
 
+            chunk_scan = scan_prompt_injection(chunk.content)
+            has_injection_risk = chunk_scan.injection_risk or doc.metadata.get(
+                "injection_risk", False
+            )
+
             chunk_meta = {
                 **chunk.metadata,
                 "document_id": str(doc_record.id),
@@ -151,7 +157,10 @@ class KnowledgeIndexer:
                 "all_entities": entities.all_entities(),
                 "token_count": chunk.token_count,
                 "page": chunk.page,
+                "injection_risk": has_injection_risk,
             }
+            if chunk_scan.detected_patterns:
+                chunk_meta["injection_patterns"] = chunk_scan.detected_patterns
             chunk.metadata = chunk_meta
 
             # Deterministic UUID based on document id and chunk index

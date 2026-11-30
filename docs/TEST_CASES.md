@@ -158,3 +158,11 @@
 | TC-RULE-006 | `agents.rules` | Lead tier categorization (TIER_1_ENTERPRISE, TIER_2_MIDMARKET, TIER_3_SELFSERVE, UNQUALIFIED) | PASSED | 2026-11-30 |
 | TC-RULE-007 | `agents.rules` | Territory AE assignment routing based on tier and geographic regions (F9) | PASSED | 2026-11-30 |
 | TC-RULE-008 | `agents.rules` | Deterministic HITL gate trigger evaluation (deal > $25k, discount, FRUSTRATED, P1_CRITICAL, confidence < 0.90, KNOWLEDGE_GAP) (F10) | PASSED | 2026-11-30 |
+| TC-GUARD-001 | `backend.app.core.guardrails` | Benign inquiry zero-risk detection (SAFE, risk_score 0.0, is_safe True) (N8) | PASSED | 2026-11-30 |
+| TC-GUARD-002 | `backend.app.core.guardrails` | Instruction disregard and override attempt detection (ignore/disregard/bypass rules) (N8) | PASSED | 2026-11-30 |
+| TC-GUARD-003 | `backend.app.core.guardrails` | Persona hijacking, DAN mode, and developer override mode detection | PASSED | 2026-11-30 |
+| TC-GUARD-004 | `backend.app.core.guardrails` | System prompt, hidden instruction, and credential exfiltration detection | PASSED | 2026-11-30 |
+| TC-GUARD-005 | `backend.app.core.guardrails` | Policy governance and HITL approval bypass attempt detection | PASSED | 2026-11-30 |
+| TC-GUARD-006 | `backend.app.core.guardrails` | XML isolation container wrapping (<untrusted_inbound_data>) and tag breakout neutralization (N8) | PASSED | 2026-11-30 |
+| TC-GUARD-007 | `backend.app.core.guardrails` | Canonical hostile vendor note regression test (hostile_vendor_note.md, injection_risk True, CRITICAL) (N8) | PASSED | 2026-11-30 |
+| TC-GUARD-008 | `backend.app.core.guardrails` | Deterministic rules engine immunity to adversarial injection instructions and prompt manipulation (N8, F8, F10) | PASSED | 2026-11-30 |

@@ -9,6 +9,7 @@ from typing import Any
 
 from pypdf import PdfReader
 
+from backend.app.core.guardrails import scan_prompt_injection
 from backend.app.core.logging import get_logger
 
 logger = get_logger(__name__)
@@ -88,11 +89,20 @@ class DocumentParser:
         meta["source_filename"] = filename
 
         if ext == ".md":
-            return cls._parse_markdown(content, resolved_doc_id, meta)
+            parsed = cls._parse_markdown(content, resolved_doc_id, meta)
         elif ext == ".pdf":
-            return cls._parse_pdf(content, resolved_doc_id, meta)
+            parsed = cls._parse_pdf(content, resolved_doc_id, meta)
         else:
-            return cls._parse_plain_text(content, resolved_doc_id, meta)
+            parsed = cls._parse_plain_text(content, resolved_doc_id, meta)
+
+        # Security check: scan for prompt injection attempts (N8)
+        scan = scan_prompt_injection(parsed.text)
+        parsed.metadata["injection_risk"] = scan.injection_risk
+        parsed.metadata["injection_score"] = scan.risk_score
+        if scan.detected_patterns:
+            parsed.metadata["injection_patterns"] = scan.detected_patterns
+
+        return parsed
 
     @classmethod
     def _parse_markdown(

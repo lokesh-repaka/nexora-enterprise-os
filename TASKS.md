@@ -105,7 +105,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
 | P7-1 · `agents/rules.py`: ICP scoring formula, tier classification, HITL gate condition evaluation, territory routing | `feature/policy-routing-rules` | P2-1 | F8, F9, F10 | Completed ✅ |
-| P7-2 · Guardrails injection scan: wrap all inbound email body and document content; flag `injection_risk`; test with hostile vendor note | `feature/guardrails-injection-isolation` | P2-1 | N8 | Pending ❌ |
+| P7-2 · Guardrails injection scan: wrap all inbound email body and document content; flag `injection_risk`; test with hostile vendor note | `feature/guardrails-injection-isolation` | P2-1 | N8 | Completed ✅ |
 | P7-3 · Upload content validation: extension allowlist, size cap, secret scrub before chunking | `feature/guardrails-upload-scrub` | P2-1 | N7, N8 | Pending ❌ |
 | P7-4 · `backend/app/core/observability.py`: node tracer, `workflow_events` writer, `X-Trace-Id` propagation | `feature/observability-tracer` | P2-1 | F19 | Pending ❌ |
 
@@ -316,7 +316,7 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 4 | Browse API and core contracts | 3 | 3 ✅ (100%) |
 | 5 | Knowledge ingest pipeline | 4 | 4 ✅ (100%) |
 | 6 | RAG retrieval and citation grounding | 4 | 4 ✅ (100%) |
-| 7 | Agent rules, ICP formula, and guardrails | 4 | 1 ⏳ (25%) |
+| 7 | Agent rules, ICP formula, and guardrails | 4 | 2 ⏳ (50%) |
 | 8 | Memory system | 3 | 0 ❌ (0%) |
 | 9 | Workflow agent nodes | 12 | 0 ❌ (0%) |
 | 10 | LangGraph workflow engine | 4 | 0 ❌ (0%) |
@@ -324,4 +324,4 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 12 | Frontend Operations Control Center | 4 | 0 ❌ (0%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ (0%) |
 | 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **24 (38.1%)** |
+| **Total** | | **63** | **25 (39.7%)** |
