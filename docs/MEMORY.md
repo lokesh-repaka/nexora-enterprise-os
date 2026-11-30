@@ -50,12 +50,13 @@
   - P9-4: `crm_lookup` specialist node (`agents/nodes/crm_lookup.py`): CRM Agent node querying Salesforce via MCP protocol by email/domain, deduplicating against existing accounts/contacts, auto-creating net-new Leads with account association, and caching interaction history in working memory scratchpad proving F5, F18, and F19.
   - P9-5: `knowledge_retrieval` specialist node (`agents/nodes/knowledge_retrieval.py`): Knowledge Agent node executing hybrid RAG (dense vector + sparse BM25 + RRF fusion + cross-encoder reranker), canonical `[DocID:Section]` citation formatting, deterministic `KNOWLEDGE_GAP` threshold evaluation, and working memory scratchpad caching proving F6, F7, F18, and F19.
   - P9-6: `lead_qualification` specialist node (`agents/nodes/lead_qualification.py`): Supervisor node computing deterministic ICP score S in [0, 100] via `rules.py` formula, categorizing lead tier (Tier 1 Enterprise, Tier 2 MidMarket, Tier 3 SelfServe, Unqualified), assigning sales territory Account Executives, calculating Decimal ACV estimates, and caching in working memory scratchpad proving F8, F9, F18, and F19.
+  - P9-7: `response_generator` specialist node (`agents/nodes/response_generator.py`): Email Agent node synthesizing grounded outbound responses with inline `[DocID:Section]` citations, enforcing citation verification and ungrounded claim blocking via `detect_and_block_ungrounded_claims`, intercepting `KNOWLEDGE_GAP` with safe specialist deferrals, and caching draft in working memory scratchpad proving F7, F18, and F19.
 - **Validated Locally:**
-  - 342 unit and API integration tests passing with 100% statement coverage on intake, research, CRM, knowledge, and qualification nodes and 92% overall coverage (`pytest tests/`).
-  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 9 source files in agents/).
+  - 345 unit and API integration tests passing with 100% statement coverage on intake, research, CRM, knowledge, qualification, and response generator nodes and 92% overall coverage (`pytest tests/`).
+  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 10 source files in agents/).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 9 Task P9-7: `response_generator node: assemble draft body with inline citations; block ungrounded claims; compute confidence score` on branch `feature/agent-node-response-gen`.
+  - Phase 9 Task P9-8: `policy_eval node: evaluate all HITL gate conditions from rules.py; set hitl_required and hitl_reasons` on branch `feature/agent-node-policy-eval`.

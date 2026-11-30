@@ -221,3 +221,6 @@
 | TC-AGT-020 | `agents.nodes.lead_qualification` | Deterministic ICP lead scoring S in [0, 100] and golden 88.0 scenario replication (F8) | PASSED | 2026-11-30 |
 | TC-AGT-021 | `agents.nodes.lead_qualification` | Lead tier categorization (TIER_1_ENTERPRISE, TIER_2_MIDMARKET, TIER_3_SELFSERVE, UNQUALIFIED) (F9) | PASSED | 2026-11-30 |
 | TC-AGT-022 | `agents.nodes.lead_qualification` | Sales territory AE routing resolution and monetary Decimal ACV assignment (F9) | PASSED | 2026-11-30 |
+| TC-AGT-023 | `agents.nodes.response_generator` | Grounded draft response generation with canonical inline [DocID:Section] citations (F7) | PASSED | 2026-11-30 |
+| TC-AGT-024 | `agents.nodes.response_generator` | Deterministic blocking and neutralization of ungrounded or hallucinated claims ([UNGROUNDED:<token>]) (F7) | PASSED | 2026-11-30 |
+| TC-AGT-025 | `agents.nodes.response_generator` | KNOWLEDGE_GAP state interception: blocks factual claims and routes safe deferral to specialist review (F7) | PASSED | 2026-11-30 |
