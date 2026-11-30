@@ -228,3 +228,8 @@
 | TC-AGT-027 | `agents.nodes.policy_eval` | Policy evaluation triggers: FRUSTRATED sentiment, P1 urgency, and KNOWLEDGE_GAP (F10) | PASSED | 2026-11-30 |
 | TC-AGT-028 | `agents.nodes.policy_eval` | Auto-bypass policy evaluation for clean low-value inquiries (requires_hitl=False, AUTO_BYPASS) (F10) | PASSED | 2026-11-30 |
 | TC-AGT-029 | `agents.nodes.policy_eval` | Policy evaluation state and trigger reasons caching in working memory scratchpad (F18) | PASSED | 2026-11-30 |
+| TC-AGT-030 | `agents.nodes.document_generate` | Pre-meeting briefing packet PDF generation with executive prospect dossier and grounded citations (F14) | PASSED | 2026-11-30 |
+| TC-AGT-031 | `agents.nodes.document_generate` | Object storage persistence with deterministic SHA-256 hash, URL generation, and page count verification (F14) | PASSED | 2026-11-30 |
+| TC-AGT-032 | `agents.nodes.document_generate` | Graceful fallback and minimal state handling for pre-meeting briefing packet generation | PASSED | 2026-11-30 |
+| TC-AGT-033 | `agents.nodes.document_generate` | Multi-page PDF generation and precise xref offset construction with pypdf validation | PASSED | 2026-11-30 |
+| TC-AGT-034 | `agents.nodes.document_generate` | Briefing packet document metadata caching in working memory scratchpad (F18) and calendar attachment readiness | PASSED | 2026-11-30 |
