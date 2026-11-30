@@ -5,6 +5,7 @@ from agents.nodes.intake_classify import intake_classify_node
 from agents.nodes.knowledge_retrieval import knowledge_retrieval_node
 from agents.nodes.lead_qualification import lead_qualification_node
 from agents.nodes.research_enrichment import research_enrichment_node
+from agents.nodes.response_generator import response_generator_node
 
 __all__ = [
     "crm_lookup_node",
@@ -12,4 +13,5 @@ __all__ = [
     "knowledge_retrieval_node",
     "lead_qualification_node",
     "research_enrichment_node",
+    "response_generator_node",
 ]
