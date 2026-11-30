@@ -5,6 +5,7 @@ Enforces 100% offline isolation when LLM_PROVIDER=fake.
 """
 
 import hashlib
+from decimal import Decimal
 from typing import Any
 
 from langchain_core.callbacks.manager import (
@@ -15,7 +16,8 @@ from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
-from pydantic import Field, SecretStr
+from langchain_core.runnables import Runnable, RunnableConfig
+from pydantic import BaseModel, Field, SecretStr, ValidationError
 
 from backend.app.core.config import get_settings
 
@@ -31,12 +33,118 @@ SUPPORTED_PROVIDERS = (
 )
 
 
+def _generate_default_for_type(field_name: str, annotation: Any) -> Any:
+    """Generate sensible mock defaults for Pydantic fields based on name and type."""
+    name_lower = field_name.lower()
+    if name_lower == "intent":
+        return "INQUIRY"
+    if name_lower == "sentiment":
+        return "NEUTRAL"
+    if name_lower == "urgency":
+        return "MEDIUM"
+    if name_lower == "lead_tier":
+        return "TIER_1_ENTERPRISE"
+    if name_lower == "workflow_status":
+        return "COMPLETED"
+    if name_lower == "hitl_status":
+        return "NONE"
+    if name_lower == "draft_subject":
+        return "Re: Inquiry"
+    if name_lower == "draft_response":
+        return "Thank you for reaching out."
+    if "score" in name_lower or "confidence" in name_lower:
+        return 0.95
+    if "acv" in name_lower or "amount" in name_lower:
+        return Decimal("35000.00")
+    if "count" in name_lower or "headcount" in name_lower:
+        return 100
+    if "citations" in name_lower:
+        return []
+
+    origin = getattr(annotation, "__origin__", None)
+    if origin is list or annotation is list:
+        return []
+    if origin is dict or annotation is dict:
+        return {}
+    if annotation in (int, float):
+        return 0
+    if annotation is bool:
+        return False
+    if annotation is Decimal:
+        return Decimal("0.00")
+    if annotation is str:
+        return f"mock_{field_name}"
+    return None
+
+
+class FakeStructuredOutputRunnable(Runnable):
+    """Runnable executing structured output extraction offline without live LLM calls."""
+
+    def __init__(self, model: "FakeChatModel", schema: Any) -> None:
+        self.model = model
+        self.schema = schema
+
+    def _resolve_output(self) -> Any:
+        # Check custom registered canned responses
+        schema_key = self.schema
+        schema_name = getattr(self.schema, "__name__", str(self.schema))
+        if schema_key in self.model.structured_responses:
+            return self.model.structured_responses[schema_key]
+        if schema_name in self.model.structured_responses:
+            return self.model.structured_responses[schema_name]
+
+        # Construct Pydantic model instance if schema is BaseModel subclass
+        if isinstance(self.schema, type) and issubclass(self.schema, BaseModel):
+            kwargs: dict[str, Any] = {}
+            for name, field in self.schema.model_fields.items():
+                if (
+                    field.is_required()
+                    and field.default in (None, ...)
+                    and field.default_factory is None
+                ):
+                    kwargs[name] = _generate_default_for_type(name, field.annotation)
+                elif field.default in ("", 0, 0.0):
+                    val = _generate_default_for_type(name, field.annotation)
+                    if val not in (None, "", 0, 0.0):
+                        kwargs[name] = val
+            try:
+                return self.schema(**kwargs)
+            except (ValueError, TypeError, ValidationError):
+                return self.schema.model_construct(**kwargs)
+
+        if isinstance(self.schema, dict):
+            return {}
+
+        return self.schema()
+
+    def invoke(
+        self, input: Any, config: RunnableConfig | None = None, **kwargs: Any
+    ) -> Any:
+        return self._resolve_output()
+
+    async def ainvoke(
+        self, input: Any, config: RunnableConfig | None = None, **kwargs: Any
+    ) -> Any:
+        return self._resolve_output()
+
+
 class FakeChatModel(BaseChatModel):
     """Deterministic offline chat model for offline testing and verification."""
 
     model_name: str = "fake-model"
     fixed_response: str | None = None
     responses: list[str] = Field(default_factory=list)
+    structured_responses: dict[Any, Any] = Field(default_factory=dict)
+
+    def register_structured_response(self, schema: type[Any], response: Any) -> None:
+        """Register a canned structured response instance for a specific schema type."""
+        self.structured_responses[schema] = response
+        schema_name = getattr(schema, "__name__", str(schema))
+        self.structured_responses[schema_name] = response
+
+    def with_structured_output(self, schema: Any, **kwargs: Any) -> Runnable:
+        """Return a runnable that parses model output into the specified schema (N1, N2)."""
+        return FakeStructuredOutputRunnable(model=self, schema=schema)
 
     def _generate(
         self,

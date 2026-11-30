@@ -199,3 +199,8 @@
 | TC-MEM-015 | `memory.service` | MemoryService.update_episodic immutable interaction logging with actions taken, citations, and human edits | PASSED | 2026-11-30 |
 | TC-MEM-016 | `memory.service` | MemoryService.recall unified query aggregating semantic knowledge chunks, episodic history, and account dossier | PASSED | 2026-11-30 |
 | TC-MEM-017 | `memory.service` / `memory.memory_service` | test_memory_persistence_across_sessions: multi-session working state purge, episodic history tracking, and long-term dossier persistence (F18) | PASSED | 2026-11-30 |
+| TC-AGT-001 | `agents.state` | create_initial_agent_state initialization of canonical AgentState schema across all 12 nodes with safe invariants (F1, F18) | PASSED | 2026-11-30 |
+| TC-AGT-002 | `agents.state` | Partial dictionary state updates, execution history accumulation (node_history), and error recording | PASSED | 2026-11-30 |
+| TC-AGT-003 | `agents.state` | Strongly-typed Pydantic output schemas for all 11 specialist agent nodes with to_state_update() | PASSED | 2026-11-30 |
+| TC-AGT-004 | `backend.app.core.llm` | FakeChatModel.with_structured_output sync and async execution returning validated Pydantic instances offline (N1, N2) | PASSED | 2026-11-30 |
+| TC-AGT-005 | `backend.app.core.llm` | Fake LLM registration of custom canned responses and validation against canonical TechOps Enterprise Reference Scenario | PASSED | 2026-11-30 |
