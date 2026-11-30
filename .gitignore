@@ -48,6 +48,7 @@ coverage.xml
 /data/*.db
 /data/*.db-shm
 /data/*.db-wal
+/data/storage/
 
 # Terraform state & cache
 **/.terraform/

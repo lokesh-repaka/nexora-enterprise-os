@@ -133,13 +133,27 @@ class RedisSaver(BaseCheckpointSaver[str]):
         index_key = f"{self._prefix}_idx:{thread_id}:{checkpoint_ns}"
 
         if not checkpoint_id:
-            checkpoint_id = client.lindex(index_key, -1)
-            if not checkpoint_id:
+            raw_id = client.lindex(index_key, -1)
+            if not raw_id:
                 return None
+            checkpoint_id = (
+                raw_id.decode("utf-8") if isinstance(raw_id, bytes) else str(raw_id)
+            )
+        elif isinstance(checkpoint_id, bytes):
+            checkpoint_id = checkpoint_id.decode("utf-8")
 
         chk_key = f"{self._prefix}:{thread_id}:{checkpoint_ns}:{checkpoint_id}"
-        data = client.hgetall(chk_key)
-        if not data or "checkpoint" not in data:
+        raw_data = client.hgetall(chk_key)
+        if not raw_data:
+            return None
+
+        data = {
+            k.decode("utf-8") if isinstance(k, bytes) else str(k): (
+                v.decode("utf-8") if isinstance(v, bytes) else str(v)
+            )
+            for k, v in raw_data.items()
+        }
+        if "checkpoint" not in data:
             return None
 
         checkpoint = _decode_typed(self.serde, data["checkpoint"])
@@ -163,7 +177,8 @@ class RedisSaver(BaseCheckpointSaver[str]):
         raw_writes = client.lrange(writes_key, 0, -1) or []
         pending_writes: list[PendingWrite] = []
         for raw in raw_writes:
-            w_data = json.loads(raw)
+            raw_str = raw.decode("utf-8") if isinstance(raw, bytes) else raw
+            w_data = json.loads(raw_str)
             val = _decode_typed(self.serde, w_data["val"])
             pending_writes.append((w_data["task_id"], w_data["channel"], val))
 
@@ -321,13 +336,27 @@ class RedisSaver(BaseCheckpointSaver[str]):
         index_key = f"{self._prefix}_idx:{thread_id}:{checkpoint_ns}"
 
         if not checkpoint_id:
-            checkpoint_id = await client.lindex(index_key, -1)
-            if not checkpoint_id:
+            raw_id = await client.lindex(index_key, -1)
+            if not raw_id:
                 return None
+            checkpoint_id = (
+                raw_id.decode("utf-8") if isinstance(raw_id, bytes) else str(raw_id)
+            )
+        elif isinstance(checkpoint_id, bytes):
+            checkpoint_id = checkpoint_id.decode("utf-8")
 
         chk_key = f"{self._prefix}:{thread_id}:{checkpoint_ns}:{checkpoint_id}"
-        data = await client.hgetall(chk_key)
-        if not data or "checkpoint" not in data:
+        raw_data = await client.hgetall(chk_key)
+        if not raw_data:
+            return None
+
+        data = {
+            k.decode("utf-8") if isinstance(k, bytes) else str(k): (
+                v.decode("utf-8") if isinstance(v, bytes) else str(v)
+            )
+            for k, v in raw_data.items()
+        }
+        if "checkpoint" not in data:
             return None
 
         checkpoint = _decode_typed(self.serde, data["checkpoint"])
@@ -350,7 +379,8 @@ class RedisSaver(BaseCheckpointSaver[str]):
         raw_writes = await client.lrange(writes_key, 0, -1) or []
         pending_writes: list[PendingWrite] = []
         for raw in raw_writes:
-            w_data = json.loads(raw)
+            raw_str = raw.decode("utf-8") if isinstance(raw, bytes) else raw
+            w_data = json.loads(raw_str)
             val = _decode_typed(self.serde, w_data["val"])
             pending_writes.append((w_data["task_id"], w_data["channel"], val))
 
