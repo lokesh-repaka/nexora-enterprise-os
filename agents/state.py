@@ -277,6 +277,17 @@ class InboundEmailPayload(TypedDict):
     sanitized_body: str
 
 
+def reduce_node_history(left: list[str], right: list[str]) -> list[str]:
+    """Reducer that appends new nodes, handling both full list updates and delta updates."""
+    if not left:
+        return list(right)
+    if not right:
+        return list(left)
+    if len(right) >= len(left) and right[: len(left)] == left:
+        return list(right)
+    return left + right
+
+
 class AgentState(TypedDict):
     """Canonical LangGraph state graph dictionary shared across all 12 specialist nodes.
 
@@ -289,7 +300,7 @@ class AgentState(TypedDict):
     workflow_session_id: NotRequired[str | None]
     workflow_status: str
     current_node: str | None
-    node_history: Annotated[list[str], operator.add]
+    node_history: Annotated[list[str], reduce_node_history]
     errors: Annotated[list[dict[str, Any]], operator.add]
     messages: Annotated[list[Any], operator.add]
 

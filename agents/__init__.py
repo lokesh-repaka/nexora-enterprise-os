@@ -1,5 +1,13 @@
 """Agent package for NEXORA (Phase 7 & Phase 9/10)."""
 
+from agents.graph import (
+    GRAPH_EDGES,
+    GRAPH_NODES,
+    build_graph,
+    route_hitl_wait,
+    route_intake,
+    route_policy_eval,
+)
 from agents.rules import (
     HitlEvaluationResult,
     IcpScoreBreakdown,
@@ -30,6 +38,8 @@ from agents.state import (
 )
 
 __all__ = [
+    "GRAPH_EDGES",
+    "GRAPH_NODES",
     "AgentState",
     "AuditCloseOutput",
     "BaseNodeOutput",
@@ -49,9 +59,13 @@ __all__ = [
     "ResponseGeneratorOutput",
     "Territory",
     "TerritoryAssignment",
+    "build_graph",
     "calculate_icp_score",
     "classify_lead_tier",
     "create_initial_agent_state",
     "evaluate_hitl_triggers",
     "resolve_territory_routing",
+    "route_hitl_wait",
+    "route_intake",
+    "route_policy_eval",
 ]

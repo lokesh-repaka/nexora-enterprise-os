@@ -248,3 +248,12 @@
 | TC-AGT-047 | `agents.nodes.audit_close` | Audit log repository persistence: appends structured audit entry with node action history, citations, and execution telemetry | PASSED | 2026-11-30 |
 | TC-AGT-048 | `agents.nodes.audit_close` | Telemetry event dispatch: emits WORKFLOW_COMPLETE event via tracer.event_writer with sanitized payload (F19) | PASSED | 2026-11-30 |
 | TC-AGT-049 | `agents.nodes.audit_close` | Working memory caching: writes final closing disposition and session metrics to scratchpad (F18) | PASSED | 2026-11-30 |
+| TC-WFL-001 | `agents.graph` | LangGraph StateGraph topology verification: GRAPH_NODES has exactly 12 nodes matching OCC frontend contracts (F1-F20) | PASSED | 2026-12-01 |
+| TC-WFL-002 | `agents.graph` | CompiledStateGraph structure: registers all 12 nodes, START entrypoint, and checkpointer instance | PASSED | 2026-12-01 |
+| TC-WFL-003 | `agents.graph` | Conditional routing `route_intake`: routes spam directly to `audit_close`, legitimate inquiries to `research_enrichment` (F3) | PASSED | 2026-12-01 |
+| TC-WFL-004 | `agents.graph` | Conditional routing `route_policy_eval`: routes high-stakes inquiries to `hitl_wait`, clean inquiries to `dispatch_sync` (F10) | PASSED | 2026-12-01 |
+| TC-WFL-005 | `agents.graph` | Conditional routing `route_hitl_wait`: routes approval to `dispatch_sync`, operator rejection to `audit_close` (F11) | PASSED | 2026-12-01 |
+| TC-WFL-006 | `agents.graph` | End-to-end spam short-circuiting: inbound spam terminates at `audit_close` with `ARCHIVED_SPAM`, bypassing CRM and dispatch | PASSED | 2026-12-01 |
+| TC-WFL-007 | `agents.graph` | End-to-end autonomous flow: clean inquiry bypassing HITL flows across all nodes to completion with `COMPLETED` and `email_sent=True` | PASSED | 2026-12-01 |
+| TC-WFL-008 | `agents.graph` | Durable pause-and-resume execution: high-stakes inquiry interrupts before `hitl_wait`, checkpoints state, and resumes to completion | PASSED | 2026-12-01 |
+| TC-WFL-009 | `agents.graph` | Operator rejection flow: human review rejection in OCC routes from `hitl_wait` directly to `audit_close` with `REJECTED`, suppressing dispatch | PASSED | 2026-12-01 |
