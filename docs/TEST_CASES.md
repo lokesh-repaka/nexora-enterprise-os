@@ -218,3 +218,6 @@
 | TC-AGT-017 | `agents.nodes.knowledge_retrieval` | Hybrid RAG retrieval (BM25 + dense + RRF + reranker) with canonical [DocID:Section] grounded citations (F6, F7) | PASSED | 2026-11-30 |
 | TC-AGT-018 | `agents.nodes.knowledge_retrieval` | Deterministic KNOWLEDGE_GAP detection when top-k similarity is below min threshold (0.70) (F7) | PASSED | 2026-11-30 |
 | TC-AGT-019 | `agents.nodes.knowledge_retrieval` | Caching of retrieval query, citations, and confidence in working memory scratchpad (F18) | PASSED | 2026-11-30 |
+| TC-AGT-020 | `agents.nodes.lead_qualification` | Deterministic ICP lead scoring S in [0, 100] and golden 88.0 scenario replication (F8) | PASSED | 2026-11-30 |
+| TC-AGT-021 | `agents.nodes.lead_qualification` | Lead tier categorization (TIER_1_ENTERPRISE, TIER_2_MIDMARKET, TIER_3_SELFSERVE, UNQUALIFIED) (F9) | PASSED | 2026-11-30 |
+| TC-AGT-022 | `agents.nodes.lead_qualification` | Sales territory AE routing resolution and monetary Decimal ACV assignment (F9) | PASSED | 2026-11-30 |

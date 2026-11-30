@@ -136,7 +136,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 | P9-3 · `research_enrichment` node: Tavily/Web MCP call, build structured dossier, cache in working memory | `feature/agent-node-research` | P9-1 | F4 | Completed ✅ |
 | P9-4 · `crm_lookup` node: Salesforce MCP query by email/domain, deduplication, net-new Lead creation | `feature/agent-node-crm-lookup` | P9-1 | F5 | Completed ✅ |
 | P9-5 · `knowledge_retrieval` node: hybrid RAG call, citation assembly, `KNOWLEDGE_GAP` propagation to state | `feature/agent-node-knowledge` | P9-1 | F6, F7 | Completed ✅ |
-| P9-6 · `lead_qualification` node: apply ICP formula from `rules.py`, assign tier, resolve territory AE routing | `feature/agent-node-qualification` | P9-1 | F8, F9 | Pending ❌ |
+| P9-6 · `lead_qualification` node: apply ICP formula from `rules.py`, assign tier, resolve territory AE routing | `feature/agent-node-qualification` | P9-1 | F8, F9 | Completed ✅ |
 | P9-7 · `response_generator` node: assemble draft body with inline citations; block ungrounded claims; compute confidence score | `feature/agent-node-response-gen` | P9-5, P9-6 | F7 | Pending ❌ |
 | P9-8 · `policy_eval` node: evaluate all HITL gate conditions from `rules.py`; set `hitl_required` and `hitl_reasons` | `feature/agent-node-policy-eval` | P9-7 | F10 | Pending ❌ |
 | P9-9 · `document_generate` node: Document Agent generates pre-meeting briefing packet (PDF) with prospect dossier + product highlights; store in object storage; attach URL to calendar invite | `feature/agent-node-document-gen` | P9-7 | F14 | Pending ❌ |
@@ -318,10 +318,10 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 6 | RAG retrieval and citation grounding | 4 | 4 ✅ (100%) |
 | 7 | Agent rules, ICP formula, and guardrails | 4 | 4 ✅ (100%) |
 | 8 | Memory system | 3 | 3 ✅ (100%) |
-| 9 | Workflow agent nodes | 12 | 5 ⏳ (41.7%) |
+| 9 | Workflow agent nodes | 12 | 6 ⏳ (50.0%) |
 | 10 | LangGraph workflow engine | 4 | 0 ❌ (0%) |
 | 11 | HITL approval API and dispatch | 3 | 0 ❌ (0%) |
 | 12 | Frontend Operations Control Center | 4 | 0 ❌ (0%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ (0%) |
 | 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **35 (55.6%)** |
+| **Total** | | **63** | **36 (57.1%)** |
