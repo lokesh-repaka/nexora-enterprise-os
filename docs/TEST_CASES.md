@@ -189,3 +189,8 @@
 | TC-MEM-005 | `memory.schemas` | AccountDossier rolling history, relationship health, agreed constraints, and tech stack tracking (FR-MEM-03) | PASSED | 2026-11-30 |
 | TC-MEM-006 | `memory.schemas` | Cross-scope memory isolation enforcement: MemoryScopeViolationError raised on unprompted working state leakage (F18) | PASSED | 2026-11-30 |
 | TC-MEM-007 | `memory.protocols` / `memory.in_memory` | Runtime checkable protocol conformance across Working, Semantic, Episodic, and Long-Term stores with 100% offline CRUD | PASSED | 2026-11-30 |
+| TC-MEM-008 | `memory.org_facts` | Strongly typed Pydantic v2 parsing of sample_data/org_facts.json across Company, Leadership, Product, Compliance, Pricing, and Governance | PASSED | 2026-11-30 |
+| TC-MEM-009 | `memory.org_facts` | Query helper methods (get_product, get_pricing_tier) and conversion to SemanticMemoryRecord chunks with metadata | PASSED | 2026-11-30 |
+| TC-MEM-010 | `memory.checkpoint` | Synchronous RedisSaver checkpointer operations (put, get_tuple, list, delete_thread) backed by fakeredis | PASSED | 2026-11-30 |
+| TC-MEM-011 | `memory.checkpoint` | Asynchronous RedisSaver checkpointer operations (aput, aget_tuple, adelete_thread) with async FakeRedis | PASSED | 2026-11-30 |
+| TC-MEM-012 | `memory.checkpoint` | LangGraph StateGraph.compile(checkpointer=saver) state persistence, step execution, and resumption from checkpoint | PASSED | 2026-11-30 |
