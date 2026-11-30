@@ -9,8 +9,8 @@
 - **Phase 5 — Knowledge Ingest Pipeline:** 100% (4 of 4 tasks completed: P5-1, P5-2, P5-3, P5-4) — PHASE COMPLETE ✅
 - **Phase 7 — Agent Rules, ICP Formula, and Guardrails:** 100% (4 of 4 tasks completed: P7-1, P7-2, P7-3, P7-4) — PHASE COMPLETE ✅
 - **Phase 8 — Memory System:** 100% (3 of 3 tasks completed: P8-1, P8-2, P8-3) — PHASE COMPLETE ✅
-- **Phase 9 — Workflow Agent Nodes:** 16.7% (2 of 12 tasks completed: P9-1, P9-2)
-- **Overall Platform Progress:** 32 / 63 tasks completed (~50.8%)
+- **Phase 9 — Workflow Agent Nodes:** 75.0% (9 of 12 tasks completed: P9-1 through P9-9)
+- **Overall Platform Progress:** 39 / 63 tasks completed (~61.9%)
 
 ### Honest Status
 - **Implemented:**
@@ -52,12 +52,13 @@
   - P9-6: `lead_qualification` specialist node (`agents/nodes/lead_qualification.py`): Supervisor node computing deterministic ICP score S in [0, 100] via `rules.py` formula, categorizing lead tier (Tier 1 Enterprise, Tier 2 MidMarket, Tier 3 SelfServe, Unqualified), assigning sales territory Account Executives, calculating Decimal ACV estimates, and caching in working memory scratchpad proving F8, F9, F18, and F19.
   - P9-7: `response_generator` specialist node (`agents/nodes/response_generator.py`): Email Agent node synthesizing grounded outbound responses with inline `[DocID:Section]` citations, enforcing citation verification and ungrounded claim blocking via `detect_and_block_ungrounded_claims`, intercepting `KNOWLEDGE_GAP` with safe specialist deferrals, and caching draft in working memory scratchpad proving F7, F18, and F19.
   - P9-8: `policy_eval` specialist node (`agents/nodes/policy_eval.py`): Supervisor node evaluating immutable deterministic Human-in-the-Loop policy triggers (deal size > $25k, discount requests, FRUSTRATED sentiment, P1 urgency, confidence < 0.90, KNOWLEDGE_GAP), setting requires_hitl and hitl_reasons with auto-bypass for clean low-value inquiries, and caching evaluation in working memory scratchpad proving F10, F18, and F19.
+  - P9-9: `document_generate` specialist node (`agents/nodes/document_generate.py`): Document Agent node generating pre-meeting executive briefing packet (PDF) containing prospect dossier, firmographics, ICP score, grounded product highlights with citations, and meeting agenda; storing in local/object storage; producing deterministic SHA-256 metadata and URL; attaching URL to state for downstream calendar invites; and caching in working memory scratchpad proving F14, F18, and F19.
 - **Validated Locally:**
-  - 350 unit and API integration tests passing with 100% statement coverage on intake, research, CRM, knowledge, qualification, response generator, and policy eval nodes and 92% overall coverage (`pytest tests/`).
-  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 11 source files in agents/).
+  - 355 unit and API integration tests passing with 100% statement coverage on intake, research, CRM, knowledge, qualification, response generator, policy eval, and document generate nodes and 92% overall coverage (`pytest tests/`).
+  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 12 source files in agents/).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 9 Task P9-9: `document_generate node: Document Agent generates pre-meeting briefing packet (PDF) with prospect dossier + product highlights; store in object storage; attach URL to calendar invite` on branch `feature/agent-node-document-gen`.
+  - Phase 9 Task P9-10: `dispatch_sync node: Email + Calendar + CRM agents act in concert — send email, create calendar event with video link, write CRM Lead/Activity/Stage, create follow-up task` on branch `feature/agent-node-dispatch-sync`.
