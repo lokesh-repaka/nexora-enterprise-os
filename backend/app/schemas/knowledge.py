@@ -6,6 +6,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from rag.citation import KnowledgeCitation
+
 
 class KnowledgeUploadResponse(BaseModel):
     """Schema returned upon successful knowledge document upload and indexing."""
@@ -56,3 +58,10 @@ class KnowledgeDocumentSummary(BaseModel):
     metadata_json: dict[str, Any] = Field(default_factory=dict)
     created_at: datetime
     updated_at: datetime
+
+
+__all__ = [
+    "KnowledgeCitation",
+    "KnowledgeDocumentSummary",
+    "KnowledgeUploadResponse",
+]
