@@ -47,12 +47,13 @@
   - P9-1: Canonical `AgentState` TypedDict schema and offline structured output fake LLM (`agents/state.py`, `backend/app/core/llm.py`): shared state contract across all 12 specialist nodes, safe default initializer (`create_initial_agent_state`), strongly-typed Pydantic output schemas for all nodes (`IntakeClassifyOutput` through `AuditCloseOutput`), and `FakeChatModel.with_structured_output` sync/async support proving N1 and N2.
   - P9-2: `intake_classify` specialist node (`agents/nodes/intake_classify.py`): Email Agent node parsing sender display name and domain, prompt injection containment in `<untrusted_inbound_data>` (N8), intent/sentiment/urgency extraction, and automatic spam gating short-circuiting to `ARCHIVED_SPAM` without human review proving F2, F3, and F19.
   - P9-3: `research_enrichment` specialist node (`agents/nodes/research_enrichment.py`): Research Agent node enriching prospect with firmographics via Tavily MCP adapter, extracting company headcount, industry, and tech stack, prompt injection isolation for search snippets (N8), and caching structured dossier in working memory scratchpad proving F4, F18, and F19.
+  - P9-4: `crm_lookup` specialist node (`agents/nodes/crm_lookup.py`): CRM Agent node querying Salesforce via MCP protocol by email/domain, deduplicating against existing accounts/contacts, auto-creating net-new Leads with account association, and caching interaction history in working memory scratchpad proving F5, F18, and F19.
 - **Validated Locally:**
-  - 333 unit and API integration tests passing with 100% statement coverage on intake and research nodes and 92% overall coverage (`pytest tests/`).
-  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 6 source files in agents/).
+  - 336 unit and API integration tests passing with 100% statement coverage on intake, research, and CRM nodes and 92% overall coverage (`pytest tests/`).
+  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 7 source files in agents/).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 9 Task P9-4: `crm_lookup node: Salesforce MCP query by email/domain, deduplication, net-new Lead creation` on branch `feature/agent-node-crm-lookup`.
+  - Phase 9 Task P9-5: `knowledge_retrieval node: hybrid RAG call, citation assembly, KNOWLEDGE_GAP propagation to state` on branch `feature/agent-node-knowledge`.
