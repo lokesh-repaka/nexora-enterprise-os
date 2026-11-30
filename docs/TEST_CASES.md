@@ -150,3 +150,11 @@
 | TC-KMGT-005 | `backend.app.api.knowledge` | DELETE /api/v1/knowledge/{id} cascades relational chunk deletions and purges vector store vectors | PASSED | 2026-11-30 |
 | TC-KMGT-006 | `backend.app.api.knowledge` | DELETE /api/v1/knowledge/{id} returns 404 Not Found for non-existent document ID | PASSED | 2026-11-30 |
 | TC-KMGT-007 | `backend.app.api.knowledge` | DELETE /api/v1/knowledge/{id} returns 422 Unprocessable Entity for invalid UUID format | PASSED | 2026-11-30 |
+| TC-RULE-001 | `agents.rules` | Pure Python deterministic ICP lead scoring formula calculation S in [0, 100] (F8) | PASSED | 2026-11-30 |
+| TC-RULE-002 | `agents.rules` | Canonical TechCorp Enterprise scenario golden validation (headcount 800, VP, stated need -> score 88, Tier 1) | PASSED | 2026-11-30 |
+| TC-RULE-003 | `agents.rules` | Headcount component scoring (C_size: >500 -> 100, 100-500 -> 80, 20-99 -> 40, <20 -> 10) | PASSED | 2026-11-30 |
+| TC-RULE-004 | `agents.rules` | Seniority role component scoring with word-boundary isolation (C_role: C-Suite 100, VP 80, Director 50, IC 20) | PASSED | 2026-11-30 |
+| TC-RULE-005 | `agents.rules` | Free email provider domain zeroing (C_domain: corporate 100, free 0) | PASSED | 2026-11-30 |
+| TC-RULE-006 | `agents.rules` | Lead tier categorization (TIER_1_ENTERPRISE, TIER_2_MIDMARKET, TIER_3_SELFSERVE, UNQUALIFIED) | PASSED | 2026-11-30 |
+| TC-RULE-007 | `agents.rules` | Territory AE assignment routing based on tier and geographic regions (F9) | PASSED | 2026-11-30 |
+| TC-RULE-008 | `agents.rules` | Deterministic HITL gate trigger evaluation (deal > $25k, discount, FRUSTRATED, P1_CRITICAL, confidence < 0.90, KNOWLEDGE_GAP) (F10) | PASSED | 2026-11-30 |
