@@ -7,8 +7,9 @@
 - **Phase 3 — Identity and Request Guards:** 100% (4 of 4 tasks completed: P3-1, P3-2, P3-3, P3-4)
 - **Phase 4 — Browse API and Core Contracts:** 100% (3 of 3 tasks completed: P4-1, P4-2, P4-3)
 - **Phase 5 — Knowledge Ingest Pipeline:** 100% (4 of 4 tasks completed: P5-1, P5-2, P5-3, P5-4) — PHASE COMPLETE ✅
-- **Phase 7 — Agent Rules, ICP Formula, and Guardrails:** 75.0% (3 of 4 tasks completed: P7-1, P7-2, P7-3)
-- **Overall Platform Progress:** 26 / 63 tasks completed (~41.3%)
+- **Phase 7 — Agent Rules, ICP Formula, and Guardrails:** 100% (4 of 4 tasks completed: P7-1, P7-2, P7-3, P7-4) — PHASE COMPLETE ✅
+- **Phase 8 — Memory System:** 0.0% (0 of 3 tasks completed: P8-1, P8-2, P8-3)
+- **Overall Platform Progress:** 27 / 63 tasks completed (~42.9%)
 
 ### Honest Status
 - **Implemented:**
@@ -38,12 +39,13 @@
   - P7-1: Deterministic policy and ICP qualification engine (`agents/rules.py`): pure Python ICP scoring formula ($S = 0.35 C_{size} + 0.25 C_{role} + 0.25 C_{need} + 0.15 C_{domain}$), tier classification (`TIER_1_ENTERPRISE`, `TIER_2_MIDMARKET`, `TIER_3_SELFSERVE`, `UNQUALIFIED`), territory AE assignment routing, and immutable HITL gate policy evaluation proving F8, F9, and F10.
   - P7-2: Prompt injection isolation and guardrails scanner (`backend/app/core/guardrails.py`): XML isolation container wrapping (`<untrusted_inbound_data>`), container breakout neutralization, heuristic injection scanner, canonical regression test with `sample_data/hostile_vendor_note.md` flagged with `injection_risk: true` (CRITICAL), and deterministic rule immunity validation proving N8.
   - P7-3: Upload content validation and pre-chunking secret scrubber (`backend/app/core/guardrails.py`): multi-regex credential scanner (OpenAI, Anthropic, Google, GitHub, AWS, DB URLs, JWTs, Private Keys) replacing sensitive tokens with `[REDACTED_SECRET:<type>]`, extension allowlist (`.md`, `.txt`, `.pdf`), size cap, and PDF magic byte verification integrated across `DocumentParser`, `SemanticChunker`, and `POST /api/v1/knowledge/upload` proving N7 and N8.
+  - P7-4: Observability, node tracer, workflow events writer, and distributed trace context propagation (`backend/app/core/observability.py`): `NodeTracer` context manager and decorator, `WorkflowEvent` with SSE formatting (`event: ...\ndata: ...\n\n`), Redis pub/sub and list persistence with in-memory fallback, `trace_context`, header injection (`X-Trace-Id`, `X-Request-ID`), strict telemetry failure insulation, and privacy payload sanitization proving F19.
 - **Validated Locally:**
-  - 284 unit and API integration tests passing with 100% statement coverage on guardrails and 92% overall coverage (`pytest tests/`).
-  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues).
+  - 294 unit and API integration tests passing with 100% statement coverage on guardrails/observability and 92% overall coverage (`pytest tests/`).
+  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 49 source files).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 7 Task P7-4: `backend/app/core/observability.py`: node tracer, `workflow_events` writer, `X-Trace-Id` propagation on branch `feature/observability-tracer`.
+  - Phase 8 Task P8-1: Four-scope memory schemas and protocols: working (Redis), semantic (pgvector), episodic (PostgreSQL), long-term (PostgreSQL + pgvector) on branch `feature/memory-tier-schemas`.

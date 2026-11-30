@@ -3,7 +3,7 @@
 
 You have access to the project's authoritative documentation: `TASKS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/rules/`, and architecture specifications in `docs/` (`HLD_*.md`, `LLD_*.md`, `PRD_*.md`, `BRD_*.md`, `FRD_*.md`).
 
-**Current Status:** Next task to execute is **P7-4** (`backend/app/core/observability.py: node tracer, workflow_events writer, X-Trace-Id propagation` on branch `feature/observability-tracer`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
+**Current Status:** Next task to execute is **P8-1** (`Four-scope memory schemas and protocols: working (Redis), semantic (pgvector), episodic (PostgreSQL), long-term (PostgreSQL + pgvector)` on branch `feature/memory-tier-schemas`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
 
 ---
 

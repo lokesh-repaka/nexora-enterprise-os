@@ -174,3 +174,11 @@
 | TC-SCRUB-006 | `backend.app.core.guardrails` | Pre-chunking cloud and infrastructure credential scrubbing (AWS AKIA..., DB passwords, private key blocks, JWTs) (N7, N8) | PASSED | 2026-11-30 |
 | TC-SCRUB-007 | `rag.parser` / `rag.chunker` | Ingestion pipeline secret scrub integration (DocumentParser and SemanticChunker sanitize chunks and record metadata) | PASSED | 2026-11-30 |
 | TC-SCRUB-008 | `backend.app.api.knowledge` | POST /api/v1/knowledge/upload integration with validation and secret scrubbing before indexing (N7, N8) | PASSED | 2026-11-30 |
+| TC-OBS-001 | `backend.app.core.observability` | Trace context binding, restoration on exit, and fallback trace ID generation (get_current_trace_id, trace_context) (F19) | PASSED | 2026-11-30 |
+| TC-OBS-002 | `backend.app.core.observability` | Distributed X-Trace-Id and X-Request-ID HTTP header extraction and propagation (propagate_trace_headers, extract_trace_id_from_headers) | PASSED | 2026-11-30 |
+| TC-OBS-003 | `backend.app.core.observability` | WorkflowEvent schema validation and Server-Sent Events (SSE) line serialization format (F19) | PASSED | 2026-11-30 |
+| TC-OBS-004 | `backend.app.core.observability` | Telemetry privacy invariant enforcement: LLM prompt/reasoning stripping, secret scrubbing, PII masking (sanitize_observability_payload) | PASSED | 2026-11-30 |
+| TC-OBS-005 | `backend.app.core.observability` | NodeTracer context manager lifecycle: NODE_START, TOOL_CALL, NODE_TRANSITION, timing, and state capture (F19) | PASSED | 2026-11-30 |
+| TC-OBS-006 | `backend.app.core.observability` | trace_node decorator wrapping async LangGraph nodes with automatic task_id and state propagation | PASSED | 2026-11-30 |
+| TC-OBS-007 | `backend.app.core.observability` | Node error recording: NODE_ERROR event emitted with sanitized error type and message while propagating exception | PASSED | 2026-11-30 |
+| TC-OBS-008 | `backend.app.core.observability` | Telemetry failure isolation invariant: telemetry writer exceptions never crash workflow runs | PASSED | 2026-11-30 |
