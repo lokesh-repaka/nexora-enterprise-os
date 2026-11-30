@@ -7,8 +7,8 @@
 - **Phase 3 — Identity and Request Guards:** 100% (4 of 4 tasks completed: P3-1, P3-2, P3-3, P3-4)
 - **Phase 4 — Browse API and Core Contracts:** 100% (3 of 3 tasks completed: P4-1, P4-2, P4-3)
 - **Phase 5 — Knowledge Ingest Pipeline:** 100% (4 of 4 tasks completed: P5-1, P5-2, P5-3, P5-4) — PHASE COMPLETE ✅
-- **Phase 6 — RAG Retrieval and Citation Grounding:** 75.0% (3 of 4 tasks completed: P6-1, P6-2, P6-3)
-- **Overall Platform Progress:** 22 / 44 tasks completed (~50.0%)
+- **Phase 6 — RAG Retrieval and Citation Grounding:** 100% (4 of 4 tasks completed: P6-1, P6-2, P6-3, P6-4) — PHASE COMPLETE ✅
+- **Overall Platform Progress:** 23 / 44 tasks completed (~52.3%)
 
 ### Honest Status
 - **Implemented:**
@@ -34,12 +34,13 @@
   - P6-1: Canonical `KnowledgeCitation` Pydantic v2 schema (`rag/citation.py`) shared across all retrieval paths with `doc_id`, `section`, `content`, `score`, auto-generated `[DocID:Section]` citations, multi-source factory adapters (`from_dict`, `from_vector_hit`, `from_document_chunk`, `from_knowledge_chunk`), and draft response grounding validation (`verify_citation_grounding`) proving F7.
   - P6-2: Hybrid retriever combining dense vector search, sparse BM25 (`BM25Index`), Reciprocal Rank Fusion (`reciprocal_rank_fusion` with $k=60$), deterministic cross-encoder / overlap reranker (`score_rerank`), and `HybridRetriever` orchestrator returning ranked `list[KnowledgeCitation]` proving F6.
   - P6-3: `KNOWLEDGE_GAP` detection when retrieval fails or confidence falls below threshold (`RetrievalResult`, `retrieve_with_gap_check`) and claim blocking (`detect_and_block_ungrounded_claims`) preventing hallucinated claims and gating HITL governance (F7).
+  - P6-4: Knowledge document management endpoints (`GET /api/v1/knowledge`, `DELETE /api/v1/knowledge/{id}`) in `backend/app/api/knowledge.py` with strict admin RBAC, pagination, search filtering, cascading chunk deletions, and vector store item purge proving F20.
 - **Validated Locally:**
-  - 211 unit and API integration tests passing in 7.41s with 92% overall code coverage (`pytest tests/ --cov=backend/app --cov=database --cov=rag`).
-  - Linters clean (`ruff check backend database rag tests`, `ruff format --check backend database rag tests`, `mypy backend database rag tests` with 0 issues in 87 source files).
+  - 221 unit and API integration tests passing in 6.43s with 92% overall code coverage (`pytest tests/ --cov=backend/app --cov=database --cov=rag`).
+  - Linters clean (`ruff check backend database rag tests`, `ruff format --check backend database rag tests`, `mypy backend database rag tests` with 0 issues in 88 source files).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 6 Task P6-4: Knowledge document management endpoints (`GET /api/v1/knowledge`, `DELETE /{id}` — admin only) on branch `feature/api-knowledge-management`.
+  - Phase 7 Task P7-1: `agents/rules.py`: ICP scoring formula, tier classification, HITL gate condition evaluation, territory routing on branch `feature/policy-routing-rules`.

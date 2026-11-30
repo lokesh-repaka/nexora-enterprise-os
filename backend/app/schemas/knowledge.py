@@ -60,8 +60,27 @@ class KnowledgeDocumentSummary(BaseModel):
     updated_at: datetime
 
 
+class KnowledgeDocumentListResponse(BaseModel):
+    """Paginated list of knowledge documents."""
+
+    items: list[KnowledgeDocumentSummary]
+    total: int
+    page: int
+    page_size: int
+
+
+class KnowledgeDeleteResponse(BaseModel):
+    """Confirmation payload returned on successful knowledge document deletion."""
+
+    document_id: uuid.UUID
+    status: str = "deleted"
+    chunks_deleted: int
+
+
 __all__ = [
     "KnowledgeCitation",
+    "KnowledgeDeleteResponse",
+    "KnowledgeDocumentListResponse",
     "KnowledgeDocumentSummary",
     "KnowledgeUploadResponse",
 ]

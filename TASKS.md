@@ -83,7 +83,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 ---
 
-## Phase 6 — RAG Retrieval and Citation Grounding (Progress: 75% — 3/4 completed)
+## Phase 6 — RAG Retrieval and Citation Grounding (Progress: 100% — 4/4 completed)
 
 > Depends on: P5-1. Unblocks: Phase 9. Parallel with: Phases 3, 4, 7, and 8.
 > Merge order: P6-1 first (shared citation shape). P6-2 and P6-3 in parallel after it. P6-4 after P6-2.
@@ -93,7 +93,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 | P6-1 · `KnowledgeCitation` Pydantic schema (`doc_id`, `section`, `content`, `score`) shared by all retrieval paths | `feature/rag-citation-schema` | P5-1 | F7 | Completed ✅ |
 | P6-2 · Hybrid retriever: dense vector search + BM25 sparse search + RRF fusion + reranker | `feature/rag-hybrid-retriever` | P6-1 | F6 | Completed ✅ |
 | P6-3 · `KNOWLEDGE_GAP` detection: when top-k similarity < threshold, set flag and block ungrounded claims | `feature/rag-knowledge-gap-detection` | P6-2 | F7 | Completed ✅ |
-| P6-4 · Knowledge document management endpoints (`GET /api/v1/knowledge`, `DELETE /{id}` — admin only) | `feature/api-knowledge-management` | P6-1, P3-1 | F20 | Pending ❌ |
+| P6-4 · Knowledge document management endpoints (`GET /api/v1/knowledge`, `DELETE /{id}` — admin only) | `feature/api-knowledge-management` | P6-1, P3-1 | F20 | Completed ✅ |
 
 ---
 
@@ -315,7 +315,7 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 3 | Identity and request guards | 4 | 4 ✅ (100%) |
 | 4 | Browse API and core contracts | 3 | 3 ✅ (100%) |
 | 5 | Knowledge ingest pipeline | 4 | 4 ✅ (100%) |
-| 6 | RAG retrieval and citation grounding | 4 | 3 ⏳ (75%) |
+| 6 | RAG retrieval and citation grounding | 4 | 4 ✅ (100%) |
 | 7 | Agent rules, ICP formula, and guardrails | 4 | 0 ❌ (0%) |
 | 8 | Memory system | 3 | 0 ❌ (0%) |
 | 9 | Workflow agent nodes | 12 | 0 ❌ (0%) |
@@ -324,4 +324,4 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 12 | Frontend Operations Control Center | 4 | 0 ❌ (0%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ (0%) |
 | 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **22 (34.9%)** |
+| **Total** | | **63** | **23 (36.5%)** |
