@@ -13,6 +13,12 @@ from rag.entity_extractor import (
 )
 from rag.indexer import IndexingResult, KnowledgeIndexer
 from rag.parser import DocumentParser, ParsedDocument
+from rag.retriever import (
+    BM25Index,
+    HybridRetriever,
+    reciprocal_rank_fusion,
+    score_rerank,
+)
 from rag.vector_store import (
     InMemoryVectorStore,
     QdrantVectorStore,
@@ -21,10 +27,12 @@ from rag.vector_store import (
 )
 
 __all__ = [
+    "BM25Index",
     "DocumentChunk",
     "DocumentParser",
     "EntityExtractor",
     "ExtractedEntities",
+    "HybridRetriever",
     "InMemoryVectorStore",
     "IndexingResult",
     "KnowledgeCitation",
@@ -36,5 +44,7 @@ __all__ = [
     "default_entity_extractor",
     "extract_citation_tokens",
     "get_vector_store",
+    "reciprocal_rank_fusion",
+    "score_rerank",
     "verify_citation_grounding",
 ]

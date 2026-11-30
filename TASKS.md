@@ -91,7 +91,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
 | P6-1 · `KnowledgeCitation` Pydantic schema (`doc_id`, `section`, `content`, `score`) shared by all retrieval paths | `feature/rag-citation-schema` | P5-1 | F7 | Completed ✅ |
-| P6-2 · Hybrid retriever: dense vector search + BM25 sparse search + RRF fusion + reranker | `feature/rag-hybrid-retriever` | P6-1 | F6 | Pending ❌ |
+| P6-2 · Hybrid retriever: dense vector search + BM25 sparse search + RRF fusion + reranker | `feature/rag-hybrid-retriever` | P6-1 | F6 | Completed ✅ |
 | P6-3 · `KNOWLEDGE_GAP` detection: when top-k similarity < threshold, set flag and block ungrounded claims | `feature/rag-knowledge-gap-detection` | P6-2 | F7 | Pending ❌ |
 | P6-4 · Knowledge document management endpoints (`GET /api/v1/knowledge`, `DELETE /{id}` — admin only) | `feature/api-knowledge-management` | P6-1, P3-1 | F20 | Pending ❌ |
 
