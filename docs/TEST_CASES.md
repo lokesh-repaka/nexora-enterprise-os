@@ -182,3 +182,10 @@
 | TC-OBS-006 | `backend.app.core.observability` | trace_node decorator wrapping async LangGraph nodes with automatic task_id and state propagation | PASSED | 2026-11-30 |
 | TC-OBS-007 | `backend.app.core.observability` | Node error recording: NODE_ERROR event emitted with sanitized error type and message while propagating exception | PASSED | 2026-11-30 |
 | TC-OBS-008 | `backend.app.core.observability` | Telemetry failure isolation invariant: telemetry writer exceptions never crash workflow runs | PASSED | 2026-11-30 |
+| TC-MEM-001 | `memory.schemas` | Four enterprise memory scopes typing and enumeration (WORKING, SEMANTIC, EPISODIC, LONG_TERM) (F18) | PASSED | 2026-11-30 |
+| TC-MEM-002 | `memory.schemas` | WorkingMemoryState transient graph checkpoint state lifecycle, partial updates, and serialization | PASSED | 2026-11-30 |
+| TC-MEM-003 | `memory.schemas` | SemanticMemoryRecord schema validation, vector embeddings, and canonical [DocID:Section] token formatting | PASSED | 2026-11-30 |
+| TC-MEM-004 | `memory.schemas` | EpisodicMemoryRecord capture of conversation actions, human edits applied, and outcome status (FR-MEM-02) | PASSED | 2026-11-30 |
+| TC-MEM-005 | `memory.schemas` | AccountDossier rolling history, relationship health, agreed constraints, and tech stack tracking (FR-MEM-03) | PASSED | 2026-11-30 |
+| TC-MEM-006 | `memory.schemas` | Cross-scope memory isolation enforcement: MemoryScopeViolationError raised on unprompted working state leakage (F18) | PASSED | 2026-11-30 |
+| TC-MEM-007 | `memory.protocols` / `memory.in_memory` | Runtime checkable protocol conformance across Working, Semantic, Episodic, and Long-Term stores with 100% offline CRUD | PASSED | 2026-11-30 |
