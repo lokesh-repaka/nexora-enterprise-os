@@ -215,3 +215,6 @@
 | TC-AGT-014 | `agents.nodes.crm_lookup` | Salesforce CRM contact & account query by email/domain with history tracking (F5) | PASSED | 2026-11-30 |
 | TC-AGT-015 | `agents.nodes.crm_lookup` | Deduplication and net-new Lead creation linking to matched corporate Account ID (F5) | PASSED | 2026-11-30 |
 | TC-AGT-016 | `agents.nodes.crm_lookup` | CRM context and interaction history persistence into working memory scratchpad (F18) | PASSED | 2026-11-30 |
+| TC-AGT-017 | `agents.nodes.knowledge_retrieval` | Hybrid RAG retrieval (BM25 + dense + RRF + reranker) with canonical [DocID:Section] grounded citations (F6, F7) | PASSED | 2026-11-30 |
+| TC-AGT-018 | `agents.nodes.knowledge_retrieval` | Deterministic KNOWLEDGE_GAP detection when top-k similarity is below min threshold (0.70) (F7) | PASSED | 2026-11-30 |
+| TC-AGT-019 | `agents.nodes.knowledge_retrieval` | Caching of retrieval query, citations, and confidence in working memory scratchpad (F18) | PASSED | 2026-11-30 |

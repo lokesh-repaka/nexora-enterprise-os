@@ -48,12 +48,13 @@
   - P9-2: `intake_classify` specialist node (`agents/nodes/intake_classify.py`): Email Agent node parsing sender display name and domain, prompt injection containment in `<untrusted_inbound_data>` (N8), intent/sentiment/urgency extraction, and automatic spam gating short-circuiting to `ARCHIVED_SPAM` without human review proving F2, F3, and F19.
   - P9-3: `research_enrichment` specialist node (`agents/nodes/research_enrichment.py`): Research Agent node enriching prospect with firmographics via Tavily MCP adapter, extracting company headcount, industry, and tech stack, prompt injection isolation for search snippets (N8), and caching structured dossier in working memory scratchpad proving F4, F18, and F19.
   - P9-4: `crm_lookup` specialist node (`agents/nodes/crm_lookup.py`): CRM Agent node querying Salesforce via MCP protocol by email/domain, deduplicating against existing accounts/contacts, auto-creating net-new Leads with account association, and caching interaction history in working memory scratchpad proving F5, F18, and F19.
+  - P9-5: `knowledge_retrieval` specialist node (`agents/nodes/knowledge_retrieval.py`): Knowledge Agent node executing hybrid RAG (dense vector + sparse BM25 + RRF fusion + cross-encoder reranker), canonical `[DocID:Section]` citation formatting, deterministic `KNOWLEDGE_GAP` threshold evaluation, and working memory scratchpad caching proving F6, F7, F18, and F19.
 - **Validated Locally:**
-  - 336 unit and API integration tests passing with 100% statement coverage on intake, research, and CRM nodes and 92% overall coverage (`pytest tests/`).
-  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 7 source files in agents/).
+  - 339 unit and API integration tests passing with 100% statement coverage on intake, research, CRM, and knowledge nodes and 92% overall coverage (`pytest tests/`).
+  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 8 source files in agents/).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 9 Task P9-5: `knowledge_retrieval node: hybrid RAG call, citation assembly, KNOWLEDGE_GAP propagation to state` on branch `feature/agent-node-knowledge`.
+  - Phase 9 Task P9-6: `lead_qualification node: apply ICP formula from rules.py, assign tier, resolve territory AE routing` on branch `feature/agent-node-qualification`.
