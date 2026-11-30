@@ -129,3 +129,10 @@
 | TC-CIT-004 | `rag.citation` | Multi-source factory adapters (from_dict, from_vector_hit, from_document_chunk, from_knowledge_chunk) | PASSED | 2026-11-30 |
 | TC-CIT-005 | `rag.citation` | extract_citation_tokens discovery from free-form draft response strings (F7) | PASSED | 2026-11-30 |
 | TC-CIT-006 | `rag.citation` | verify_citation_grounding factual claim verification and ungrounded token detection (F7) | PASSED | 2026-11-30 |
+| TC-RET-001 | `rag.retriever` | BM25Index term tokenization, inverted indexing, and Robertson-Sparck Jones BM25Okapi scoring | PASSED | 2026-11-30 |
+| TC-RET-002 | `rag.retriever` | BM25Index incremental document indexing, empty queries, and index clearing | PASSED | 2026-11-30 |
+| TC-RET-003 | `rag.retriever` | Reciprocal Rank Fusion (RRF) rank aggregation formula with k=60 and multi-list weighting | PASSED | 2026-11-30 |
+| TC-RET-004 | `rag.retriever` | Deterministic score_rerank reranker, overlap boosting, and [0.0, 1.0] confidence score normalization | PASSED | 2026-11-30 |
+| TC-RET-005 | `rag.retriever` | HybridRetriever orchestration of dense vector + sparse BM25 + RRF + reranking returning KnowledgeCitation list (F6) | PASSED | 2026-11-30 |
+| TC-RET-006 | `rag.retriever` | Domain citation resolution across sample_data collateral (SOC-2, rate card, product catalog) | PASSED | 2026-11-30 |
+| TC-RET-007 | `rag.retriever` | HybridRetriever min_score threshold filtering, empty query handling, and graceful subsystem degradation | PASSED | 2026-11-30 |
