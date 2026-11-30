@@ -136,3 +136,10 @@
 | TC-RET-005 | `rag.retriever` | HybridRetriever orchestration of dense vector + sparse BM25 + RRF + reranking returning KnowledgeCitation list (F6) | PASSED | 2026-11-30 |
 | TC-RET-006 | `rag.retriever` | Domain citation resolution across sample_data collateral (SOC-2, rate card, product catalog) | PASSED | 2026-11-30 |
 | TC-RET-007 | `rag.retriever` | HybridRetriever min_score threshold filtering, empty query handling, and graceful subsystem degradation | PASSED | 2026-11-30 |
+| TC-GAP-001 | `rag.retriever` | RetrievalResult Pydantic schema validation (citations, top_score, has_knowledge_gap, gap_reason) | PASSED | 2026-11-30 |
+| TC-GAP-002 | `rag.retriever` | retrieve_with_gap_check confident retrieval without gap when top_score >= threshold | PASSED | 2026-11-30 |
+| TC-GAP-003 | `rag.retriever` | retrieve_with_gap_check flags KNOWLEDGE_GAP on unindexed or out-of-domain knowledge inquiries (F7) | PASSED | 2026-11-30 |
+| TC-GAP-004 | `rag.retriever` | retrieve_with_gap_check flags KNOWLEDGE_GAP on empty or whitespace queries | PASSED | 2026-11-30 |
+| TC-GAP-005 | `rag.retriever` | retrieve_with_gap_check flags KNOWLEDGE_GAP when top candidate score < min_similarity_threshold | PASSED | 2026-11-30 |
+| TC-GAP-006 | `rag.retriever` | detect_and_block_ungrounded_claims neutralizes all citations and flags draft when has_knowledge_gap is True | PASSED | 2026-11-30 |
+| TC-GAP-007 | `rag.retriever` | detect_and_block_ungrounded_claims blocks hallucinated citations and passes verified grounded claims (F7) | PASSED | 2026-11-30 |
