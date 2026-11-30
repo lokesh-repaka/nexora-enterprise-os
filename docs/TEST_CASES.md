@@ -208,3 +208,7 @@
 | TC-AGT-007 | `agents.nodes.intake_classify` | Gate SPAM automatically: classify spam score, archive without human review (workflow_status="ARCHIVED_SPAM") (F3) | PASSED | 2026-11-30 |
 | TC-AGT-008 | `agents.nodes.intake_classify` | Deterministic heuristic spam detection fallback when external LLM is unconfigured or fails | PASSED | 2026-11-30 |
 | TC-AGT-009 | `agents.nodes.intake_classify` | Untrusted inbound email body prompt injection isolation container wrapping (<untrusted_inbound_data>) (N8) | PASSED | 2026-11-30 |
+| TC-AGT-010 | `agents.nodes.research_enrichment` | External firmographic enrichment via Tavily MCP: employee count, industry, HQ, revenue, and tech stack (F4) | PASSED | 2026-11-30 |
+| TC-AGT-011 | `agents.nodes.research_enrichment` | Caching of structured firmographic dossier and research summary in working memory scratchpad (F18) | PASSED | 2026-11-30 |
+| TC-AGT-012 | `agents.nodes.research_enrichment` | Graceful fallback and domain resolution when sender domain is missing or generic webmail provider | PASSED | 2026-11-30 |
+| TC-AGT-013 | `agents.nodes.research_enrichment` | Untrusted web search snippets prompt injection defense via XML container encapsulation (N8) | PASSED | 2026-11-30 |
