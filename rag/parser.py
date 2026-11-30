@@ -9,7 +9,11 @@ from typing import Any
 
 from pypdf import PdfReader
 
-from backend.app.core.guardrails import scan_prompt_injection
+from backend.app.core.guardrails import (
+    scan_prompt_injection,
+    scrub_secrets,
+    validate_upload_content,
+)
 from backend.app.core.logging import get_logger
 
 logger = get_logger(__name__)
@@ -77,12 +81,15 @@ class DocumentParser:
         doc_id: str | None = None,
         metadata: dict[str, Any] | None = None,
     ) -> ParsedDocument:
-        """Parse document from raw in-memory bytes."""
+        """Parse document from raw in-memory bytes with upload validation and secret scrubbing."""
         ext = Path(filename).suffix.lower()
         if ext not in SUPPORTED_EXTENSIONS:
             raise ValueError(
                 f"Unsupported file extension '{ext}'. Supported formats: {sorted(SUPPORTED_EXTENSIONS)}"
             )
+
+        # 1. Enforce upload content validation (N7 allowlist, size, integrity)
+        validate_upload_content(filename=filename, content=content)
 
         resolved_doc_id = doc_id or Path(filename).stem
         meta = dict(metadata or {})
@@ -108,9 +115,21 @@ class DocumentParser:
     def _parse_markdown(
         cls, content: bytes, doc_id: str, metadata: dict[str, Any]
     ) -> ParsedDocument:
-        """Parse markdown extracting headers and section bodies."""
+        """Parse markdown extracting headers and section bodies after secret scrubbing."""
         f_hash = hashlib.sha256(content).hexdigest()
-        text = content.decode("utf-8", errors="replace")
+        raw_text = content.decode("utf-8", errors="replace")
+
+        # Secret scrub before sectioning and chunking (N7, N8)
+        scrub_res = scrub_secrets(raw_text)
+        text = scrub_res.sanitized_text
+        if scrub_res.has_secrets:
+            metadata["secrets_scrubbed_count"] = (
+                metadata.get("secrets_scrubbed_count", 0) + scrub_res.secrets_detected
+            )
+            existing_types = set(metadata.get("scrubbed_secret_types", []))
+            existing_types.update(m.secret_type.value for m in scrub_res.matches)
+            metadata["scrubbed_secret_types"] = sorted(existing_types)
+
         sections: list[dict[str, Any]] = []
 
         # Split on markdown headers (#, ##, ###, etc.)
@@ -173,9 +192,21 @@ class DocumentParser:
     def _parse_plain_text(
         cls, content: bytes, doc_id: str, metadata: dict[str, Any]
     ) -> ParsedDocument:
-        """Parse plain text documents splitting on paragraph boundaries."""
+        """Parse plain text documents splitting on paragraph boundaries after secret scrubbing."""
         f_hash = hashlib.sha256(content).hexdigest()
-        text = content.decode("utf-8", errors="replace")
+        raw_text = content.decode("utf-8", errors="replace")
+
+        # Secret scrub before sectioning and chunking (N7, N8)
+        scrub_res = scrub_secrets(raw_text)
+        text = scrub_res.sanitized_text
+        if scrub_res.has_secrets:
+            metadata["secrets_scrubbed_count"] = (
+                metadata.get("secrets_scrubbed_count", 0) + scrub_res.secrets_detected
+            )
+            existing_types = set(metadata.get("scrubbed_secret_types", []))
+            existing_types.update(m.secret_type.value for m in scrub_res.matches)
+            metadata["scrubbed_secret_types"] = sorted(existing_types)
+
         paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
         sections = [
             {"header": f"paragraph_{i + 1}", "level": 1, "text": p}
@@ -204,7 +235,7 @@ class DocumentParser:
     def _parse_pdf(
         cls, content: bytes, doc_id: str, metadata: dict[str, Any]
     ) -> ParsedDocument:
-        """Parse PDF document extracting per-page text."""
+        """Parse PDF document extracting per-page text after secret scrubbing."""
         f_hash = hashlib.sha256(content).hexdigest()
         reader = PdfReader(io.BytesIO(content))
         pages: list[dict[str, Any]] = []
@@ -212,7 +243,19 @@ class DocumentParser:
 
         for idx, page in enumerate(reader.pages):
             page_num = idx + 1
-            page_text = page.extract_text() or ""
+            raw_page_text = page.extract_text() or ""
+            # Secret scrub each page text
+            scrub_res = scrub_secrets(raw_page_text)
+            page_text = scrub_res.sanitized_text
+            if scrub_res.has_secrets:
+                metadata["secrets_scrubbed_count"] = (
+                    metadata.get("secrets_scrubbed_count", 0)
+                    + scrub_res.secrets_detected
+                )
+                existing_types = set(metadata.get("scrubbed_secret_types", []))
+                existing_types.update(m.secret_type.value for m in scrub_res.matches)
+                metadata["scrubbed_secret_types"] = sorted(existing_types)
+
             pages.append({"page_number": page_num, "text": page_text})
             full_text_parts.append(page_text)
 

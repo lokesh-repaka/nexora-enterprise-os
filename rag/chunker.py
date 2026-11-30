@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from backend.app.core.guardrails import scrub_secrets
 from rag.parser import ParsedDocument
 
 
@@ -117,8 +118,12 @@ class SemanticChunker:
                     section_text, self.chunk_size, self.chunk_overlap
                 )
                 for sub_text in sub_chunks:
+                    # Pre-chunking secret scrub defense (N7, N8)
+                    scrub_res = scrub_secrets(sub_text)
+                    clean_text = scrub_res.sanitized_text
+
                     citation = f"[{doc.doc_id}:{section_slug}]"
-                    token_est = max(1, len(sub_text) // 4)
+                    token_est = max(1, len(clean_text) // 4)
                     chunk_meta = {
                         **doc.metadata,
                         "doc_id": doc.doc_id,
@@ -126,9 +131,11 @@ class SemanticChunker:
                         "header": header,
                         "citation": citation,
                     }
+                    if scrub_res.has_secrets:
+                        chunk_meta["secrets_scrubbed"] = True
                     chunks.append(
                         DocumentChunk(
-                            content=sub_text,
+                            content=clean_text,
                             doc_id=doc.doc_id,
                             section=section_slug,
                             page=1,
@@ -152,9 +159,12 @@ class SemanticChunker:
                     page_text, self.chunk_size, self.chunk_overlap
                 )
                 for sub_text in sub_chunks:
+                    scrub_res = scrub_secrets(sub_text)
+                    clean_text = scrub_res.sanitized_text
+
                     section_slug = f"page_{page_num}"
                     citation = f"[{doc.doc_id}:p{page_num}]"
-                    token_est = max(1, len(sub_text) // 4)
+                    token_est = max(1, len(clean_text) // 4)
                     chunk_meta = {
                         **doc.metadata,
                         "doc_id": doc.doc_id,
@@ -162,9 +172,11 @@ class SemanticChunker:
                         "page": page_num,
                         "citation": citation,
                     }
+                    if scrub_res.has_secrets:
+                        chunk_meta["secrets_scrubbed"] = True
                     chunks.append(
                         DocumentChunk(
-                            content=sub_text,
+                            content=clean_text,
                             doc_id=doc.doc_id,
                             section=section_slug,
                             page=page_num,
@@ -182,18 +194,23 @@ class SemanticChunker:
                 doc.text, self.chunk_size, self.chunk_overlap
             )
             for i, sub_text in enumerate(sub_chunks):
+                scrub_res = scrub_secrets(sub_text)
+                clean_text = scrub_res.sanitized_text
+
                 section_slug = f"section_{i + 1}"
                 citation = f"[{doc.doc_id}:{section_slug}]"
-                token_est = max(1, len(sub_text) // 4)
+                token_est = max(1, len(clean_text) // 4)
                 chunk_meta = {
                     **doc.metadata,
                     "doc_id": doc.doc_id,
                     "section": section_slug,
                     "citation": citation,
                 }
+                if scrub_res.has_secrets:
+                    chunk_meta["secrets_scrubbed"] = True
                 chunks.append(
                     DocumentChunk(
-                        content=sub_text,
+                        content=clean_text,
                         doc_id=doc.doc_id,
                         section=section_slug,
                         page=1,
