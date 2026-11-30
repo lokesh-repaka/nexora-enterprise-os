@@ -51,12 +51,13 @@
   - P9-5: `knowledge_retrieval` specialist node (`agents/nodes/knowledge_retrieval.py`): Knowledge Agent node executing hybrid RAG (dense vector + sparse BM25 + RRF fusion + cross-encoder reranker), canonical `[DocID:Section]` citation formatting, deterministic `KNOWLEDGE_GAP` threshold evaluation, and working memory scratchpad caching proving F6, F7, F18, and F19.
   - P9-6: `lead_qualification` specialist node (`agents/nodes/lead_qualification.py`): Supervisor node computing deterministic ICP score S in [0, 100] via `rules.py` formula, categorizing lead tier (Tier 1 Enterprise, Tier 2 MidMarket, Tier 3 SelfServe, Unqualified), assigning sales territory Account Executives, calculating Decimal ACV estimates, and caching in working memory scratchpad proving F8, F9, F18, and F19.
   - P9-7: `response_generator` specialist node (`agents/nodes/response_generator.py`): Email Agent node synthesizing grounded outbound responses with inline `[DocID:Section]` citations, enforcing citation verification and ungrounded claim blocking via `detect_and_block_ungrounded_claims`, intercepting `KNOWLEDGE_GAP` with safe specialist deferrals, and caching draft in working memory scratchpad proving F7, F18, and F19.
+  - P9-8: `policy_eval` specialist node (`agents/nodes/policy_eval.py`): Supervisor node evaluating immutable deterministic Human-in-the-Loop policy triggers (deal size > $25k, discount requests, FRUSTRATED sentiment, P1 urgency, confidence < 0.90, KNOWLEDGE_GAP), setting requires_hitl and hitl_reasons with auto-bypass for clean low-value inquiries, and caching evaluation in working memory scratchpad proving F10, F18, and F19.
 - **Validated Locally:**
-  - 345 unit and API integration tests passing with 100% statement coverage on intake, research, CRM, knowledge, qualification, and response generator nodes and 92% overall coverage (`pytest tests/`).
-  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 10 source files in agents/).
+  - 350 unit and API integration tests passing with 100% statement coverage on intake, research, CRM, knowledge, qualification, response generator, and policy eval nodes and 92% overall coverage (`pytest tests/`).
+  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 11 source files in agents/).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 9 Task P9-8: `policy_eval node: evaluate all HITL gate conditions from rules.py; set hitl_required and hitl_reasons` on branch `feature/agent-node-policy-eval`.
+  - Phase 9 Task P9-9: `document_generate node: Document Agent generates pre-meeting briefing packet (PDF) with prospect dossier + product highlights; store in object storage; attach URL to calendar invite` on branch `feature/agent-node-document-gen`.
