@@ -224,3 +224,7 @@
 | TC-AGT-023 | `agents.nodes.response_generator` | Grounded draft response generation with canonical inline [DocID:Section] citations (F7) | PASSED | 2026-11-30 |
 | TC-AGT-024 | `agents.nodes.response_generator` | Deterministic blocking and neutralization of ungrounded or hallucinated claims ([UNGROUNDED:<token>]) (F7) | PASSED | 2026-11-30 |
 | TC-AGT-025 | `agents.nodes.response_generator` | KNOWLEDGE_GAP state interception: blocks factual claims and routes safe deferral to specialist review (F7) | PASSED | 2026-11-30 |
+| TC-AGT-026 | `agents.nodes.policy_eval` | Deterministic HITL gate trigger evaluation: deal size > $25,000 threshold (F10) | PASSED | 2026-11-30 |
+| TC-AGT-027 | `agents.nodes.policy_eval` | Policy evaluation triggers: FRUSTRATED sentiment, P1 urgency, and KNOWLEDGE_GAP (F10) | PASSED | 2026-11-30 |
+| TC-AGT-028 | `agents.nodes.policy_eval` | Auto-bypass policy evaluation for clean low-value inquiries (requires_hitl=False, AUTO_BYPASS) (F10) | PASSED | 2026-11-30 |
+| TC-AGT-029 | `agents.nodes.policy_eval` | Policy evaluation state and trigger reasons caching in working memory scratchpad (F18) | PASSED | 2026-11-30 |
