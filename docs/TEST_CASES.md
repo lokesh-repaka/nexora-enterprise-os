@@ -143,3 +143,10 @@
 | TC-GAP-005 | `rag.retriever` | retrieve_with_gap_check flags KNOWLEDGE_GAP when top candidate score < min_similarity_threshold | PASSED | 2026-11-30 |
 | TC-GAP-006 | `rag.retriever` | detect_and_block_ungrounded_claims neutralizes all citations and flags draft when has_knowledge_gap is True | PASSED | 2026-11-30 |
 | TC-GAP-007 | `rag.retriever` | detect_and_block_ungrounded_claims blocks hallucinated citations and passes verified grounded claims (F7) | PASSED | 2026-11-30 |
+| TC-KMGT-001 | `backend.app.api.knowledge` | GET /api/v1/knowledge unauthenticated 401 and strict admin RBAC (viewer/sdr/operator 403 Forbidden, F20) | PASSED | 2026-11-30 |
+| TC-KMGT-002 | `backend.app.api.knowledge` | GET /api/v1/knowledge returns paginated KnowledgeDocumentSummary items with chunk counts and metadata | PASSED | 2026-11-30 |
+| TC-KMGT-003 | `backend.app.api.knowledge` | GET /api/v1/knowledge substring search filter matching title, file_path, and file_type | PASSED | 2026-11-30 |
+| TC-KMGT-004 | `backend.app.api.knowledge` | DELETE /api/v1/knowledge/{id} unauthenticated 401 and strict admin RBAC (viewer/sdr/operator 403 Forbidden, F20) | PASSED | 2026-11-30 |
+| TC-KMGT-005 | `backend.app.api.knowledge` | DELETE /api/v1/knowledge/{id} cascades relational chunk deletions and purges vector store vectors | PASSED | 2026-11-30 |
+| TC-KMGT-006 | `backend.app.api.knowledge` | DELETE /api/v1/knowledge/{id} returns 404 Not Found for non-existent document ID | PASSED | 2026-11-30 |
+| TC-KMGT-007 | `backend.app.api.knowledge` | DELETE /api/v1/knowledge/{id} returns 422 Unprocessable Entity for invalid UUID format | PASSED | 2026-11-30 |
