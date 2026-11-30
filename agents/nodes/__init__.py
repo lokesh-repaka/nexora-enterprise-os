@@ -1,6 +1,7 @@
 """Specialist agent nodes package for NEXORA LangGraph workflow (Phase 9)."""
 
 from agents.nodes.crm_lookup import crm_lookup_node
+from agents.nodes.dispatch_sync import dispatch_sync_node
 from agents.nodes.document_generate import document_generate_node
 from agents.nodes.intake_classify import intake_classify_node
 from agents.nodes.knowledge_retrieval import knowledge_retrieval_node
@@ -11,6 +12,7 @@ from agents.nodes.response_generator import response_generator_node
 
 __all__ = [
     "crm_lookup_node",
+    "dispatch_sync_node",
     "document_generate_node",
     "intake_classify_node",
     "knowledge_retrieval_node",
