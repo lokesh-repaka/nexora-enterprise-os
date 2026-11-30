@@ -233,3 +233,8 @@
 | TC-AGT-032 | `agents.nodes.document_generate` | Graceful fallback and minimal state handling for pre-meeting briefing packet generation | PASSED | 2026-11-30 |
 | TC-AGT-033 | `agents.nodes.document_generate` | Multi-page PDF generation and precise xref offset construction with pypdf validation | PASSED | 2026-11-30 |
 | TC-AGT-034 | `agents.nodes.document_generate` | Briefing packet document metadata caching in working memory scratchpad (F18) and calendar attachment readiness | PASSED | 2026-11-30 |
+| TC-AGT-035 | `agents.nodes.dispatch_sync` | Tri-agent coordinated dispatch: outbound email transmission, calendar booking with video link & briefing packet, and CRM Lead/Activity sync (F12, F13, F14, F15) | PASSED | 2026-11-30 |
+| TC-AGT-036 | `agents.nodes.dispatch_sync` | Human-edited draft override dispatch priority over autonomous draft (F12) | PASSED | 2026-11-30 |
+| TC-AGT-037 | `agents.nodes.dispatch_sync` | Follow-up task creation with assigned AE, calculated due date, and tier priority (F16) | PASSED | 2026-11-30 |
+| TC-AGT-038 | `agents.nodes.dispatch_sync` | Tool failure isolation: unhandled adapter error isolated, recorded in state['errors'], workflow proceeds without crash | PASSED | 2026-11-30 |
+| TC-AGT-039 | `agents.nodes.dispatch_sync` | Exponential backoff retry recovery from transient external tool failures up to MAX_TOOL_RETRIES and working memory caching (F18) | PASSED | 2026-11-30 |
