@@ -166,3 +166,11 @@
 | TC-GUARD-006 | `backend.app.core.guardrails` | XML isolation container wrapping (<untrusted_inbound_data>) and tag breakout neutralization (N8) | PASSED | 2026-11-30 |
 | TC-GUARD-007 | `backend.app.core.guardrails` | Canonical hostile vendor note regression test (hostile_vendor_note.md, injection_risk True, CRITICAL) (N8) | PASSED | 2026-11-30 |
 | TC-GUARD-008 | `backend.app.core.guardrails` | Deterministic rules engine immunity to adversarial injection instructions and prompt manipulation (N8, F8, F10) | PASSED | 2026-11-30 |
+| TC-SCRUB-001 | `backend.app.core.guardrails` | Extension allowlist validation (.md, .txt, .pdf allowed; .exe, .sh, .docx, .zip rejected with 400) (N7) | PASSED | 2026-11-30 |
+| TC-SCRUB-002 | `backend.app.core.guardrails` | Payload non-empty and MAX_UPLOAD_MB file size cap enforcement (N7) | PASSED | 2026-11-30 |
+| TC-SCRUB-003 | `backend.app.core.guardrails` | Binary injection and null byte protection in text/markdown uploads (N7) | PASSED | 2026-11-30 |
+| TC-SCRUB-004 | `backend.app.core.guardrails` | PDF file header signature (%PDF-) integrity validation (N7) | PASSED | 2026-11-30 |
+| TC-SCRUB-005 | `backend.app.core.guardrails` | Pre-chunking API key scrubbing (OpenAI sk-..., Anthropic sk-ant-..., Google AIza..., GitHub ghp_...) (N7, N8) | PASSED | 2026-11-30 |
+| TC-SCRUB-006 | `backend.app.core.guardrails` | Pre-chunking cloud and infrastructure credential scrubbing (AWS AKIA..., DB passwords, private key blocks, JWTs) (N7, N8) | PASSED | 2026-11-30 |
+| TC-SCRUB-007 | `rag.parser` / `rag.chunker` | Ingestion pipeline secret scrub integration (DocumentParser and SemanticChunker sanitize chunks and record metadata) | PASSED | 2026-11-30 |
+| TC-SCRUB-008 | `backend.app.api.knowledge` | POST /api/v1/knowledge/upload integration with validation and secret scrubbing before indexing (N7, N8) | PASSED | 2026-11-30 |

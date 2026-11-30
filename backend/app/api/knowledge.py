@@ -6,7 +6,6 @@ and automated hybrid chunking and embedding indexing (F6).
 """
 
 import uuid
-from pathlib import Path
 from typing import Annotated
 
 from fastapi import (
@@ -22,7 +21,12 @@ from fastapi import (
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from backend.app.core.config import get_settings
 from backend.app.core.db import get_async_session
+from backend.app.core.guardrails import (
+    UploadValidationError,
+    validate_upload_content,
+)
 from backend.app.core.logging import get_logger
 from backend.app.core.security import TokenPayload, require_admin
 from backend.app.models.knowledge import KnowledgeDocument
@@ -45,8 +49,7 @@ logger = get_logger(__name__)
 router = APIRouter(prefix="/knowledge", tags=["Knowledge & RAG"])
 
 # Strict security boundaries (N7)
-MAX_FILE_SIZE_BYTES: int = 10 * 1024 * 1024  # 10 MB cap
-ALLOWED_EXTENSIONS: set[str] = {".md", ".txt", ".pdf"}
+MAX_FILE_SIZE_BYTES: int = get_settings().MAX_UPLOAD_MB * 1024 * 1024
 
 
 @router.get(
@@ -203,24 +206,8 @@ async def upload_knowledge_document(
 ) -> KnowledgeUploadResponse:
     """Ingest, validate, chunk, embed, and index an uploaded knowledge document."""
     filename = file.filename or "uploaded_document"
-    ext = Path(filename).suffix.lower()
 
-    # 1. Validate file extension (N7 allowlist)
-    if ext not in ALLOWED_EXTENSIONS:
-        logger.warning(
-            "Rejected upload with unsupported extension '%s' for filename '%s'",
-            ext,
-            filename,
-        )
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=(
-                f"Unsupported file format '{ext}'. Allowed extensions: "
-                f"{', '.join(sorted(ALLOWED_EXTENSIONS))} (N7)."
-            ),
-        )
-
-    # 2. Read content and validate bounds (N7 10 MB limit)
+    # 1. Read content from upload
     try:
         content = await file.read()
     except Exception as exc:
@@ -230,25 +217,24 @@ async def upload_knowledge_document(
             detail="Failed to read uploaded file payload.",
         ) from exc
 
-    if not content or len(content) == 0:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Uploaded file payload is empty.",
+    # 2. Enforce upload validation (allowlist, size cap, content integrity, N7)
+    try:
+        max_bytes = get_settings().MAX_UPLOAD_MB * 1024 * 1024
+        validate_upload_content(
+            filename=filename,
+            content=content,
+            max_size_bytes=max_bytes,
         )
-
-    if len(content) > MAX_FILE_SIZE_BYTES:
+    except UploadValidationError as exc:
         logger.warning(
-            "Rejected upload exceeding 10 MB size limit (%d bytes) for '%s'",
-            len(content),
+            "Rejected invalid upload '%s': %s",
             filename,
+            exc.message,
         )
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=(
-                f"File size ({len(content)} bytes) exceeds the maximum allowed limit "
-                f"of 10 MB ({MAX_FILE_SIZE_BYTES} bytes) (N7)."
-            ),
-        )
+            detail=exc.message,
+        ) from exc
 
     # 3. Parse document
     metadata: dict[str, str] = {}
