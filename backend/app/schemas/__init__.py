@@ -8,6 +8,7 @@ from backend.app.schemas.account import (
     PaginatedContactsResponse,
 )
 from backend.app.schemas.knowledge import (
+    KnowledgeCitation,
     KnowledgeDocumentSummary,
     KnowledgeUploadResponse,
 )
@@ -21,6 +22,7 @@ __all__ = [
     "AccountDetail",
     "AccountSummary",
     "ContactRead",
+    "KnowledgeCitation",
     "KnowledgeDocumentSummary",
     "KnowledgeUploadResponse",
     "PaginatedAccountsResponse",

@@ -123,3 +123,9 @@
 | TC-ING-004 | `backend.app.api.knowledge` | POST /api/v1/knowledge/upload markdown, plain text, and PDF document upload, chunking, and indexing returning 201 Created (F6) | PASSED | 2026-11-30 |
 | TC-ING-005 | `rag.ingest` | make ingest CLI and run_ingest discovery and indexing across sample_data collateral | PASSED | 2026-11-30 |
 | TC-ING-006 | `rag.ingest` | Ingest summary table formatting and error handling for missing/empty directories | PASSED | 2026-11-30 |
+| TC-CIT-001 | `rag.citation` | KnowledgeCitation schema validation (required non-empty doc_id, section, content, and score >= 0.0) | PASSED | 2026-11-30 |
+| TC-CIT-002 | `rag.citation` | Canonical token generation [DocID:Section] and explicit token preservation | PASSED | 2026-11-30 |
+| TC-CIT-003 | `rag.citation` | Case-insensitive matches_token verification across bracketed and unbracketed queries | PASSED | 2026-11-30 |
+| TC-CIT-004 | `rag.citation` | Multi-source factory adapters (from_dict, from_vector_hit, from_document_chunk, from_knowledge_chunk) | PASSED | 2026-11-30 |
+| TC-CIT-005 | `rag.citation` | extract_citation_tokens discovery from free-form draft response strings (F7) | PASSED | 2026-11-30 |
+| TC-CIT-006 | `rag.citation` | verify_citation_grounding factual claim verification and ungrounded token detection (F7) | PASSED | 2026-11-30 |
