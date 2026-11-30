@@ -19,11 +19,103 @@ from collections import Counter
 from collections.abc import Sequence
 from typing import Any
 
+from pydantic import BaseModel, ConfigDict, Field
+
 from backend.app.core.logging import get_logger
-from rag.citation import KnowledgeCitation
+from rag.citation import (
+    KnowledgeCitation,
+    extract_citation_tokens,
+    verify_citation_grounding,
+)
 from rag.vector_store import VectorStoreService, get_vector_store
 
 logger = get_logger(__name__)
+
+# Default similarity threshold below which KNOWLEDGE_GAP is flagged
+DEFAULT_MIN_SIMILARITY_THRESHOLD: float = 0.70
+
+
+class RetrievalResult(BaseModel):
+    """Encapsulates the outcome of a knowledge retrieval operation (F6, F7).
+
+    Guarantees deterministic propagation of citations, top confidence scores,
+    and KNOWLEDGE_GAP flags to downstream agent nodes and HITL governance.
+    """
+
+    model_config = ConfigDict(extra="ignore")
+
+    query: str = Field(..., description="Original retrieval query string")
+    citations: list[KnowledgeCitation] = Field(
+        default_factory=list,
+        description="Ranked list of grounded knowledge citations",
+    )
+    top_score: float = Field(
+        default=0.0,
+        description="Highest confidence/similarity score among retrieved candidates",
+        ge=0.0,
+    )
+    has_knowledge_gap: bool = Field(
+        default=False,
+        description="True if retrieval confidence falls below threshold or no citations found",
+    )
+    gap_reason: str | None = Field(
+        default=None,
+        description="Explanatory reason when has_knowledge_gap is True",
+    )
+    threshold_applied: float = Field(
+        default=DEFAULT_MIN_SIMILARITY_THRESHOLD,
+        description="Minimum score threshold enforced for this query",
+        ge=0.0,
+    )
+
+
+def detect_and_block_ungrounded_claims(
+    draft_text: str,
+    citations: list[KnowledgeCitation],
+    has_knowledge_gap: bool = False,
+) -> tuple[str, list[str]]:
+    """Scan draft response text for ungrounded citations and claims (F7).
+
+    Neutralizes or removes unverified citations if has_knowledge_gap is True
+    or if cited tokens do not match any retrieved KnowledgeCitation.
+
+    Returns:
+        tuple[str, list[str]]: (sanitized_draft_text, list_of_blocked_claims_or_reasons)
+    """
+    if not draft_text:
+        return "", []
+
+    blocked_reasons: list[str] = []
+    sanitized = draft_text
+
+    # 1. If KNOWLEDGE_GAP is flagged, strictly block or strip all citation tokens
+    if has_knowledge_gap:
+        blocked_reasons.append(
+            "KNOWLEDGE_GAP detected: retrieval confidence below threshold; blocking ungrounded claims."
+        )
+        # Strip or redact all citation tokens in draft
+        found_tokens = extract_citation_tokens(draft_text)
+        for tok in found_tokens:
+            sanitized = sanitized.replace(tok, f"[UNGROUNDED:{tok.strip('[]')}]")
+        return sanitized, blocked_reasons
+
+    # 2. If no gap flag, verify every citation in draft matches retrieved citations
+    is_grounded, _valid_tokens, ungrounded_tokens = verify_citation_grounding(
+        draft_text=draft_text,
+        available_citations=citations,
+    )
+
+    if not is_grounded:
+        for ungrounded_token in ungrounded_tokens:
+            reason = f"Ungrounded claim token detected and blocked: {ungrounded_token}"
+            blocked_reasons.append(reason)
+            sanitized = sanitized.replace(
+                ungrounded_token,
+                f"[UNGROUNDED:{ungrounded_token.strip('[]')}]",
+            )
+
+    return sanitized, blocked_reasons
+
 
 # Tokenization regex: alphanumeric tokens normalized to lowercase
 TOKEN_PATTERN = re.compile(r"\b[a-zA-Z0-9_\-.:]+\b")
@@ -384,3 +476,74 @@ class HybridRetriever:
             citations.append(citation)
 
         return citations
+
+    def retrieve_with_gap_check(
+        self,
+        query: str,
+        top_k: int = 4,
+        candidate_pool_size: int = 15,
+        min_similarity_threshold: float = DEFAULT_MIN_SIMILARITY_THRESHOLD,
+    ) -> RetrievalResult:
+        """Execute hybrid retrieval and perform deterministic KNOWLEDGE_GAP detection (F6, F7).
+
+        When:
+        - Query is empty or whitespace-only -> flags KNOWLEDGE_GAP
+        - Zero citations match the query -> flags KNOWLEDGE_GAP
+        - Top citation score is below min_similarity_threshold -> flags KNOWLEDGE_GAP
+
+        Returns:
+            RetrievalResult: Typed result with citations and explicit has_knowledge_gap flag.
+        """
+        trimmed_query = (query or "").strip()
+        if not trimmed_query:
+            return RetrievalResult(
+                query=query or "",
+                citations=[],
+                top_score=0.0,
+                has_knowledge_gap=True,
+                gap_reason="Empty query: no knowledge retrieval possible",
+                threshold_applied=min_similarity_threshold,
+            )
+
+        # Retrieve top candidates without min_score to evaluate candidate confidence
+        citations = self.retrieve(
+            query=trimmed_query,
+            top_k=top_k,
+            candidate_pool_size=candidate_pool_size,
+            min_score=0.0,
+        )
+
+        if not citations:
+            return RetrievalResult(
+                query=trimmed_query,
+                citations=[],
+                top_score=0.0,
+                has_knowledge_gap=True,
+                gap_reason="No matching knowledge citations found across dense and sparse indexes",
+                threshold_applied=min_similarity_threshold,
+            )
+
+        top_score = citations[0].score
+
+        if top_score < min_similarity_threshold:
+            return RetrievalResult(
+                query=trimmed_query,
+                citations=citations,
+                top_score=top_score,
+                has_knowledge_gap=True,
+                gap_reason=(
+                    f"Top similarity score ({top_score:.4f}) is strictly below "
+                    f"confidence threshold ({min_similarity_threshold:.4f})"
+                ),
+                threshold_applied=min_similarity_threshold,
+            )
+
+        # Confident retrieval meeting or exceeding threshold
+        return RetrievalResult(
+            query=trimmed_query,
+            citations=citations,
+            top_score=top_score,
+            has_knowledge_gap=False,
+            gap_reason=None,
+            threshold_applied=min_similarity_threshold,
+        )

@@ -16,6 +16,8 @@ from rag.parser import DocumentParser, ParsedDocument
 from rag.retriever import (
     BM25Index,
     HybridRetriever,
+    RetrievalResult,
+    detect_and_block_ungrounded_claims,
     reciprocal_rank_fusion,
     score_rerank,
 )
@@ -39,9 +41,11 @@ __all__ = [
     "KnowledgeIndexer",
     "ParsedDocument",
     "QdrantVectorStore",
+    "RetrievalResult",
     "SemanticChunker",
     "VectorStoreService",
     "default_entity_extractor",
+    "detect_and_block_ungrounded_claims",
     "extract_citation_tokens",
     "get_vector_store",
     "reciprocal_rank_fusion",
