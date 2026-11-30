@@ -9,7 +9,8 @@
 - **Phase 5 — Knowledge Ingest Pipeline:** 100% (4 of 4 tasks completed: P5-1, P5-2, P5-3, P5-4) — PHASE COMPLETE ✅
 - **Phase 7 — Agent Rules, ICP Formula, and Guardrails:** 100% (4 of 4 tasks completed: P7-1, P7-2, P7-3, P7-4) — PHASE COMPLETE ✅
 - **Phase 8 — Memory System:** 100% (3 of 3 tasks completed: P8-1, P8-2, P8-3) — PHASE COMPLETE ✅
-- **Overall Platform Progress:** 30 / 63 tasks completed (~47.6%)
+- **Phase 9 — Workflow Agent Nodes:** 8.3% (1 of 12 tasks completed: P9-1)
+- **Overall Platform Progress:** 31 / 63 tasks completed (~49.2%)
 
 ### Honest Status
 - **Implemented:**
@@ -43,12 +44,13 @@
   - P8-1: Four-scope enterprise memory schemas and protocols (`memory/`): `WorkingMemoryState` (Redis ephemeral checkpoint state), `SemanticMemoryRecord` (pgvector knowledge embeddings with `[DocID:Section]` citations), `EpisodicMemoryRecord` (PostgreSQL immutable interaction logs with human edits and outcome), `AccountDossier` (rolling enterprise relationship profiles, constraints, and tech stack), cross-scope memory isolation validator (`MemoryScopeViolationError`), and 100% offline in-memory store reference implementations (`InMemoryWorkingMemoryStore`, `InMemorySemanticMemoryStore`, `InMemoryEpisodicMemoryStore`, `InMemoryLongTermMemoryStore`) proving F18.
   - P8-2: `RedisSaver` LangGraph checkpointer for working state persistence and `OrgFactsLoader` (`memory/checkpoint.py`, `memory/org_facts.py`): strongly typed Pydantic v2 schemas (`OrgFacts`, `CompanyFacts`, `LeadershipFacts`, `ProductFacts`, `ComplianceAndSecurityFacts`, `PricingAndCommercialsFacts`, `GovernanceRulesFacts`), query helper methods, semantic chunk export, dual sync/async `RedisSaver` supporting LangGraph's `StateGraph.compile(checkpointer=saver)`, thread checkpoint history, and TTL retention proving F18 and N6.
   - P8-3: Unified `MemoryService` coordinating four enterprise memory tiers (`memory/service.py`, `memory/memory_service.py`): composite engine unifying working state, semantic search, episodic logs (`update_episodic`), rolling account dossiers (`get_account_dossier`, `update_long_term`), unified context recall (`recall`), and multi-session persistence proving F18 and N3.
+  - P9-1: Canonical `AgentState` TypedDict schema and offline structured output fake LLM (`agents/state.py`, `backend/app/core/llm.py`): shared state contract across all 12 specialist nodes, safe default initializer (`create_initial_agent_state`), strongly-typed Pydantic output schemas for all nodes (`IntakeClassifyOutput` through `AuditCloseOutput`), and `FakeChatModel.with_structured_output` sync/async support proving N1 and N2.
 - **Validated Locally:**
-  - 316 unit and API integration tests passing with 100% statement coverage on memory service and 92% overall coverage (`pytest tests/`).
-  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 8 source files in memory).
+  - 323 unit and API integration tests passing with 100% statement coverage on agent state schemas and 92% overall coverage (`pytest tests/`).
+  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 4 source files in agents/ and llm).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 9 Task P9-1: `AgentState TypedDict schema and fake LLM provider that returns valid structured outputs for every node` on branch `feature/workflow-state-schemas`.
+  - Phase 9 Task P9-2: `intake_classify node: parse sender, extract intent/sentiment/urgency, auto-archive SPAM` on branch `feature/agent-node-intake`.

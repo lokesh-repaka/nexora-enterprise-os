@@ -131,7 +131,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P9-1 · `AgentState` TypedDict schema and fake LLM provider that returns valid structured outputs for every node | `feature/workflow-state-schemas` | P6-1, P7-1, P8-3 | N1, N2 | Pending ❌ |
+| P9-1 · `AgentState` TypedDict schema and fake LLM provider that returns valid structured outputs for every node | `feature/workflow-state-schemas` | P6-1, P7-1, P8-3 | N1, N2 | Completed ✅ |
 | P9-2 · `intake_classify` node: parse sender, extract intent/sentiment/urgency, auto-archive SPAM | `feature/agent-node-intake` | P9-1 | F2, F3 | Pending ❌ |
 | P9-3 · `research_enrichment` node: Tavily/Web MCP call, build structured dossier, cache in working memory | `feature/agent-node-research` | P9-1 | F4 | Pending ❌ |
 | P9-4 · `crm_lookup` node: Salesforce MCP query by email/domain, deduplication, net-new Lead creation | `feature/agent-node-crm-lookup` | P9-1 | F5 | Pending ❌ |
@@ -318,10 +318,10 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 6 | RAG retrieval and citation grounding | 4 | 4 ✅ (100%) |
 | 7 | Agent rules, ICP formula, and guardrails | 4 | 4 ✅ (100%) |
 | 8 | Memory system | 3 | 3 ✅ (100%) |
-| 9 | Workflow agent nodes | 12 | 0 ❌ (0%) |
+| 9 | Workflow agent nodes | 12 | 1 ⏳ (8.3%) |
 | 10 | LangGraph workflow engine | 4 | 0 ❌ (0%) |
 | 11 | HITL approval API and dispatch | 3 | 0 ❌ (0%) |
 | 12 | Frontend Operations Control Center | 4 | 0 ❌ (0%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ (0%) |
 | 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **30 (47.6%)** |
+| **Total** | | **63** | **31 (49.2%)** |
