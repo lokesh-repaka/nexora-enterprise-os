@@ -238,3 +238,8 @@
 | TC-AGT-037 | `agents.nodes.dispatch_sync` | Follow-up task creation with assigned AE, calculated due date, and tier priority (F16) | PASSED | 2026-11-30 |
 | TC-AGT-038 | `agents.nodes.dispatch_sync` | Tool failure isolation: unhandled adapter error isolated, recorded in state['errors'], workflow proceeds without crash | PASSED | 2026-11-30 |
 | TC-AGT-039 | `agents.nodes.dispatch_sync` | Exponential backoff retry recovery from transient external tool failures up to MAX_TOOL_RETRIES and working memory caching (F18) | PASSED | 2026-11-30 |
+| TC-AGT-040 | `agents.nodes.followup_schedule` | Automated follow-up task and due date scheduling based on FOLLOWUP_SILENCE_DAYS (F16) | PASSED | 2026-11-30 |
+| TC-AGT-041 | `agents.nodes.followup_schedule` | Lead status filtering: SPAM and UNQUALIFIED leads cleanly skipped from follow-up cadences | PASSED | 2026-11-30 |
+| TC-AGT-042 | `agents.nodes.followup_schedule` | Meeting confirmation monitoring: schedules pre-meeting check-in when calendar event is booked | PASSED | 2026-11-30 |
+| TC-AGT-043 | `agents.nodes.followup_schedule` | Stale lead re-engagement evaluation across progressive silence windows and interaction counts (F17) | PASSED | 2026-11-30 |
+| TC-AGT-044 | `agents.nodes.followup_schedule` | Follow-up monitoring schedule caching in working memory scratchpad (F18) and telemetry tracing (F19) | PASSED | 2026-11-30 |
