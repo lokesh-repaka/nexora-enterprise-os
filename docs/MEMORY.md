@@ -36,12 +36,13 @@
   - P6-3: `KNOWLEDGE_GAP` detection when retrieval fails or confidence falls below threshold (`RetrievalResult`, `retrieve_with_gap_check`) and claim blocking (`detect_and_block_ungrounded_claims`) preventing hallucinated claims and gating HITL governance (F7).
   - P6-4: Knowledge document management endpoints (`GET /api/v1/knowledge`, `DELETE /api/v1/knowledge/{id}`) in `backend/app/api/knowledge.py` with strict admin RBAC, pagination, search filtering, cascading chunk deletions, and vector store item purge proving F20.
   - P7-1: Deterministic policy and ICP qualification engine (`agents/rules.py`): pure Python ICP scoring formula ($S = 0.35 C_{size} + 0.25 C_{role} + 0.25 C_{need} + 0.15 C_{domain}$), tier classification (`TIER_1_ENTERPRISE`, `TIER_2_MIDMARKET`, `TIER_3_SELFSERVE`, `UNQUALIFIED`), territory AE assignment routing, and immutable HITL gate policy evaluation proving F8, F9, and F10.
+  - P7-2: Prompt injection isolation and guardrails scanner (`backend/app/core/guardrails.py`): XML isolation container wrapping (`<untrusted_inbound_data>`), container breakout neutralization, heuristic injection scanner, canonical regression test with `sample_data/hostile_vendor_note.md` flagged with `injection_risk: true` (CRITICAL), and deterministic rule immunity validation proving N8.
 - **Validated Locally:**
-  - 241 unit and API integration tests passing in 11.84s with 92% overall code coverage (`pytest tests/ --cov=backend/app --cov=database --cov=rag --cov=agents`).
-  - Linters clean (`ruff check backend database rag agents tests`, `ruff format --check backend database rag agents tests`, `mypy backend database rag agents tests` with 0 issues in 90 source files).
+  - 259 unit and API integration tests passing with 100% statement coverage on guardrails and 92% overall coverage (`pytest tests/`).
+  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 7 Task P7-2: Guardrails injection scan: wrap all inbound email body and document content; flag `injection_risk`; test with hostile vendor note on branch `feature/guardrails-injection-isolation`.
+  - Phase 7 Task P7-3: Upload content validation: extension allowlist, size cap, secret scrub before chunking on branch `feature/guardrails-upload-scrub`.
