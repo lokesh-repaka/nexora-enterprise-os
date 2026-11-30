@@ -212,3 +212,6 @@
 | TC-AGT-011 | `agents.nodes.research_enrichment` | Caching of structured firmographic dossier and research summary in working memory scratchpad (F18) | PASSED | 2026-11-30 |
 | TC-AGT-012 | `agents.nodes.research_enrichment` | Graceful fallback and domain resolution when sender domain is missing or generic webmail provider | PASSED | 2026-11-30 |
 | TC-AGT-013 | `agents.nodes.research_enrichment` | Untrusted web search snippets prompt injection defense via XML container encapsulation (N8) | PASSED | 2026-11-30 |
+| TC-AGT-014 | `agents.nodes.crm_lookup` | Salesforce CRM contact & account query by email/domain with history tracking (F5) | PASSED | 2026-11-30 |
+| TC-AGT-015 | `agents.nodes.crm_lookup` | Deduplication and net-new Lead creation linking to matched corporate Account ID (F5) | PASSED | 2026-11-30 |
+| TC-AGT-016 | `agents.nodes.crm_lookup` | CRM context and interaction history persistence into working memory scratchpad (F18) | PASSED | 2026-11-30 |
