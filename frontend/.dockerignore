@@ -1,0 +1,14 @@
+# Dependencies & Build Cache
+node_modules
+.next
+out
+
+# Environment Secrets
+.env
+.env.*
+!.env.example
+
+# VCS & OS Artifacts
+.git
+.DS_Store
+*.log

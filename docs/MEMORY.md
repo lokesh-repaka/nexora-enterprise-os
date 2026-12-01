@@ -14,8 +14,8 @@
 - **Phase 11 — HITL Approval API and Dispatch:** 100% (3 of 3 tasks completed: P11-1, P11-2, P11-3) — PHASE COMPLETE ✅
 - **Phase 12 — Frontend Operations Control Center:** 100% (4 of 4 tasks completed: P12-1, P12-2, P12-3, P12-4) — PHASE COMPLETE ✅
 - **Phase 13 — Workflow Trace, HITL Review, and Knowledge UI:** 100% (4 of 4 tasks completed: P13-1, P13-2, P13-3, P13-4) — PHASE COMPLETE ✅
-- **Phase 14 — Evaluation, Testing, and Delivery:** 33.3% (2 of 6 tasks completed: P14-1, P14-2)
-- **Overall Platform Progress:** 59 / 63 tasks completed (~93.7%)
+- **Phase 14 — Evaluation, Testing, and Delivery:** 50.0% (3 of 6 tasks completed: P14-1, P14-2, P14-3)
+- **Overall Platform Progress:** 60 / 63 tasks completed (~95.2%)
 
 ### Honest Status
 - **Implemented:**
@@ -78,15 +78,16 @@
   - P13-4: Knowledge document manager (`/knowledge`) (`frontend/src/components/knowledge/UploadDropzone.tsx`, `frontend/src/app/knowledge/page.tsx`): admin-gated drag-and-drop upload dropzone enforcing `.md`/`.txt`/`.pdf` allowlist and 10 MB cap (N7) wired to `apiClient.knowledge.upload`, paginated searchable document table with citation chunk counts, truncated SHA-256 digests, `?citation=` deep-link pre-filtering inside `<Suspense>`, and admin-only two-step Delete button (`RoleGuard require="admin"`) wired to `apiClient.knowledge.delete` proving F6, N7, and F20.
   - P14-1: Offline evaluation harness (`tests/evaluation/evaluate.py`, `tests/evaluation/datasets/eval_cases.json`, `tests/evaluation/test_eval_metrics.py`): 10-case enterprise evaluation dataset covering canonical TechOps Corp scenario (ICP=88, `TIER_1_ENTERPRISE`), mid-market, self-serve, discount/frustrated HITL triggers, spam auto-archive, `KNOWLEDGE_GAP` safe deferral, and prompt injection (`N8`); enforces all 6 CI metric thresholds from `CLAUDE.md §3.3` via `make eval` (observed offline: `intent=1.00`, `icp_tier=1.00`, `groundedness=1.00`, `hitl_recall=1.00`, `hallucination=0.00`, `relevance=0.9917`).
   - P14-2: Full offline integration test suite (`tests/integration/test_platform_requirements.py`) and N9 HITL expiry sweep (`ApprovalService.expire_stale_items` in `backend/app/services/approval_service.py`): proves every functional and non-functional requirement (`F1–F20`, `N1–N10`) 100% offline with 92.69% aggregate statement coverage across `backend/app` and `agents`.
+  - P14-3: Hardened multi-stage, non-root Dockerfiles (`backend/Dockerfile`, `frontend/Dockerfile`), `.dockerignore`, `frontend/.dockerignore`, and Next.js `output: "standalone"` in `frontend/next.config.ts`: UID 10001 unprivileged users (`nexora`, `nextjs`), `/health` & `:3001` HEALTHCHECK directives, zero embedded secrets, and strict build-context exclusions.
 - **Validated Locally:**
-  - 464 unit, API integration, full-platform integration, and evaluation tests passing across the full offline suite (`pytest tests/ -q`, 92.69% statement coverage).
+  - 468 unit, API integration, full-platform integration, container, and evaluation tests passing across the full offline suite (`pytest tests/ -q`, 92.69% statement coverage).
   - `make eval` (`python3 -m tests.evaluation.evaluate`) verified offline with all 6 CI thresholds passing (exit code 0).
   - `make demo` and `make demo BODY="..."` verified end-to-end offline with exit code 0.
-  - Linters clean (`ruff check`, `ruff format --check` across 156 files, `mypy` with 0 issues).
+  - Linters clean (`ruff check`, `ruff format --check` across 157 files, `mypy` with 0 issues).
   - Note: `npm --prefix frontend install && npm --prefix frontend run build` requires a network-enabled shell (sandbox blocks npm registry).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 14 Task P14-3: Backend and frontend Dockerfiles (multi-stage, non-root, .dockerignore) on branch `feature/docker-container-images`.
+  - Phase 14 Task P14-4: Multi-service Docker Compose: FastAPI + PostgreSQL + pgvector + Redis + Next.js on branch `feature/docker-compose-stack`.
