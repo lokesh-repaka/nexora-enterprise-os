@@ -275,6 +275,7 @@ class InboundEmailPayload(TypedDict):
     subject: str
     body: str
     sanitized_body: str
+    injection_risk: NotRequired[bool]
 
 
 def reduce_node_history(left: list[str], right: list[str]) -> list[str]:
@@ -313,6 +314,7 @@ class AgentState(TypedDict):
     sender_role: str | None
     sender_domain: str | None
     is_spam: bool
+    injection_risk: NotRequired[bool]
 
     # Research & Enrichment
     company_name: str | None
@@ -401,6 +403,7 @@ def create_initial_agent_state(
     body: str,
     sanitized_body: str | None = None,
     workflow_session_id: str | None = None,
+    injection_risk: bool = False,
 ) -> AgentState:
     """Create a pristine, canonically initialized AgentState instance with safe defaults."""
     # Derive sender domain
@@ -436,6 +439,7 @@ def create_initial_agent_state(
         "sender_role": None,
         "sender_domain": domain,
         "is_spam": False,
+        "injection_risk": injection_risk,
         # Research
         "company_name": None,
         "company_domain": domain,
