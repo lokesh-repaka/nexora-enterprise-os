@@ -3,7 +3,7 @@
 from collections.abc import Sequence
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.models.approval import HitlApprovalQueue
@@ -22,6 +22,27 @@ class HitlApprovalQueueRepository(BaseRepository[HitlApprovalQueue]):
         stmt = select(HitlApprovalQueue).where(HitlApprovalQueue.task_id == task_id)
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
+
+    async def search(
+        self,
+        status: str | None = "PENDING",
+        skip: int = 0,
+        limit: int = 20,
+    ) -> tuple[Sequence[HitlApprovalQueue], int]:
+        """Search HITL queue items with optional status filter and total count."""
+        stmt = select(HitlApprovalQueue)
+        if status and status.strip().upper() != "ALL":
+            stmt = stmt.where(
+                func.upper(HitlApprovalQueue.status) == status.strip().upper()
+            )
+
+        count_stmt = select(func.count()).select_from(stmt.subquery())
+        total = await self.session.scalar(count_stmt) or 0
+        stmt = (
+            stmt.order_by(HitlApprovalQueue.created_at.asc()).offset(skip).limit(limit)
+        )
+        result = await self.session.execute(stmt)
+        return result.scalars().all(), total
 
     async def list_pending(
         self,

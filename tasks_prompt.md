@@ -3,7 +3,7 @@
 
 You have access to the project's authoritative documentation: `TASKS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/rules/`, and architecture specifications in `docs/` (`HLD_*.md`, `LLD_*.md`, `PRD_*.md`, `BRD_*.md`, `FRD_*.md`).
 
-**Current Status:** Next task to execute is **P11-1** (`GET /api/v1/approvals` queue listing and `POST /api/v1/approvals/{id}/approve` + `/reject` + `/modify` endpoints; RBAC-gated to `operator`/`admin` on branch `feature/api-hitl-approvals`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
+**Current Status:** Next task to execute is **P11-2** (`hitl_wait` node: pause graph via interrupt; persist to `hitl_approval_queue`; push WebSocket/SSE event to OCC on branch `feature/agent-node-hitl-wait`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
 
 ---
 

@@ -283,3 +283,13 @@
 | TC-SSE-008 | `backend.app.api.workflows` | Snapshot mode (`?follow=false`) immediately returns recorded events for active `RUNNING` workflows | PASSED | 2026-12-01 |
 | TC-SSE-009 | `backend.app.schemas.workflow` | `GET /api/v1/workflows/{id}` normalizes complex LangGraph `AgentState` snapshots (`icp_score`, `hitl_reasons`, citation dicts, `node_history`) | PASSED | 2026-12-01 |
 | TC-SSE-010 | `backend.app.api.workflows` | End-to-end F1+F19 flow from `POST /api/v1/inbound/email` to `GET /api/v1/workflows/{id}` polling and `GET /api/v1/workflows/{id}/events` SSE stream | PASSED | 2026-12-01 |
+| TC-HITL-001 | `backend.app.api.approvals` | All HITL approval endpoints reject unauthenticated requests with 401 Unauthorized | PASSED | 2026-12-01 |
+| TC-HITL-002 | `backend.app.api.approvals` | RBAC enforcement (F20): `viewer` and `sdr` roles receive 403 Forbidden across all 5 HITL approval endpoints | PASSED | 2026-12-01 |
+| TC-HITL-003 | `backend.app.api.approvals` | Queue listing (`GET /api/v1/approvals`) for `operator`/`admin` with default `PENDING` filter, `status=ALL/APPROVED`, and pagination | PASSED | 2026-12-01 |
+| TC-HITL-004 | `backend.app.api.approvals` | Single approval dossier (`GET /api/v1/approvals/{id}`) returns deal value, reasons, draft, citations, and 404 when missing | PASSED | 2026-12-01 |
+| TC-HITL-005 | `backend.app.api.approvals` | `POST /api/v1/approvals/{id}/approve` transitions to `APPROVED`, updates linked `WorkflowSession`, and appends immutable `ExecutionAuditLog` (F11, N5) | PASSED | 2026-12-01 |
+| TC-HITL-006 | `backend.app.api.approvals` | Anti-replay guard (F11): second `/approve`, `/reject`, or `/modify` on a resolved item returns 409 Conflict | PASSED | 2026-12-01 |
+| TC-HITL-007 | `backend.app.api.approvals` | Decision endpoints (`/approve`, `/reject`, `/modify`) return 404 Not Found for nonexistent approval UUIDs | PASSED | 2026-12-01 |
+| TC-HITL-008 | `backend.app.api.approvals` | `POST /api/v1/approvals/{id}/reject` enforces non-blank rationale (422), sets `REJECTED`, and halts linked workflow dispatch | PASSED | 2026-12-01 |
+| TC-HITL-009 | `backend.app.api.approvals` | `POST /api/v1/approvals/{id}/modify` persists human-edited draft override (`human_edited_draft`) and resumes dispatch (F12) | PASSED | 2026-12-01 |
+| TC-HITL-010 | `backend.app.schemas.approval` | Exact `Decimal` monetary precision (`NUMERIC(12,2)`) preserved with zero float drift across DB and JSON serialization | PASSED | 2026-12-01 |
