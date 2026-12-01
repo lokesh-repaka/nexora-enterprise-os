@@ -14,7 +14,8 @@
 - **Phase 11 — HITL Approval API and Dispatch:** 100% (3 of 3 tasks completed: P11-1, P11-2, P11-3) — PHASE COMPLETE ✅
 - **Phase 12 — Frontend Operations Control Center:** 100% (4 of 4 tasks completed: P12-1, P12-2, P12-3, P12-4) — PHASE COMPLETE ✅
 - **Phase 13 — Workflow Trace, HITL Review, and Knowledge UI:** 100% (4 of 4 tasks completed: P13-1, P13-2, P13-3, P13-4) — PHASE COMPLETE ✅
-- **Overall Platform Progress:** 57 / 63 tasks completed (~90.5%)
+- **Phase 14 — Evaluation, Testing, and Delivery:** 16.7% (1 of 6 tasks completed: P14-1)
+- **Overall Platform Progress:** 58 / 63 tasks completed (~92.1%)
 
 ### Honest Status
 - **Implemented:**
@@ -75,14 +76,16 @@
   - P13-2: Live SSE event tracer (`frontend/src/components/workflows/EventTimeline.tsx`, wired into `frontend/src/app/workflows/[id]/page.tsx`): subscribes via authenticated `streamWorkflowEvents` with `AbortController` cleanup, renders proportional node execution timing bars, categorized node transition / tool call / HITL pause cards, event type filters, and clickable `[DocID:Section]` citation links to `/knowledge` proving F19.
   - P13-3: HITL split-pane approval review UI (`frontend/src/components/approvals/HitlReviewPane.tsx`, `frontend/src/app/approvals/page.tsx`): split-pane governance workbench with deal value (`Decimal` string), trigger reasons, trace link, and operator notes on the left; editable proposal subject/body, grounded citation links, and role-aware one-click `Approve & Dispatch` / `Modify & Resume` / `Reject & Halt` actions (`ApproveActionButton`) on the right proving F11, F12, and F20.
   - P13-4: Knowledge document manager (`/knowledge`) (`frontend/src/components/knowledge/UploadDropzone.tsx`, `frontend/src/app/knowledge/page.tsx`): admin-gated drag-and-drop upload dropzone enforcing `.md`/`.txt`/`.pdf` allowlist and 10 MB cap (N7) wired to `apiClient.knowledge.upload`, paginated searchable document table with citation chunk counts, truncated SHA-256 digests, `?citation=` deep-link pre-filtering inside `<Suspense>`, and admin-only two-step Delete button (`RoleGuard require="admin"`) wired to `apiClient.knowledge.delete` proving F6, N7, and F20.
+  - P14-1: Offline evaluation harness (`tests/evaluation/evaluate.py`, `tests/evaluation/datasets/eval_cases.json`, `tests/evaluation/test_eval_metrics.py`): 10-case enterprise evaluation dataset covering canonical TechOps Corp scenario (ICP=88, `TIER_1_ENTERPRISE`), mid-market, self-serve, discount/frustrated HITL triggers, spam auto-archive, `KNOWLEDGE_GAP` safe deferral, and prompt injection (`N8`); enforces all 6 CI metric thresholds from `CLAUDE.md §3.3` via `make eval` (observed offline: `intent=1.00`, `icp_tier=1.00`, `groundedness=1.00`, `hitl_recall=1.00`, `hallucination=0.00`, `relevance=0.9917`).
 - **Validated Locally:**
-  - 453 unit and API integration tests passing across the full offline suite (`pytest tests/ -q`).
+  - 457 unit, API integration, and evaluation tests passing across the full offline suite (`pytest tests/ -q`).
+  - `make eval` (`python3 -m tests.evaluation.evaluate`) verified offline with all 6 CI thresholds passing (exit code 0).
   - `make demo` and `make demo BODY="..."` verified end-to-end offline with exit code 0.
-  - Linters clean (`ruff check`, `ruff format --check` across 151 files, `mypy` with 0 issues).
+  - Linters clean (`ruff check`, `ruff format --check` across 154 files, `mypy` with 0 issues).
   - Note: `npm --prefix frontend install && npm --prefix frontend run build` requires a network-enabled shell (sandbox blocks npm registry).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 14 Task P14-1: Evaluation harness over `eval_cases.json` (6 CI metric thresholds from `CLAUDE.md §3.3`) on branch `feature/eval-metrics-suite`.
+  - Phase 14 Task P14-2: Full offline integration test suite (`make test`): all F and N requirements, fully offline on branch `feature/test-suite-integration`.
