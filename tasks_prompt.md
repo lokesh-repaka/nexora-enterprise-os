@@ -3,7 +3,7 @@
 
 You have access to the project's authoritative documentation: `TASKS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/rules/`, and architecture specifications in `docs/` (`HLD_*.md`, `LLD_*.md`, `PRD_*.md`, `BRD_*.md`, `FRD_*.md`).
 
-**Current Status:** Next task to execute is **P10-3** (`POST /api/v1/inbound/email webhook + BackgroundTask runner + 202 session response` on branch `feature/api-workflow-ingest`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
+**Current Status:** Next task to execute is **P10-4** (`GET /api/v1/workflows/{id}` polling endpoint and `GET /api/v1/workflows/{id}/events` SSE event stream on branch `feature/api-workflow-events`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
 
 ---
 

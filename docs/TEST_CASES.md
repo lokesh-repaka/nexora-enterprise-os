@@ -266,3 +266,10 @@
 | TC-TEL-007 | `agents.graph` | End-to-end graph telemetry wiring: `build_graph(tracer=...)` propagates telemetry events across full graph execution | PASSED | 2026-12-01 |
 | TC-TEL-008 | `backend.app.core.observability` | PII and secret sanitization: customer emails, phone numbers, and API tokens masked in persisted event payloads (F19) | PASSED | 2026-12-01 |
 | TC-TEL-009 | `backend.app.core.observability` | Non-blocking telemetry insulation: unexpected writer / Redis / DB failure never crashes node or graph execution (F19) | PASSED | 2026-12-01 |
+| TC-INB-001 | `backend.app.api.inbound` | Inbound email webhook returns HTTP 202 Accepted with exact API contract format (session_id, telemetry_stream_url, status_poll_url, trace_id) (F1) | PASSED | 2026-12-01 |
+| TC-INB-002 | `backend.app.api.inbound` | Immediate persistence of WorkflowSession and InboundInquiry DB records before background dispatch (F1) | PASSED | 2026-12-01 |
+| TC-INB-003 | `backend.app.api.inbound` | Validation guards: 400 Bad Request on empty or whitespace body, 422 Unprocessable Entity on invalid email addresses | PASSED | 2026-12-01 |
+| TC-INB-004 | `backend.app.api.inbound` | Backwards-compatible body alias: accepts either `body_text` or `body` payload keys | PASSED | 2026-12-01 |
+| TC-INB-005 | `backend.app.api.inbound` | Asynchronous BackgroundTasks execution: runs compiled LangGraph workflow to completion and updates session status | PASSED | 2026-12-01 |
+| TC-INB-006 | `backend.app.api.inbound` | End-to-end spam short-circuiting: spam inbound email updates session status to `ARCHIVED_SPAM` (F3) | PASSED | 2026-12-01 |
+| TC-INB-007 | `backend.app.api.inbound` | Prompt injection containment: hostile prompts detected and securely isolated in `<untrusted_inbound_data>` (N8) | PASSED | 2026-12-01 |

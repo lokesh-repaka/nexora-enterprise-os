@@ -113,6 +113,7 @@ async def intake_classify_node(
             metadata={"sender": raw_sender, "subject": subject},
         )
         inbound_email["sanitized_body"] = sanitized_body
+        inbound_email["injection_risk"] = scan_result.injection_risk
 
         if scan_result.injection_risk:
             logger.warning(
@@ -204,6 +205,7 @@ async def intake_classify_node(
             "sender_role": classification.sender_role,
             "sender_domain": classification.sender_domain or effective_domain,
             "is_spam": is_spam,
+            "injection_risk": scan_result.injection_risk,
             "workflow_status": workflow_status,
             "current_node": "intake_classify",
             "node_history": node_history,
