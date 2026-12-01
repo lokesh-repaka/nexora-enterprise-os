@@ -122,11 +122,11 @@ Demo user emails: `admin@techopscorp.com` (admin), `operator@techopscorp.com` (o
 | Metric | CI Threshold | Observed Offline |
 |---|---|---|
 | Intent classification accuracy | ≥ 0.95 | 1.00 |
-| ICP tier assignment accuracy | ≥ 0.90 | — |
-| Knowledge citation groundedness | = 1.00 | — |
-| HITL gate recall (no missed escalation) | = 1.00 | — |
-| Hallucination / false claim rate | ≤ 0.01 | — |
-| Response relevance (LLM-as-judge) | ≥ 0.80 | — |
+| ICP tier assignment accuracy | ≥ 0.90 | 1.00 |
+| Knowledge citation groundedness | = 1.00 | 1.00 |
+| HITL gate recall (no missed escalation) | = 1.00 | 1.00 |
+| Hallucination / false claim rate | ≤ 0.01 | 0.00 |
+| Response relevance (LLM-as-judge) | ≥ 0.80 | 0.99 |
 
 Thresholds are set below perfect to catch regression, not noise. Populate observed values after first eval run.
 

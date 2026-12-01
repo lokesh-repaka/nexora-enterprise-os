@@ -331,3 +331,7 @@
 | TC-KB-FE-001 | `frontend/src/app/knowledge` | `UploadDropzone.tsx` and `/knowledge/page.tsx` exist | PASSED | 2026-12-01 |
 | TC-KB-FE-002 | `frontend/src/components/knowledge/UploadDropzone.tsx` | Enforces `.md`/`.txt`/`.pdf` allowlist, 10 MB cap (N7), drag-and-drop/file picker, `apiClient.knowledge.upload`, and admin RBAC guard (F20) | PASSED | 2026-12-01 |
 | TC-KB-FE-003 | `frontend/src/app/knowledge/page.tsx` | Lists indexed documents with citation chunk counts, SHA-256 digest, `?citation=` deep-link filtering, and admin-only delete button (F6, F20) | PASSED | 2026-12-01 |
+| TC-EVAL-001 | `tests/evaluation/datasets/eval_cases.json` | 10-case evaluation dataset covering canonical enterprise, mid-market, self-serve, discount/frustrated HITL, spam, knowledge gap, and prompt injection | PASSED | 2026-12-01 |
+| TC-EVAL-002 | `tests/evaluation/evaluate.py` | Executes all eval cases 100% offline against real HybridRetriever, GuardrailsSanitizer, `agents/rules.py`, and citation verifier; all 6 CI thresholds pass (§3.3) | PASSED | 2026-12-01 |
+| TC-EVAL-003 | `tests/evaluation/evaluate.py` | `check_thresholds` detects metric regressions below CI floors across all 6 metrics | PASSED | 2026-12-01 |
+| TC-EVAL-004 | `tests/evaluation/evaluate.py` | `python3 -m tests.evaluation.evaluate --json` (`make eval`) exits 0 and emits structured JSON scorecard | PASSED | 2026-12-01 |

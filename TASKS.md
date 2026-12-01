@@ -209,7 +209,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P14-1 · Evaluation harness over `eval_cases.json` (6 CI metric thresholds from `CLAUDE.md §3.3`) | `feature/eval-metrics-suite` | Phase 10 ✓ | §3.3 | Pending ❌ |
+| P14-1 · Evaluation harness over `eval_cases.json` (6 CI metric thresholds from `CLAUDE.md §3.3`) | `feature/eval-metrics-suite` | Phase 10 ✓ | §3.3 | Completed ✅ |
 | P14-2 · Full offline integration test suite (`make test`): all F and N requirements, fully offline | `feature/test-suite-integration` | Phase 11 ✓ | F1–F20, N1–N10 | Pending ❌ |
 | P14-3 · Backend and frontend Dockerfiles (multi-stage, non-root, .dockerignore) | `feature/docker-container-images` | P14-2 | — | Pending ❌ |
 | P14-4 · Multi-service Docker Compose: FastAPI + PostgreSQL + pgvector + Redis + Next.js | `feature/docker-compose-stack` | P14-3 | — | Pending ❌ |
@@ -324,5 +324,5 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 11 | HITL approval API and dispatch | 3 | 3 ✅ (100%) |
 | 12 | Frontend Operations Control Center | 4 | 4 ✅ (100%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 4 ✅ (100%) |
-| 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **57 (90.5%)** |
+| 14 | Evaluation, testing, and delivery | 6 | 1 ⏳ (16.7%) |
+| **Total** | | **63** | **58 (92.1%)** |
