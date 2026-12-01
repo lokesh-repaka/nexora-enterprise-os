@@ -276,19 +276,26 @@ class WorkflowEventWriter:
         history = self._memory_history.get(task_id, [])
         return history[-limit:]
 
-    async def subscribe(self, task_id: str) -> AsyncGenerator[WorkflowEvent, None]:
-        """Subscribe to real-time events for a workflow task (for SSE event streams)."""
+    @contextlib.asynccontextmanager
+    async def subscription_queue(
+        self, task_id: str
+    ) -> AsyncGenerator[asyncio.Queue[WorkflowEvent], None]:
+        """Register an in-memory subscriber queue immediately and release it on exit."""
         queue: asyncio.Queue[WorkflowEvent] = asyncio.Queue()
         self._subscribers[task_id].add(queue)
-
         try:
-            while True:
-                event = await queue.get()
-                yield event
+            yield queue
         finally:
             self._subscribers[task_id].discard(queue)
             if not self._subscribers[task_id]:
                 self._subscribers.pop(task_id, None)
+
+    async def subscribe(self, task_id: str) -> AsyncGenerator[WorkflowEvent, None]:
+        """Subscribe to real-time events for a workflow task (for SSE event streams)."""
+        async with self.subscription_queue(task_id) as queue:
+            while True:
+                event = await queue.get()
+                yield event
 
 
 # --- Node Span and Node Tracer ---

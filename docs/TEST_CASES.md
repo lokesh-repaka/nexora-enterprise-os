@@ -273,3 +273,13 @@
 | TC-INB-005 | `backend.app.api.inbound` | Asynchronous BackgroundTasks execution: runs compiled LangGraph workflow to completion and updates session status | PASSED | 2026-12-01 |
 | TC-INB-006 | `backend.app.api.inbound` | End-to-end spam short-circuiting: spam inbound email updates session status to `ARCHIVED_SPAM` (F3) | PASSED | 2026-12-01 |
 | TC-INB-007 | `backend.app.api.inbound` | Prompt injection containment: hostile prompts detected and securely isolated in `<untrusted_inbound_data>` (N8) | PASSED | 2026-12-01 |
+| TC-SSE-001 | `backend.app.api.workflows` | SSE event stream enforces authentication and rejects unauthenticated requests with 401 (F19) | PASSED | 2026-12-01 |
+| TC-SSE-002 | `backend.app.api.workflows` | SSE event stream accessible to all 4 RBAC roles with `text/event-stream`, `no-cache`, and `X-Accel-Buffering: no` headers | PASSED | 2026-12-01 |
+| TC-SSE-003 | `backend.app.api.workflows` | SSE event stream returns 404 Not Found for nonexistent workflow UUID before streaming starts | PASSED | 2026-12-01 |
+| TC-SSE-004 | `backend.app.api.workflows` | Historical event replay in canonical SSE format (`id`, `event`, `data`) with automatic PII masking (F19) | PASSED | 2026-12-01 |
+| TC-SSE-005 | `backend.app.api.workflows` | `Last-Event-ID` header resumption replays strictly subsequent events without duplicates | PASSED | 2026-12-01 |
+| TC-SSE-006 | `backend.app.api.workflows` | Live pub/sub SSE streaming delivers real-time events for `RUNNING` workflow and closes cleanly on `workflow_complete` | PASSED | 2026-12-01 |
+| TC-SSE-007 | `backend.app.api.workflows` | `PAUSED_HITL` workflow stream replays up to `hitl_paused` event and closes cleanly without hanging | PASSED | 2026-12-01 |
+| TC-SSE-008 | `backend.app.api.workflows` | Snapshot mode (`?follow=false`) immediately returns recorded events for active `RUNNING` workflows | PASSED | 2026-12-01 |
+| TC-SSE-009 | `backend.app.schemas.workflow` | `GET /api/v1/workflows/{id}` normalizes complex LangGraph `AgentState` snapshots (`icp_score`, `hitl_reasons`, citation dicts, `node_history`) | PASSED | 2026-12-01 |
+| TC-SSE-010 | `backend.app.api.workflows` | End-to-end F1+F19 flow from `POST /api/v1/inbound/email` to `GET /api/v1/workflows/{id}` polling and `GET /api/v1/workflows/{id}/events` SSE stream | PASSED | 2026-12-01 |

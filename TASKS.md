@@ -156,7 +156,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 | P10-1 · `agents/graph.py`: `StateGraph(AgentState)` with all 12 nodes, conditional HITL edge, `RedisSaver` checkpointer, `interrupt_before=["hitl_wait"]` | `feature/langgraph-graph-builder` | Phase 9 ✓ | F1–F20 | Completed ✅ |
 | P10-2 · Node telemetry: wrap every node in `tracer.node()`; persist `workflow_events` after each transition | `feature/workflow-tracer-persistence` | P10-1 | F19 | Completed ✅ |
 | P10-3 · `POST /api/v1/inbound/email` webhook + `BackgroundTask` runner + 202 session response | `feature/api-workflow-ingest` | P10-1, P3-1 | F1 | Completed ✅ |
-| P10-4 · `GET /api/v1/workflows/{id}` polling endpoint and `GET /api/v1/workflows/{id}/events` SSE event stream | `feature/api-workflow-events` | P10-2, P10-3 | F1, F19 | Pending ❌ |
+| P10-4 · `GET /api/v1/workflows/{id}` polling endpoint and `GET /api/v1/workflows/{id}/events` SSE event stream | `feature/api-workflow-events` | P10-2, P10-3 | F1, F19 | Completed ✅ |
 
 ---
 
@@ -319,9 +319,9 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 7 | Agent rules, ICP formula, and guardrails | 4 | 4 ✅ (100%) |
 | 8 | Memory system | 3 | 3 ✅ (100%) |
 | 9 | Workflow agent nodes | 12 | 12 ✅ (100%) |
-| 10 | LangGraph workflow engine | 4 | 3 ⏳ (75%) |
+| 10 | LangGraph workflow engine | 4 | 4 ✅ (100%) |
 | 11 | HITL approval API and dispatch | 3 | 0 ❌ (0%) |
 | 12 | Frontend Operations Control Center | 4 | 0 ❌ (0%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ (0%) |
 | 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **45 (71.4%)** |
+| **Total** | | **63** | **46 (73.0%)** |
