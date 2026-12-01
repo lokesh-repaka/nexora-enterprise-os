@@ -214,7 +214,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 | P14-3 · Backend and frontend Dockerfiles (multi-stage, non-root, .dockerignore) | `feature/docker-container-images` | P14-2 | — | Completed ✅ |
 | P14-4 · Multi-service Docker Compose: FastAPI + PostgreSQL + pgvector + Redis + Next.js | `feature/docker-compose-stack` | P14-3 | — | Completed ✅ |
 | P14-5 · GitHub Actions CI: test → lint → build → Docker push → Terraform plan → (manual gate) → deploy | `feature/delivery-ci-pipeline` | P14-3, P14-4 | — | Completed ✅ |
-| P14-6 · Autonomous Deployment Agent: wraps CI; analyzes plan, reads deploy logs, detects failures, recommends rollback; human approval gate for prod | `feature/autonomous-deploy-agent` | P14-5 | — | Pending ❌ |
+| P14-6 · Autonomous Deployment Agent: wraps CI; analyzes plan, reads deploy logs, detects failures, recommends rollback; human approval gate for prod | `feature/autonomous-deploy-agent` | P14-5 | — | Completed ✅ |
 
 ---
 
@@ -324,5 +324,5 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 11 | HITL approval API and dispatch | 3 | 3 ✅ (100%) |
 | 12 | Frontend Operations Control Center | 4 | 4 ✅ (100%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 4 ✅ (100%) |
-| 14 | Evaluation, testing, and delivery | 6 | 5 ⏳ (83.3%) |
-| **Total** | | **63** | **62 (98.4%)** |
+| 14 | Evaluation, testing, and delivery | 6 | 6 ✅ (100%) |
+| **Total** | | **63** | **63 (100%)** |

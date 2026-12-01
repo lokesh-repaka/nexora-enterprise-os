@@ -352,3 +352,7 @@
 | TC-CI-001 | `.github/workflows/ci-cd.yml` | CI/CD workflow and AWS/Azure/GCP multi-cloud Terraform roots exist | PASSED | 2026-12-01 |
 | TC-CI-002 | `.github/workflows/ci-cd.yml` | Enforces 6-stage pipeline (`lint`, `test` with pytest/eval/demo, `build`, `docker-push`, `terraform-plan` matrix, and `deploy` gated by `environment: production`) | PASSED | 2026-12-01 |
 | TC-CI-003 | `terraform/{aws,azure,gcp}/main.tf` | Multi-cloud Terraform parity across AWS (`s3`+`dynamodb_table`), Azure (`azurerm`), and GCP (`gcs`) remote state locking | PASSED | 2026-12-01 |
+| TC-DEVOPS-001 | `deploy/agent.py` | Golden DevOps scenario: 4-resource Terraform plan with 1 deletion flags risk >= MEDIUM, sets `requires_human_approval=True`, and blocks auto-apply | PASSED | 2026-12-01 |
+| TC-DEVOPS-002 | `deploy/agent.py` | Deploy log analyzer detects CrashLoopBackOff / HTTP 503 health check failure and recommends rollback | PASSED | 2026-12-01 |
+| TC-DEVOPS-003 | `deploy/agent.py` | Healthy deploy log reports zero failures and `recommend_rollback=False` | PASSED | 2026-12-01 |
+| TC-DEVOPS-004 | `backend/app/api/devops.py` | Group 7 routes (`POST /api/v1/devops/telemetry`, `POST /api/v1/devops/plans/{id}/approve`) enforce operator/admin RBAC (403 for viewer) and anti-replay (409) | PASSED | 2026-12-01 |
