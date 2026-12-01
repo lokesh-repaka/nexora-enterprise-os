@@ -325,3 +325,6 @@
 | TC-TRACE-FE-001 | `frontend/src/components/workflows/EventTimeline.tsx` | Live SSE `EventTimeline` component exists | PASSED | 2026-12-01 |
 | TC-TRACE-FE-002 | `frontend/src/components/workflows/EventTimeline.tsx` | Connects via `streamWorkflowEvents` with `AbortController`, renders tool call cards, `[DocID:Section]` citation links to `/knowledge`, and proportional latency bars (F19) | PASSED | 2026-12-01 |
 | TC-TRACE-FE-003 | `frontend/src/app/workflows/[id]/page.tsx` | Workflow detail page mounts `EventTimeline` below dossier and draft panels | PASSED | 2026-12-01 |
+| TC-HITL-FE-001 | `frontend/src/app/approvals` | `HitlReviewPane.tsx` and `/approvals/page.tsx` exist | PASSED | 2026-12-01 |
+| TC-HITL-FE-002 | `frontend/src/components/approvals/HitlReviewPane.tsx` | Split-pane inquiry/dossier left + editable draft/citations right with `ApproveActionButton` wired to `approve`, `reject`, `modify` (F11, F12, F20) | PASSED | 2026-12-01 |
+| TC-HITL-FE-003 | `frontend/src/app/approvals/page.tsx` | Queue selector, status filters, RBAC operator/admin guard, and `HitlReviewPane` integration | PASSED | 2026-12-01 |

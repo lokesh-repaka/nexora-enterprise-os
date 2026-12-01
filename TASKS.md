@@ -197,7 +197,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 |------|--------|-------|--------|--------|
 | P13-1 · Workflow detail page (`/workflows/[id]`): live status polling, prospect dossier panel, generated draft preview | `feature/frontend-workflow-detail` | Phase 11 ✓, Phase 12 ✓ | F1, F19 | Completed ✅ |
 | P13-2 · Live event tracer: node timeline, tool call cards, citation links, timing bars | `feature/frontend-event-timeline` | P13-1 | F19 | Completed ✅ |
-| P13-3 · HITL approval review pane (`/approvals`): split-pane — inquiry + dossier left / editable draft + source citations right; one-click approve / reject / modify | `feature/frontend-hitl-review` | P13-1 | F11, F12 | Pending ❌ |
+| P13-3 · HITL approval review pane (`/approvals`): split-pane — inquiry + dossier left / editable draft + source citations right; one-click approve / reject / modify | `feature/frontend-hitl-review` | P13-1 | F11, F12 | Completed ✅ |
 | P13-4 · Knowledge document manager (`/knowledge`): upload dropzone, document list with citation counts, admin delete button | `feature/frontend-knowledge-manager` | P13-1 | F6, N7 | Pending ❌ |
 
 ---
@@ -323,6 +323,6 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 10 | LangGraph workflow engine | 4 | 4 ✅ (100%) |
 | 11 | HITL approval API and dispatch | 3 | 3 ✅ (100%) |
 | 12 | Frontend Operations Control Center | 4 | 4 ✅ (100%) |
-| 13 | Workflow trace, HITL review, and knowledge UI | 4 | 2 ⏳ (50%) |
+| 13 | Workflow trace, HITL review, and knowledge UI | 4 | 3 ⏳ (75%) |
 | 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **55 (87.3%)** |
+| **Total** | | **63** | **56 (88.9%)** |
