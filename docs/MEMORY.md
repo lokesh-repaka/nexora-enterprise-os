@@ -13,8 +13,8 @@
 - **Phase 10 — LangGraph Workflow Engine:** 100% (4 of 4 tasks completed: P10-1, P10-2, P10-3, P10-4) — PHASE COMPLETE ✅
 - **Phase 11 — HITL Approval API and Dispatch:** 100% (3 of 3 tasks completed: P11-1, P11-2, P11-3) — PHASE COMPLETE ✅
 - **Phase 12 — Frontend Operations Control Center:** 100% (4 of 4 tasks completed: P12-1, P12-2, P12-3, P12-4) — PHASE COMPLETE ✅
-- **Phase 13 — Workflow Trace, HITL Review, and Knowledge UI:** 50% (2 of 4 tasks completed: P13-1, P13-2)
-- **Overall Platform Progress:** 55 / 63 tasks completed (~87.3%)
+- **Phase 13 — Workflow Trace, HITL Review, and Knowledge UI:** 75% (3 of 4 tasks completed: P13-1, P13-2, P13-3)
+- **Overall Platform Progress:** 56 / 63 tasks completed (~88.9%)
 
 ### Honest Status
 - **Implemented:**
@@ -73,14 +73,15 @@
   - P12-4: Account browser, contact dossier view, and workflow session list (`frontend/src/components/ui/StatusBadge.tsx`, `frontend/src/app/accounts/page.tsx`, `frontend/src/app/accounts/[id]/page.tsx`, `frontend/src/app/workflows/page.tsx`): implemented `WorkflowStatusBadge` & `IcpTierBadge`, paginated & searchable enterprise account browser, full account & stakeholder contact dossier detail view, and status-filtered workflow session list linking to live trace pages.
   - P13-1: Workflow detail page (`/workflows/[id]`) (`frontend/src/app/workflows/[id]/page.tsx`, `frontend/src/components/workflows/ProspectDossierPanel.tsx`, `frontend/src/components/workflows/DraftPreviewPanel.tsx`): implemented live 2s polling via `apiClient.workflows.get` with terminal-state stop guard, 12-node pipeline progress bar, prospect ICP/ACV/HITL dossier panel, and grounded proposal draft preview with citation chips proving F1 and F19.
   - P13-2: Live SSE event tracer (`frontend/src/components/workflows/EventTimeline.tsx`, wired into `frontend/src/app/workflows/[id]/page.tsx`): subscribes via authenticated `streamWorkflowEvents` with `AbortController` cleanup, renders proportional node execution timing bars, categorized node transition / tool call / HITL pause cards, event type filters, and clickable `[DocID:Section]` citation links to `/knowledge` proving F19.
+  - P13-3: HITL split-pane approval review UI (`frontend/src/components/approvals/HitlReviewPane.tsx`, `frontend/src/app/approvals/page.tsx`): split-pane governance workbench with deal value (`Decimal` string), trigger reasons, trace link, and operator notes on the left; editable proposal subject/body, grounded citation links, and role-aware one-click `Approve & Dispatch` / `Modify & Resume` / `Reject & Halt` actions (`ApproveActionButton`) on the right proving F11, F12, and F20.
 - **Validated Locally:**
-  - 447 unit and API integration tests passing across the full offline suite (`pytest tests/ -q`).
+  - 450 unit and API integration tests passing across the full offline suite (`pytest tests/ -q`).
   - `make demo` and `make demo BODY="..."` verified end-to-end offline with exit code 0.
-  - Linters clean (`ruff check`, `ruff format --check` across 149 files, `mypy` with 0 issues).
+  - Linters clean (`ruff check`, `ruff format --check` across 150 files, `mypy` with 0 issues).
   - Note: `npm --prefix frontend install && npm --prefix frontend run build` requires a network-enabled shell (sandbox blocks npm registry).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 13 Task P13-3: HITL approval review pane (`/approvals`): split-pane — inquiry + dossier left / editable draft + source citations right; one-click approve / reject / modify on branch `feature/frontend-hitl-review`.
+  - Phase 13 Task P13-4: Knowledge document manager (`/knowledge`): upload dropzone, document list with citation counts, admin delete button on branch `feature/frontend-knowledge-manager`.
