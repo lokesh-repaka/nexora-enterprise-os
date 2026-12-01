@@ -3,7 +3,7 @@
 
 You have access to the project's authoritative documentation: `TASKS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/rules/`, and architecture specifications in `docs/` (`HLD_*.md`, `LLD_*.md`, `PRD_*.md`, `BRD_*.md`, `FRD_*.md`).
 
-**Current Status:** Next task to execute is **P14-5** (`GitHub Actions CI: test → lint → build → Docker push → Terraform plan → (manual gate) → deploy` on branch `feature/delivery-ci-pipeline`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
+**Current Status:** Next task to execute is **P14-6** (`Autonomous Deployment Agent: wraps CI; analyzes plan, reads deploy logs, detects failures, recommends rollback; human approval gate for prod` on branch `feature/autonomous-deploy-agent`). Review `TASKS.md` and execute it following the dual-persona workflow below. When all tasks across Phases 1 through 14 are complete, the platform is ready for end-to-end production verification and demonstration (`make demo`).
 
 ---
 

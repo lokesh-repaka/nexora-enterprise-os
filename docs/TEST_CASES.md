@@ -349,3 +349,6 @@
 | TC-CMP-001 | `docker-compose.yml` | Valid Compose v2 YAML declaring `postgres`, `redis`, `backend`, and `frontend` services | PASSED | 2026-12-01 |
 | TC-CMP-002 | `docker-compose.yml` | Wires `pgvector/pgvector:pg16` + `schema.sql`, `redis:7-alpine`, FastAPI `:8000`, Next.js `:3001`, `service_healthy` dependencies, persistent volumes, and `nexora_net` | PASSED | 2026-12-01 |
 | TC-CMP-003 | `docker-compose.yml` | Zero hardcoded live API keys or service-role secrets in Compose definition | PASSED | 2026-12-01 |
+| TC-CI-001 | `.github/workflows/ci-cd.yml` | CI/CD workflow and AWS/Azure/GCP multi-cloud Terraform roots exist | PASSED | 2026-12-01 |
+| TC-CI-002 | `.github/workflows/ci-cd.yml` | Enforces 6-stage pipeline (`lint`, `test` with pytest/eval/demo, `build`, `docker-push`, `terraform-plan` matrix, and `deploy` gated by `environment: production`) | PASSED | 2026-12-01 |
+| TC-CI-003 | `terraform/{aws,azure,gcp}/main.tf` | Multi-cloud Terraform parity across AWS (`s3`+`dynamodb_table`), Azure (`azurerm`), and GCP (`gcs`) remote state locking | PASSED | 2026-12-01 |
