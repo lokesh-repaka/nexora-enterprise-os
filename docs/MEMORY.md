@@ -91,6 +91,7 @@
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
-  - Ready for production deployment via `docker-compose.yml` or `.github/workflows/ci-cd.yml` (human-approved `production` environment gate).
+  - **Frontend OCC & Enterprise Landing Page (Vercel Production):** https://nexora-enterprise-os-mu.vercel.app (`prj_Cb7ZNc4edWJYwuMmzaZslFKx8gq6`, Next.js 15, `state: READY`, auto-linked to `lokesh-repaka/nexora-enterprise-os`).
+  - **Backend & Full Stack:** Ready for deployment via `docker-compose.yml` or `.github/workflows/ci-cd.yml` (human-approved `production` environment gate).
 - **Next Task:**
   - ALL 63 / 63 TASKS COMPLETE (100%) — Platform ready for end-to-end production verification and demonstration (`make demo`, `make eval`, `make test`).

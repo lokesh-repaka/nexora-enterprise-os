@@ -4,11 +4,13 @@
 
 **An intelligent workforce engineered to reason, coordinate, and execute at scale.**
 
+[![Live Demo](https://img.shields.io/badge/live%20demo-vercel%20production-0EA5E9?style=for-the-badge&logo=vercel&logoColor=white)](https://nexora-enterprise-os-mu.vercel.app)
 [![Tests](https://img.shields.io/badge/tests-478%20passed-16A34A?style=for-the-badge)](tests/)
 [![Coverage](https://img.shields.io/badge/coverage-92.3%25-2563EB?style=for-the-badge)](tests/)
 [![Eval CI](https://img.shields.io/badge/eval%20thresholds-6%2F6%20passing-7C3AED?style=for-the-badge)](tests/evaluation/evaluate.py)
 [![Roadmap](https://img.shields.io/badge/roadmap-63%2F63%20(100%25)-059669?style=for-the-badge)](TASKS.md)
-[![Offline](https://img.shields.io/badge/offline%20mode-100%25%20ready-0EA5E9?style=for-the-badge)](Makefile)
+
+**[Launch Live Frontend OCC & Landing Page →](https://nexora-enterprise-os-mu.vercel.app)**
 
 </div>
 
