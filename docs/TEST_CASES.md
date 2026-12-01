@@ -328,3 +328,6 @@
 | TC-HITL-FE-001 | `frontend/src/app/approvals` | `HitlReviewPane.tsx` and `/approvals/page.tsx` exist | PASSED | 2026-12-01 |
 | TC-HITL-FE-002 | `frontend/src/components/approvals/HitlReviewPane.tsx` | Split-pane inquiry/dossier left + editable draft/citations right with `ApproveActionButton` wired to `approve`, `reject`, `modify` (F11, F12, F20) | PASSED | 2026-12-01 |
 | TC-HITL-FE-003 | `frontend/src/app/approvals/page.tsx` | Queue selector, status filters, RBAC operator/admin guard, and `HitlReviewPane` integration | PASSED | 2026-12-01 |
+| TC-KB-FE-001 | `frontend/src/app/knowledge` | `UploadDropzone.tsx` and `/knowledge/page.tsx` exist | PASSED | 2026-12-01 |
+| TC-KB-FE-002 | `frontend/src/components/knowledge/UploadDropzone.tsx` | Enforces `.md`/`.txt`/`.pdf` allowlist, 10 MB cap (N7), drag-and-drop/file picker, `apiClient.knowledge.upload`, and admin RBAC guard (F20) | PASSED | 2026-12-01 |
+| TC-KB-FE-003 | `frontend/src/app/knowledge/page.tsx` | Lists indexed documents with citation chunk counts, SHA-256 digest, `?citation=` deep-link filtering, and admin-only delete button (F6, F20) | PASSED | 2026-12-01 |
