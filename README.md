@@ -78,7 +78,19 @@ Run `make eval` (`python3 -m tests.evaluation.evaluate`) to verify all 6 CI regr
 
 ## Quick Start
 
-### 1. Local Offline Setup & Verification (Zero API Keys Required)
+### 1. Deploy Frontend OCC to Vercel (One-Click)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flokesh-repaka%2Fnexora-enterprise-os&root-directory=frontend&project-name=nexora-enterprise-os)
+
+Or deploy via the Vercel CLI from the `frontend/` directory:
+
+```bash
+cd frontend && npx vercel --prod
+```
+
+> **Landing Page & Control Center:** Opening `/` serves the full-screen NEXORA enterprise landing page (hero KPIs, 5-stage pipeline, dark architecture blueprint, and 6/6 CI evaluation scorecard). Click **Launch Control Center →** to enter `/workflows`, `/approvals`, `/accounts`, and `/knowledge`.
+
+### 2. Local Offline Setup & Verification (Zero API Keys Required)
 
 ```bash
 # 1. Initialize .env and install Python dependencies
