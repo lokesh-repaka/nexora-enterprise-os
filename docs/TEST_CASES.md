@@ -342,3 +342,7 @@
 | TC-INT-005 | `tests/integration/test_platform_requirements.py` | 8 provider-agnostic LLM backends (N2) and replaceable `VectorStoreService` protocol compliance (N3) | PASSED | 2026-12-01 |
 | TC-INT-006 | `tests/integration/test_platform_requirements.py` | Upload extension/10 MB size cap (N7) and `hostile_vendor_note.md` prompt injection containment & HITL immunity (N8) | PASSED | 2026-12-01 |
 | TC-INT-007 | `tests/integration/test_platform_requirements.py` | `ApprovalService.expire_stale_items` auto-rejects PENDING items older than `HITL_EXPIRY_HOURS` (48h), syncs session, and logs immutable audit event (N9) | PASSED | 2026-12-01 |
+| TC-DOC-001 | `backend/Dockerfile`, `frontend/Dockerfile` | Multi-stage backend/frontend Dockerfiles and root/frontend `.dockerignore` files exist | PASSED | 2026-12-01 |
+| TC-DOC-002 | `backend/Dockerfile` | Enforces 2-stage Python 3.12-slim build (`builder` -> `runtime`), non-root `USER nexora`, `/health` HEALTHCHECK, port 8000, and zero embedded secrets | PASSED | 2026-12-01 |
+| TC-DOC-003 | `frontend/Dockerfile` | Enforces 3-stage Node 22-alpine standalone build (`deps` -> `builder` -> `runner`), non-root `USER nextjs`, HEALTHCHECK, port 3001, and `output: "standalone"` | PASSED | 2026-12-01 |
+| TC-DOC-004 | `.dockerignore` | Root and frontend `.dockerignore` exclude `.git`, `.env`, `.venv`, caches, `node_modules`, and `.terraform` state | PASSED | 2026-12-01 |
