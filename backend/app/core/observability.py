@@ -348,6 +348,32 @@ class NodeSpan:
         except RuntimeError:
             pass
 
+    async def arecord_tool_call(
+        self,
+        tool: str,
+        target: str | None = None,
+        result: Any = None,
+        payload: dict[str, Any] | None = None,
+    ) -> None:
+        """Asynchronously record an external tool invocation and persist immediately."""
+        tool_payload = dict(payload or {})
+        if target is not None:
+            tool_payload["target"] = target
+        if result is not None:
+            tool_payload["result"] = result
+
+        event = WorkflowEvent(
+            event_type=WorkflowEventType.TOOL_CALL,
+            task_id=self.task_id,
+            workflow_session_id=self.workflow_session_id,
+            trace_id=self.trace_id,
+            node=self.node_name,
+            agent=self.agent_name,
+            tool=tool,
+            payload=tool_payload,
+        )
+        await self.event_writer.write_event(event)
+
     def record_hitl_paused(
         self,
         task_id: str | None = None,
@@ -379,6 +405,31 @@ class NodeSpan:
         except RuntimeError:
             pass
 
+    async def arecord_hitl_paused(
+        self,
+        task_id: str | None = None,
+        deal_size: Any = None,
+        reason: str | None = None,
+        payload: dict[str, Any] | None = None,
+    ) -> None:
+        """Asynchronously record a human-in-the-loop pause event and persist immediately."""
+        hitl_payload = dict(payload or {})
+        if deal_size is not None:
+            hitl_payload["deal_size"] = deal_size
+        if reason is not None:
+            hitl_payload["reason"] = reason
+
+        event = WorkflowEvent(
+            event_type=WorkflowEventType.HITL_PAUSED,
+            task_id=task_id or self.task_id,
+            workflow_session_id=self.workflow_session_id,
+            trace_id=self.trace_id,
+            node=self.node_name,
+            agent=self.agent_name,
+            payload=hitl_payload,
+        )
+        await self.event_writer.write_event(event)
+
     def set_output(self, output: dict[str, Any]) -> None:
         """Set the output partial state dictionary for the node transition."""
         self.output_payload = dict(output or {})
@@ -399,6 +450,10 @@ class NodeTracer:
                 "Telemetry writer raised exception; insulated from node execution",
                 extra={"error": str(exc), "event_type": event.event_type},
             )
+
+    async def safe_write(self, event: WorkflowEvent) -> None:
+        """Public safe event write with error insulation (F19)."""
+        await self._safe_write(event)
 
     @contextlib.asynccontextmanager
     async def node(

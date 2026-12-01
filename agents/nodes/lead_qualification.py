@@ -21,7 +21,8 @@ from agents.rules import (
 )
 from agents.state import AgentState
 from backend.app.core.logging import get_logger
-from backend.app.core.observability import tracer
+from backend.app.core.observability import NodeTracer
+from backend.app.core.observability import tracer as default_tracer
 from memory.schemas import WorkingMemoryState
 from memory.service import MemoryService
 
@@ -107,6 +108,7 @@ def _detect_region_hint(body: str) -> tuple[str | None, str | None]:
 async def lead_qualification_node(
     state: AgentState,
     memory_service: MemoryService | None = None,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute lead_qualification specialist node (Supervisor).
 
@@ -116,13 +118,14 @@ async def lead_qualification_node(
     """
     task_id = state.get("task_id", "unknown_task")
     workflow_session_id = state.get("workflow_session_id")
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="lead_qualification",
         agent_name="Supervisor",
         task_id=task_id,
         workflow_session_id=workflow_session_id,
-    ):
+    ) as span:
         logger.info(
             "Executing lead_qualification node",
             extra={"task_id": task_id, "node": "lead_qualification"},
@@ -222,7 +225,7 @@ async def lead_qualification_node(
                     extra={"task_id": task_id},
                 )
 
-        return {
+        output_result = {
             "current_node": "lead_qualification",
             "node_history": state.get("node_history", []) + ["lead_qualification"],
             "icp_score": icp_score,
@@ -234,3 +237,5 @@ async def lead_qualification_node(
             "assigned_ae_email": assigned_ae_email,
             "estimated_acv": estimated_acv,
         }
+        span.set_output(output_result)
+        return output_result

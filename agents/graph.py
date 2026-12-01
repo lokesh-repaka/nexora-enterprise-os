@@ -42,6 +42,7 @@ from agents.nodes import (
 )
 from agents.state import AgentState
 from backend.app.core.logging import get_logger
+from backend.app.core.observability import NodeTracer, get_tracer
 from backend.app.repositories.audit import ExecutionAuditLogRepository
 from memory.service import MemoryService
 from rag.retriever import HybridRetriever
@@ -126,6 +127,7 @@ def build_graph(
     calendar_adapter: Any | None = None,
     email_adapter: Any | None = None,
     storage_dir: Path | str | None = None,
+    tracer: NodeTracer | None = None,
 ) -> CompiledStateGraph:
     """Construct, wire, and compile the 12-node NEXORA LangGraph StateGraph.
 
@@ -143,6 +145,7 @@ def build_graph(
         calendar_adapter: Optional Google Calendar adapter for event scheduling.
         email_adapter: Optional Email Gateway adapter for outbound dispatch.
         storage_dir: Optional filesystem directory for briefing packet PDFs.
+        tracer: Optional NodeTracer for telemetry lifecycle and transition event persistence (F19).
 
     Returns:
         CompiledStateGraph ready for execution (`ainvoke`, `astream`, `invoke`).
@@ -151,18 +154,20 @@ def build_graph(
     effective_interrupt_before = (
         list(interrupt_before) if interrupt_before is not None else ["hitl_wait"]
     )
+    effective_tracer = tracer if tracer is not None else get_tracer()
 
     workflow = StateGraph(AgentState)
 
     # 1. Define Node Wrappers with Injected Dependencies
     async def _intake_classify(state: AgentState) -> dict[str, Any]:
-        return await intake_classify_node(state=state, llm=llm)
+        return await intake_classify_node(state=state, llm=llm, tracer=effective_tracer)
 
     async def _research_enrichment(state: AgentState) -> dict[str, Any]:
         return await research_enrichment_node(
             state=state,
             llm=llm,
             memory_service=memory_service,
+            tracer=effective_tracer,
         )
 
     async def _crm_lookup(state: AgentState) -> dict[str, Any]:
@@ -170,6 +175,7 @@ def build_graph(
             state=state,
             crm_adapter=crm_adapter,
             memory_service=memory_service,
+            tracer=effective_tracer,
         )
 
     async def _knowledge_retrieval(state: AgentState) -> dict[str, Any]:
@@ -177,12 +183,14 @@ def build_graph(
             state=state,
             retriever=retriever,
             memory_service=memory_service,
+            tracer=effective_tracer,
         )
 
     async def _lead_qualification(state: AgentState) -> dict[str, Any]:
         return await lead_qualification_node(
             state=state,
             memory_service=memory_service,
+            tracer=effective_tracer,
         )
 
     async def _response_generator(state: AgentState) -> dict[str, Any]:
@@ -190,6 +198,7 @@ def build_graph(
             state=state,
             llm=llm,
             memory_service=memory_service,
+            tracer=effective_tracer,
         )
 
     async def _document_generate(state: AgentState) -> dict[str, Any]:
@@ -197,18 +206,21 @@ def build_graph(
             state=state,
             storage_dir=storage_dir,
             memory_service=memory_service,
+            tracer=effective_tracer,
         )
 
     async def _policy_eval(state: AgentState) -> dict[str, Any]:
         return await policy_eval_node(
             state=state,
             memory_service=memory_service,
+            tracer=effective_tracer,
         )
 
     async def _hitl_wait(state: AgentState) -> dict[str, Any]:
         return await hitl_wait_node(
             state=state,
             memory_service=memory_service,
+            tracer=effective_tracer,
         )
 
     async def _dispatch_sync(state: AgentState) -> dict[str, Any]:
@@ -218,12 +230,14 @@ def build_graph(
             calendar_adapter=calendar_adapter,
             crm_adapter=crm_adapter,
             memory_service=memory_service,
+            tracer=effective_tracer,
         )
 
     async def _followup_schedule(state: AgentState) -> dict[str, Any]:
         return await followup_schedule_node(
             state=state,
             memory_service=memory_service,
+            tracer=effective_tracer,
         )
 
     async def _audit_close(state: AgentState) -> dict[str, Any]:
@@ -231,6 +245,7 @@ def build_graph(
             state=state,
             memory_service=memory_service,
             audit_repo=audit_repo,
+            tracer=effective_tracer,
         )
 
     # 2. Register all 12 nodes

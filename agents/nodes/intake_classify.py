@@ -18,7 +18,8 @@ from agents.state import AgentState, IntakeClassifyOutput
 from backend.app.core.guardrails import scan_and_wrap_untrusted_content
 from backend.app.core.llm import get_llm
 from backend.app.core.logging import get_logger
-from backend.app.core.observability import tracer
+from backend.app.core.observability import NodeTracer
+from backend.app.core.observability import tracer as default_tracer
 
 logger = get_logger(__name__)
 
@@ -74,6 +75,7 @@ def _evaluate_heuristic_spam(subject: str, body: str, domain: str | None) -> boo
 async def intake_classify_node(
     state: AgentState,
     llm: BaseChatModel | None = None,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute the Email Agent's intake and classification node (F2, F3, F19).
 
@@ -85,8 +87,9 @@ async def intake_classify_node(
     """
     task_id = state.get("task_id", "task-unknown")
     workflow_session_id = state.get("workflow_session_id")
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="intake_classify",
         agent_name="Email Agent",
         task_id=task_id,

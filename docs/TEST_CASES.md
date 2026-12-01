@@ -257,3 +257,12 @@
 | TC-WFL-007 | `agents.graph` | End-to-end autonomous flow: clean inquiry bypassing HITL flows across all nodes to completion with `COMPLETED` and `email_sent=True` | PASSED | 2026-12-01 |
 | TC-WFL-008 | `agents.graph` | Durable pause-and-resume execution: high-stakes inquiry interrupts before `hitl_wait`, checkpoints state, and resumes to completion | PASSED | 2026-12-01 |
 | TC-WFL-009 | `agents.graph` | Operator rejection flow: human review rejection in OCC routes from `hitl_wait` directly to `audit_close` with `REJECTED`, suppressing dispatch | PASSED | 2026-12-01 |
+| TC-TEL-001 | `agents.nodes` | Tracer injection and fallback: nodes accept custom `NodeTracer` or fall back cleanly to global singleton (F19) | PASSED | 2026-12-01 |
+| TC-TEL-002 | `agents.nodes` | Complete node lifecycle tracing: all 12 specialist nodes record `NODE_START` and `NODE_TRANSITION` with structured output payloads (F19) | PASSED | 2026-12-01 |
+| TC-TEL-003 | `agents.nodes` | External tool call telemetry: tool invocations recorded as `TOOL_CALL` events across CRM, Calendar, Email, Search, and PDF generation | PASSED | 2026-12-01 |
+| TC-TEL-004 | `agents.nodes.policy_eval` | HITL pause event telemetry: `HITL_PAUSED` event recorded with deal size and trigger reasons when human review gate triggers (F11, F19) | PASSED | 2026-12-01 |
+| TC-TEL-005 | `agents.nodes.audit_close` | Workflow completion telemetry: `WORKFLOW_COMPLETE` event recorded with final disposition and execution duration | PASSED | 2026-12-01 |
+| TC-TEL-006 | `agents.nodes` | Telemetry error recording: unhandled node exceptions record `NODE_ERROR` before re-raising | PASSED | 2026-12-01 |
+| TC-TEL-007 | `agents.graph` | End-to-end graph telemetry wiring: `build_graph(tracer=...)` propagates telemetry events across full graph execution | PASSED | 2026-12-01 |
+| TC-TEL-008 | `backend.app.core.observability` | PII and secret sanitization: customer emails, phone numbers, and API tokens masked in persisted event payloads (F19) | PASSED | 2026-12-01 |
+| TC-TEL-009 | `backend.app.core.observability` | Non-blocking telemetry insulation: unexpected writer / Redis / DB failure never crashes node or graph execution (F19) | PASSED | 2026-12-01 |

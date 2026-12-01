@@ -18,7 +18,8 @@ from agents.state import AgentState, ResponseGeneratorOutput
 from backend.app.core.guardrails import scan_and_wrap_untrusted_content
 from backend.app.core.llm import get_llm
 from backend.app.core.logging import get_logger
-from backend.app.core.observability import tracer
+from backend.app.core.observability import NodeTracer
+from backend.app.core.observability import tracer as default_tracer
 from memory.schemas import WorkingMemoryState
 from memory.service import MemoryService
 from rag.citation import KnowledgeCitation, extract_citation_tokens
@@ -72,6 +73,7 @@ async def response_generator_node(
     state: AgentState,
     llm: BaseChatModel | None = None,
     memory_service: MemoryService | None = None,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute response_generator specialist node (Email Agent).
 
@@ -81,13 +83,14 @@ async def response_generator_node(
     """
     task_id = state.get("task_id", "unknown_task")
     workflow_session_id = state.get("workflow_session_id")
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="response_generator",
         agent_name="Email Agent",
         task_id=task_id,
         workflow_session_id=workflow_session_id,
-    ):
+    ) as span:
         logger.info(
             "Executing response_generator node",
             extra={"task_id": task_id, "node": "response_generator"},
@@ -217,7 +220,7 @@ async def response_generator_node(
                     extra={"task_id": task_id},
                 )
 
-        return {
+        output_result = {
             "current_node": "response_generator",
             "node_history": state.get("node_history", []) + ["response_generator"],
             "draft_subject": draft_subject,
@@ -226,3 +229,5 @@ async def response_generator_node(
             "response_confidence": confidence,
             "ungrounded_claims": blocked_reasons,
         }
+        span.set_output(output_result)
+        return output_result
