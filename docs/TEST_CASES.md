@@ -311,3 +311,7 @@
 | TC-API-FE-002 | `frontend/src/lib/api/client.ts` | Mirrors every route across all 8 endpoint groups documented in `docs/API_CONTRACT.md` | PASSED | 2026-12-01 |
 | TC-API-FE-003 | `frontend/src/lib/api/types.ts` | Enforces 4-role `UserRole`, 6-type `WorkflowEventType`, and `Decimal`-safe `string` monetary types | PASSED | 2026-12-01 |
 | TC-API-FE-004 | `frontend/src/lib/api/sse.ts` | Enforces Bearer auth header, `X-Request-ID`/`X-Trace-Id`, `Last-Event-ID`, `Retry-After` error handling, and zero hardcoded secrets | PASSED | 2026-12-01 |
+| TC-AUTH-FE-001 | `frontend/src/lib/auth` | `rbac.ts`, `AuthContext.tsx`, `RoleGuard.tsx`, and `/login` page exist | PASSED | 2026-12-01 |
+| TC-AUTH-FE-002 | `frontend/src/components/auth/RoleGuard.tsx` | Proves F20: `canApproveHitl` permits only `operator`/`admin` and disables `ApproveActionButton` for `viewer`/`sdr` | PASSED | 2026-12-01 |
+| TC-AUTH-FE-003 | `frontend/src/lib/auth/AuthContext.tsx` | Wires `apiClient.setTokenGetter`, `sessionStorage` JWT lifecycle, `/auth/me` hydration, and `/auth/refresh` rotation | PASSED | 2026-12-01 |
+| TC-AUTH-FE-004 | `frontend/src/app/layout.tsx` | RootLayout wraps in `AuthProvider`, `TopHeader` displays RBAC role pill & auth actions, `/login` provides persona quick-fill | PASSED | 2026-12-01 |
