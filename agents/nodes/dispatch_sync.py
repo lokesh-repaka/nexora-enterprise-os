@@ -21,7 +21,8 @@ from typing import Any
 from agents.state import AgentState
 from backend.app.core.config import get_settings
 from backend.app.core.logging import get_logger
-from backend.app.core.observability import tracer
+from backend.app.core.observability import NodeTracer
+from backend.app.core.observability import tracer as default_tracer
 from memory.schemas import WorkingMemoryState
 from memory.service import MemoryService
 from tests.mocks.mock_mcp_broker import (
@@ -101,6 +102,7 @@ async def dispatch_sync_node(
     calendar_adapter: MockCalendarAdapter | None = None,
     crm_adapter: MockSalesforceAdapter | None = None,
     memory_service: MemoryService | None = None,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute dispatch_sync specialist node (Email Agent + Calendar Agent + CRM Agent).
 
@@ -113,13 +115,14 @@ async def dispatch_sync_node(
     workflow_session_id = state.get("workflow_session_id")
     max_retries = settings.MAX_TOOL_RETRIES
     timeout_sec = float(settings.TOOL_TIMEOUT_SECONDS)
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="dispatch_sync",
         agent_name="Email+Calendar+CRM",
         task_id=task_id,
         workflow_session_id=workflow_session_id,
-    ):
+    ) as span:
         logger.info(
             "Executing dispatch_sync node",
             extra={"task_id": task_id, "node": "dispatch_sync"},
@@ -172,6 +175,11 @@ async def dispatch_sync_node(
             email_sent = True
             email_dispatch_id = (
                 email_result.get("id") or f"msg_dispatched_{task_id[:8]}"
+            )
+            span.record_tool_call(
+                tool="email_send",
+                target=raw_recipient,
+                result={"dispatch_id": email_dispatch_id},
             )
             logger.info(
                 "Dispatched outbound email successfully",
@@ -235,6 +243,11 @@ async def dispatch_sync_node(
                 event_result.get("meet_link") or "https://meet.google.com/nex-arch-demo"
             )
             meeting_time = event_result.get("start_time") or chosen_slot
+            span.record_tool_call(
+                tool="calendar_create_event",
+                target=raw_recipient,
+                result={"event_id": calendar_event_id, "meeting_link": meeting_link},
+            )
             logger.info(
                 "Booked calendar meeting successfully",
                 extra={"task_id": task_id, "event_id": calendar_event_id},
@@ -336,6 +349,11 @@ async def dispatch_sync_node(
                 followup_task_id = f"task_crm_{task_id[:8]}"
 
             crm_synced = True
+            span.record_tool_call(
+                tool="crm_sync",
+                target=lead_id or "crm",
+                result={"lead_id": lead_id, "followup_task_id": followup_task_id},
+            )
             logger.info(
                 "Synchronized CRM records and created follow-up task successfully",
                 extra={
@@ -390,7 +408,7 @@ async def dispatch_sync_node(
         if "dispatch_sync" not in history:
             history.append("dispatch_sync")
 
-        return {
+        output_result = {
             "email_sent": email_sent,
             "email_dispatch_id": email_dispatch_id,
             "calendar_event_id": calendar_event_id,
@@ -402,3 +420,5 @@ async def dispatch_sync_node(
             "node_history": history,
             "errors": errors,
         }
+        span.set_output(output_result)
+        return output_result

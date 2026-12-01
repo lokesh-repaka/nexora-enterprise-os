@@ -10,8 +10,8 @@
 - **Phase 7 — Agent Rules, ICP Formula, and Guardrails:** 100% (4 of 4 tasks completed: P7-1, P7-2, P7-3, P7-4) — PHASE COMPLETE ✅
 - **Phase 8 — Memory System:** 100% (3 of 3 tasks completed: P8-1, P8-2, P8-3) — PHASE COMPLETE ✅
 - **Phase 9 — Workflow Agent Nodes:** 100% (12 of 12 tasks completed: P9-1 through P9-12) — PHASE COMPLETE ✅
-- **Phase 10 — LangGraph Workflow Engine:** 25% (1 of 4 tasks completed: P10-1)
-- **Overall Platform Progress:** 43 / 63 tasks completed (~68.3%)
+- **Phase 10 — LangGraph Workflow Engine:** 50% (2 of 4 tasks completed: P10-1, P10-2)
+- **Overall Platform Progress:** 44 / 63 tasks completed (~69.8%)
 
 ### Honest Status
 - **Implemented:**
@@ -58,12 +58,13 @@
   - P9-11: `followup_schedule` specialist node (`agents/nodes/followup_schedule.py`): Follow-Up Agent node scheduling open opportunity monitoring and follow-up tasks based on configurable FOLLOWUP_SILENCE_DAYS (3 days); evaluating stale lead re-engagement cadences across multi-touch intervals (Step 2 check-in, Step 3 collateral, AE phone escalation); skipping spam/unqualified inquiries; and caching in working memory scratchpad proving F16, F17, F18, and F19.
   - P9-12: `audit_close` specialist supervisor node (`agents/nodes/audit_close.py`): Business Operations Supervisor node concluding workflow execution: writes immutable episodic interaction record (`update_episodic`) capturing citations, actions taken, and human edit overrides; updates rolling long-term enterprise account dossier (`update_long_term`) with encounter notes, tech stack preferences, and health metrics; persists execution audit log; emits `WORKFLOW_COMPLETE` event via `tracer.event_writer`; and caches final disposition in working memory scratchpad proving F18 and F19.
   - P10-1: `StateGraph` builder and topology (`agents/graph.py`, `agents/nodes/hitl_wait.py`): LangGraph StateGraph orchestrating all 12 specialist nodes (`GRAPH_NODES`), authoritative transition graph (`GRAPH_EDGES`), deterministic routing (`route_intake` for spam short-circuiting, `route_policy_eval` for HITL pause, `route_hitl_wait` for approval/rejection branches), and durable checkpointer integration (`MemorySaver`, `RedisSaver`) with `interrupt_before=["hitl_wait"]` proving F1-F20.
+  - P10-2: Node telemetry and workflow events persistence (`backend/app/core/observability.py`, `agents/nodes/`, `agents/graph.py`): wrapped all 12 specialist nodes in `tracer.node()`, enabled `build_graph(tracer=...)` injection, recorded `NODE_START`, `NODE_TRANSITION`, `TOOL_CALL`, `HITL_PAUSED`, and `WORKFLOW_COMPLETE` events with automatic PII masking, secret scrubbing, and guaranteed failure insulation into `WorkflowEventWriter` (Redis + memory buffer) proving F19.
 - **Validated Locally:**
-  - 379 unit and API integration tests passing with 100% statement coverage across all 12 specialist nodes and graph topology and 93% overall coverage (`pytest tests/`).
-  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 17 source files in agents/).
+  - 388 unit and API integration tests passing with 100% statement coverage across all 12 specialist nodes, graph topology, and workflow telemetry (`pytest tests/`).
+  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in 18 source files).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 10 Task P10-2: `Node telemetry: wrap every node in tracer.node(); persist workflow_events after each transition` on branch `feature/workflow-tracer-persistence`.
+  - Phase 10 Task P10-3: `POST /api/v1/inbound/email` webhook + `BackgroundTask` runner + 202 session response on branch `feature/api-workflow-ingest`.

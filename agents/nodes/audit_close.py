@@ -16,9 +16,12 @@ from typing import Any
 from agents.state import AgentState
 from backend.app.core.logging import get_logger, get_trace_id
 from backend.app.core.observability import (
+    NodeTracer,
     WorkflowEvent,
     WorkflowEventType,
-    tracer,
+)
+from backend.app.core.observability import (
+    tracer as default_tracer,
 )
 from backend.app.repositories.audit import ExecutionAuditLogRepository
 from memory.schemas import WorkingMemoryState
@@ -64,6 +67,7 @@ async def audit_close_node(
     state: AgentState,
     memory_service: MemoryService | None = None,
     audit_repo: ExecutionAuditLogRepository | None = None,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute audit_close specialist node (Business Operations Supervisor).
 
@@ -74,13 +78,14 @@ async def audit_close_node(
     task_id = state.get("task_id", "unknown_task")
     raw_ws_id = state.get("workflow_session_id")
     workflow_session_id = str(raw_ws_id) if raw_ws_id is not None else None
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="audit_close",
         agent_name="Supervisor",
         task_id=task_id,
         workflow_session_id=workflow_session_id,
-    ):
+    ) as span:
         logger.info(
             "Executing audit_close node",
             extra={"task_id": task_id, "node": "audit_close"},
@@ -199,7 +204,7 @@ async def audit_close_node(
             agent="Supervisor",
             payload=audit_payload,
         )
-        await tracer.event_writer.write_event(audit_event)
+        await active_tracer.safe_write(audit_event)
         audit_log_id = audit_event.event_id
 
         # If optional database repository is provided, persist to execution_audit_logs table
@@ -253,7 +258,7 @@ async def audit_close_node(
         if "audit_close" not in history:
             history.append("audit_close")
 
-        return {
+        output_result = {
             "workflow_status": final_status,
             "episodic_record_id": episodic_record_id,
             "account_dossier_updated": account_dossier_updated,
@@ -262,3 +267,5 @@ async def audit_close_node(
             "current_node": "audit_close",
             "node_history": history,
         }
+        span.set_output(output_result)
+        return output_result

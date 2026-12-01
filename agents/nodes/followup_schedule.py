@@ -13,7 +13,8 @@ from typing import Any
 from agents.state import AgentState
 from backend.app.core.config import get_settings
 from backend.app.core.logging import get_logger
-from backend.app.core.observability import tracer
+from backend.app.core.observability import NodeTracer
+from backend.app.core.observability import tracer as default_tracer
 from memory.schemas import WorkingMemoryState
 from memory.service import MemoryService
 
@@ -86,6 +87,7 @@ def evaluate_stale_lead_reengagement(
 async def followup_schedule_node(
     state: AgentState,
     memory_service: MemoryService | None = None,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute followup_schedule specialist node (Follow-Up Agent).
 
@@ -99,13 +101,14 @@ async def followup_schedule_node(
     silence_days = int(
         state.get("followup_silence_days") or settings.FOLLOWUP_SILENCE_DAYS
     )
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="followup_schedule",
         agent_name="Follow-Up Agent",
         task_id=task_id,
         workflow_session_id=workflow_session_id,
-    ):
+    ) as span:
         logger.info(
             "Executing followup_schedule node",
             extra={"task_id": task_id, "node": "followup_schedule"},
@@ -194,7 +197,7 @@ async def followup_schedule_node(
         if "followup_schedule" not in history:
             history.append("followup_schedule")
 
-        return {
+        output_result = {
             "followup_scheduled": followup_scheduled,
             "followup_due_date": scheduled_due_date,
             "followup_silence_days": silence_days,
@@ -202,3 +205,5 @@ async def followup_schedule_node(
             "current_node": "followup_schedule",
             "node_history": history,
         }
+        span.set_output(output_result)
+        return output_result

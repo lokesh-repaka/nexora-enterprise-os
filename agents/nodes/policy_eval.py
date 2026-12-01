@@ -19,7 +19,8 @@ from typing import Any
 from agents.rules import evaluate_hitl_triggers
 from agents.state import AgentState
 from backend.app.core.logging import get_logger
-from backend.app.core.observability import tracer
+from backend.app.core.observability import NodeTracer
+from backend.app.core.observability import tracer as default_tracer
 from memory.schemas import WorkingMemoryState
 from memory.service import MemoryService
 
@@ -29,6 +30,7 @@ logger = get_logger(__name__)
 async def policy_eval_node(
     state: AgentState,
     memory_service: MemoryService | None = None,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute policy_eval specialist node (Supervisor).
 
@@ -39,13 +41,14 @@ async def policy_eval_node(
     """
     task_id = state.get("task_id", "unknown_task")
     workflow_session_id = state.get("workflow_session_id")
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="policy_eval",
         agent_name="Supervisor",
         task_id=task_id,
         workflow_session_id=workflow_session_id,
-    ):
+    ) as span:
         logger.info(
             "Executing policy_eval node",
             extra={"task_id": task_id, "node": "policy_eval"},
@@ -91,6 +94,13 @@ async def policy_eval_node(
         hitl_reasons = eval_result.reasons
         hitl_status = "PENDING" if requires_hitl else "AUTO_BYPASS"
 
+        if requires_hitl:
+            span.record_hitl_paused(
+                deal_size=float(deal_val),
+                reason=f"HITL triggers: {', '.join(hitl_reasons)}",
+                payload={"hitl_reasons": hitl_reasons, "deal_size": float(deal_val)},
+            )
+
         # 2. Cache in Working Memory (F18)
         if memory_service is not None:
             try:
@@ -114,10 +124,12 @@ async def policy_eval_node(
                     extra={"task_id": task_id},
                 )
 
-        return {
+        output_result = {
             "current_node": "policy_eval",
             "node_history": state.get("node_history", []) + ["policy_eval"],
             "requires_hitl": requires_hitl,
             "hitl_reasons": hitl_reasons,
             "hitl_status": hitl_status,
         }
+        span.set_output(output_result)
+        return output_result

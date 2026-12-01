@@ -11,7 +11,8 @@ from typing import Any
 
 from agents.state import AgentState
 from backend.app.core.logging import get_logger
-from backend.app.core.observability import tracer
+from backend.app.core.observability import NodeTracer
+from backend.app.core.observability import tracer as default_tracer
 from memory.schemas import WorkingMemoryState
 from memory.service import MemoryService
 from tests.mocks.mock_mcp_broker import MockSalesforceAdapter
@@ -28,6 +29,7 @@ async def crm_lookup_node(
     state: AgentState,
     crm_adapter: MockSalesforceAdapter | None = None,
     memory_service: MemoryService | None = None,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute crm_lookup specialist node (CRM Agent).
 
@@ -37,13 +39,14 @@ async def crm_lookup_node(
     """
     task_id = state.get("task_id", "unknown_task")
     workflow_session_id = state.get("workflow_session_id")
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="crm_lookup",
         agent_name="CRM Agent",
         task_id=task_id,
         workflow_session_id=workflow_session_id,
-    ):
+    ) as span:
         logger.info(
             "Executing crm_lookup node",
             extra={"task_id": task_id, "node": "crm_lookup"},
@@ -70,6 +73,11 @@ async def crm_lookup_node(
 
         # 2. Query CRM for existing Contact or Lead
         contact_record = adapter.query_contact(email)
+        span.record_tool_call(
+            tool="salesforce_query_contact",
+            target=email,
+            result=contact_record,
+        )
         is_existing = bool(contact_record.get("is_existing", False))
         account_id = contact_record.get("account_id") or state.get("crm_account_id")
         contact_id = contact_record.get("id") if is_existing else None
@@ -96,6 +104,11 @@ async def crm_lookup_node(
                 "source": "Inbound Email Workflow",
             }
             created_lead = adapter.create_lead(lead_data)
+            span.record_tool_call(
+                tool="salesforce_create_lead",
+                target=email,
+                result=created_lead,
+            )
             lead_id = created_lead.get("id")
             if created_lead.get("account_id"):
                 account_id = created_lead.get("account_id")
@@ -126,7 +139,7 @@ async def crm_lookup_node(
                     extra={"task_id": task_id},
                 )
 
-        return {
+        output_record = {
             "current_node": "crm_lookup",
             "node_history": state.get("node_history", []) + ["crm_lookup"],
             "crm_account_id": account_id,
@@ -136,3 +149,5 @@ async def crm_lookup_node(
             "existing_account_name": existing_account_name,
             "prior_interactions_count": prior_interactions,
         }
+        span.set_output(output_record)
+        return output_record

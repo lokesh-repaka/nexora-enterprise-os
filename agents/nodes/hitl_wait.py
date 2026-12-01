@@ -10,7 +10,8 @@ from typing import Any
 
 from agents.state import AgentState
 from backend.app.core.logging import get_logger
-from backend.app.core.observability import tracer
+from backend.app.core.observability import NodeTracer
+from backend.app.core.observability import tracer as default_tracer
 from memory.schemas import WorkingMemoryState
 from memory.service import MemoryService
 
@@ -20,6 +21,7 @@ logger = get_logger(__name__)
 async def hitl_wait_node(
     state: AgentState,
     memory_service: MemoryService | None = None,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute hitl_wait specialist supervisor node.
 
@@ -31,8 +33,9 @@ async def hitl_wait_node(
     """
     task_id = state.get("task_id", "unknown_task")
     workflow_session_id = state.get("workflow_session_id")
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="hitl_wait",
         agent_name="Supervisor",
         task_id=task_id,

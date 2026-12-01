@@ -12,7 +12,8 @@ from typing import Any
 
 from agents.state import AgentState
 from backend.app.core.logging import get_logger
-from backend.app.core.observability import tracer
+from backend.app.core.observability import NodeTracer
+from backend.app.core.observability import tracer as default_tracer
 from memory.schemas import WorkingMemoryState
 from memory.service import MemoryService
 from rag.retriever import DEFAULT_MIN_SIMILARITY_THRESHOLD, HybridRetriever
@@ -31,6 +32,7 @@ async def knowledge_retrieval_node(
     memory_service: MemoryService | None = None,
     min_similarity_threshold: float = DEFAULT_MIN_SIMILARITY_THRESHOLD,
     top_k: int = 4,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute knowledge_retrieval specialist node (Knowledge Agent).
 
@@ -40,13 +42,14 @@ async def knowledge_retrieval_node(
     """
     task_id = state.get("task_id", "unknown_task")
     workflow_session_id = state.get("workflow_session_id")
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="knowledge_retrieval",
         agent_name="Knowledge Agent",
         task_id=task_id,
         workflow_session_id=workflow_session_id,
-    ):
+    ) as span:
         logger.info(
             "Executing knowledge_retrieval node",
             extra={"task_id": task_id, "node": "knowledge_retrieval"},
@@ -69,6 +72,15 @@ async def knowledge_retrieval_node(
             query=raw_query,
             top_k=top_k,
             min_similarity_threshold=min_similarity_threshold,
+        )
+        span.record_tool_call(
+            tool="hybrid_rag_retrieval",
+            target=raw_query,
+            result={
+                "citations_count": len(retrieval_result.citations),
+                "has_knowledge_gap": retrieval_result.has_knowledge_gap,
+                "top_score": retrieval_result.top_score,
+            },
         )
 
         citations_payload: list[dict[str, Any]] = [
@@ -116,7 +128,7 @@ async def knowledge_retrieval_node(
                     extra={"task_id": task_id},
                 )
 
-        return {
+        output_result = {
             "current_node": "knowledge_retrieval",
             "node_history": state.get("node_history", []) + ["knowledge_retrieval"],
             "retrieval_query": retrieval_result.query,
@@ -125,3 +137,5 @@ async def knowledge_retrieval_node(
             "knowledge_gap": retrieval_result.has_knowledge_gap,
             "retrieval_confidence": retrieval_result.top_score,
         }
+        span.set_output(output_result)
+        return output_result

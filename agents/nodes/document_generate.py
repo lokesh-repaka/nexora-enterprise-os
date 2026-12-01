@@ -22,7 +22,8 @@ import pypdf.errors
 
 from agents.state import AgentState
 from backend.app.core.logging import get_logger
-from backend.app.core.observability import tracer
+from backend.app.core.observability import NodeTracer
+from backend.app.core.observability import tracer as default_tracer
 from memory.schemas import WorkingMemoryState
 from memory.service import MemoryService
 from rag.citation import KnowledgeCitation
@@ -276,6 +277,7 @@ async def document_generate_node(
     state: AgentState,
     storage_dir: Path | str | None = None,
     memory_service: MemoryService | None = None,
+    tracer: NodeTracer | None = None,
 ) -> dict[str, Any]:
     """Execute document_generate specialist node (Document Agent).
 
@@ -286,13 +288,14 @@ async def document_generate_node(
     """
     task_id = state.get("task_id", "unknown_task")
     workflow_session_id = state.get("workflow_session_id")
+    active_tracer = tracer or default_tracer
 
-    async with tracer.node(
+    async with active_tracer.node(
         node_name="document_generate",
         agent_name="Document Agent",
         task_id=task_id,
         workflow_session_id=workflow_session_id,
-    ):
+    ) as span:
         logger.info(
             "Executing document_generate node",
             extra={"task_id": task_id, "node": "document_generate"},
@@ -316,6 +319,11 @@ async def document_generate_node(
         sha256_hash = hashlib.sha256(pdf_bytes).hexdigest()
         doc_uuid = uuid.uuid4().hex[:12]
         doc_id = f"briefing-{task_id[:8]}-{doc_uuid}"
+        span.record_tool_call(
+            tool="briefing_pdf_generator",
+            target=doc_id,
+            result={"page_count": page_count, "size_bytes": len(pdf_bytes)},
+        )
 
         # Resolve storage directory
         base_dir = Path(storage_dir) if storage_dir is not None else DEFAULT_STORAGE_DIR
@@ -376,10 +384,12 @@ async def document_generate_node(
         if "document_generate" not in history:
             history.append("document_generate")
 
-        return {
+        output_result = {
             "briefing_packet_url": storage_url,
             "briefing_packet_id": doc_id,
             "briefing_packet_metadata": metadata,
             "current_node": "document_generate",
             "node_history": history,
         }
+        span.set_output(output_result)
+        return output_result
