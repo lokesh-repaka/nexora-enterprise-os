@@ -307,3 +307,7 @@
 | TC-FE-002 | `frontend/src/app` | App Router layout, `AppShell`/`SidebarNav`/`TopHeader`, and primary OCC routes (`/`, `/workflows`, `/approvals`, `/accounts`, `/knowledge`) exist | PASSED | 2026-12-01 |
 | TC-FE-003 | `frontend/tailwind.config.ts` | Tailwind CSS config and `globals.css` define NEXORA OCC design tokens and directives | PASSED | 2026-12-01 |
 | TC-FE-004 | `frontend/src` | Layering & security audit: zero `SUPABASE_SERVICE_ROLE_KEY` or LLM API keys present in frontend source | PASSED | 2026-12-01 |
+| TC-API-FE-001 | `frontend/src/lib/api` | Typed API client module files (`types.ts`, `client.ts`, `sse.ts`, `index.ts`) exist | PASSED | 2026-12-01 |
+| TC-API-FE-002 | `frontend/src/lib/api/client.ts` | Mirrors every route across all 8 endpoint groups documented in `docs/API_CONTRACT.md` | PASSED | 2026-12-01 |
+| TC-API-FE-003 | `frontend/src/lib/api/types.ts` | Enforces 4-role `UserRole`, 6-type `WorkflowEventType`, and `Decimal`-safe `string` monetary types | PASSED | 2026-12-01 |
+| TC-API-FE-004 | `frontend/src/lib/api/sse.ts` | Enforces Bearer auth header, `X-Request-ID`/`X-Trace-Id`, `Last-Event-ID`, `Retry-After` error handling, and zero hardcoded secrets | PASSED | 2026-12-01 |
