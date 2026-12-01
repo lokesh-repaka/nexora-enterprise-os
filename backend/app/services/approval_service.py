@@ -9,12 +9,13 @@ Enforces:
 
 import uuid
 from collections.abc import Mapping, Sequence
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from backend.app.core.config import get_settings
 from backend.app.core.logging import get_logger
 from backend.app.models.approval import HitlApprovalQueue
 from backend.app.repositories.approval import HitlApprovalQueueRepository
@@ -284,3 +285,78 @@ class ApprovalService:
             },
         )
         return item
+
+    async def expire_stale_items(
+        self,
+        *,
+        now: datetime | None = None,
+        expiry_hours: int | None = None,
+        trace_id: str | None = None,
+    ) -> list[HitlApprovalQueue]:
+        """Auto-reject PENDING HITL items older than HITL_EXPIRY_HOURS and log to audit trail (N9)."""
+        settings = get_settings()
+        ttl_hours = (
+            expiry_hours if expiry_hours is not None else settings.HITL_EXPIRY_HOURS
+        )
+        current_time = now or datetime.now(timezone.utc)
+        cutoff = current_time - timedelta(hours=ttl_hours)
+
+        pending_items, _ = await self.approval_repo.search(
+            status="PENDING",
+            skip=0,
+            limit=500,
+        )
+
+        expired: list[HitlApprovalQueue] = []
+        for item in pending_items:
+            created = item.created_at
+            if created is None:
+                continue
+            created_utc = (
+                created.replace(tzinfo=timezone.utc)
+                if created.tzinfo is None
+                else created.astimezone(timezone.utc)
+            )
+            if created_utc > cutoff:
+                continue
+
+            item.status = "REJECTED"
+            item.assigned_operator_id = "system:hitl_expiry"
+            item.operator_notes = f"Auto-rejected after exceeding HITL_EXPIRY_HOURS ({ttl_hours}h) SLA (N9)."
+            item.reviewed_at = current_time
+
+            if item.workflow_session_id is not None:
+                wf_session = await self.workflow_repo.get(item.workflow_session_id)
+                if wf_session is not None:
+                    snapshot = dict(wf_session.state_snapshot or {})
+                    snapshot["hitl_status"] = "REJECTED"
+                    snapshot["human_reviewer_id"] = "system:hitl_expiry"
+                    snapshot["human_review_notes"] = item.operator_notes
+                    wf_session.state_snapshot = snapshot
+                    wf_session.status = "REJECTED"
+
+            await self.audit_repo.append(
+                task_id=item.task_id,
+                node_name="hitl_expiry_sweep",
+                agent_name="GovernancePolicyEngine",
+                tool_called="hitl_auto_expire",
+                input_payload={
+                    "approval_id": str(item.id),
+                    "expiry_hours": ttl_hours,
+                },
+                output_payload={
+                    "decision": "REJECTED",
+                    "reason": item.operator_notes,
+                    "deal_value_estimate": f"{item.deal_value_estimate:.2f}",
+                },
+                trace_id=trace_id,
+                workflow_session_id=item.workflow_session_id,
+            )
+            expired.append(item)
+
+        if expired:
+            await self.session.commit()
+            for item in expired:
+                await self.session.refresh(item)
+
+        return expired
