@@ -10,8 +10,8 @@
 - **Phase 7 — Agent Rules, ICP Formula, and Guardrails:** 100% (4 of 4 tasks completed: P7-1, P7-2, P7-3, P7-4) — PHASE COMPLETE ✅
 - **Phase 8 — Memory System:** 100% (3 of 3 tasks completed: P8-1, P8-2, P8-3) — PHASE COMPLETE ✅
 - **Phase 9 — Workflow Agent Nodes:** 100% (12 of 12 tasks completed: P9-1 through P9-12) — PHASE COMPLETE ✅
-- **Phase 10 — LangGraph Workflow Engine:** 75% (3 of 4 tasks completed: P10-1, P10-2, P10-3)
-- **Overall Platform Progress:** 45 / 63 tasks completed (~71.4%)
+- **Phase 10 — LangGraph Workflow Engine:** 100% (4 of 4 tasks completed: P10-1, P10-2, P10-3, P10-4) — PHASE COMPLETE ✅
+- **Overall Platform Progress:** 46 / 63 tasks completed (~73.0%)
 
 ### Honest Status
 - **Implemented:**
@@ -60,12 +60,13 @@
   - P10-1: `StateGraph` builder and topology (`agents/graph.py`, `agents/nodes/hitl_wait.py`): LangGraph StateGraph orchestrating all 12 specialist nodes (`GRAPH_NODES`), authoritative transition graph (`GRAPH_EDGES`), deterministic routing (`route_intake` for spam short-circuiting, `route_policy_eval` for HITL pause, `route_hitl_wait` for approval/rejection branches), and durable checkpointer integration (`MemorySaver`, `RedisSaver`) with `interrupt_before=["hitl_wait"]` proving F1-F20.
   - P10-2: Node telemetry and workflow events persistence (`backend/app/core/observability.py`, `agents/nodes/`, `agents/graph.py`): wrapped all 12 specialist nodes in `tracer.node()`, enabled `build_graph(tracer=...)` injection, recorded `NODE_START`, `NODE_TRANSITION`, `TOOL_CALL`, `HITL_PAUSED`, and `WORKFLOW_COMPLETE` events with automatic PII masking, secret scrubbing, and guaranteed failure insulation into `WorkflowEventWriter` (Redis + memory buffer) proving F19.
   - P10-3: Inbound email webhook and background task runner (`backend/app/schemas/inbound.py`, `backend/app/api/inbound.py`): implemented `POST /api/v1/inbound/email` webhook endpoint returning HTTP 202 Accepted (`InboundEmailResponse`), immediate persistence of `WorkflowSession` and `InboundInquiry` database records, untrusted content encapsulation in `<untrusted_inbound_data>` (N8), and asynchronous invocation of compiled LangGraph workflow via FastAPI `BackgroundTasks` proving F1.
+  - P10-4: Workflow status polling and SSE telemetry event stream (`backend/app/api/workflows.py`, `backend/app/schemas/workflow.py`, `backend/app/core/observability.py`): enhanced `GET /api/v1/workflows/{id}` to cleanly normalize live LangGraph `AgentState` snapshots (`icp_score`, `hitl_reasons`, citation dicts, `node_history`) and implemented `GET /api/v1/workflows/{id}/events` Server-Sent Events stream with RBAC (`require_viewer`), short-lived DB lookup (zero held pool connections during streaming), race-free `subscription_queue` registration, historical replay, `Last-Event-ID` reconnection, W3C `id:` framing, keepalive comments, PII masking, and clean termination on `workflow_complete` / `hitl_paused` / `node_error` proving F1 and F19.
 - **Validated Locally:**
-  - 395 unit and API integration tests passing with 100% statement coverage across all 12 specialist nodes, graph topology, workflow telemetry, and inbound email ingestion (`pytest tests/`).
-  - Linters clean (`ruff check`, `ruff format --check`, `mypy` with 0 issues in source files).
+  - 405 unit and API integration tests passing with 90.64% combined statement coverage across `backend/app` and `agents` (`pytest tests/ --cov=backend/app --cov=agents --cov-fail-under=80`).
+  - Linters clean (`ruff check`, `ruff format --check` across 135 files, `mypy` with 0 issues).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 10 Task P10-4: `GET /api/v1/workflows/{id}` polling endpoint and `GET /api/v1/workflows/{id}/events` SSE event stream on branch `feature/api-workflow-events`.
+  - Phase 11 Task P11-1: `GET /api/v1/approvals` queue listing and `POST /api/v1/approvals/{id}/approve` + `/reject` + `/modify` endpoints; RBAC-gated to `operator`/`admin` on branch `feature/api-hitl-approvals`.
