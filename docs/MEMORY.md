@@ -12,8 +12,8 @@
 - **Phase 9 — Workflow Agent Nodes:** 100% (12 of 12 tasks completed: P9-1 through P9-12) — PHASE COMPLETE ✅
 - **Phase 10 — LangGraph Workflow Engine:** 100% (4 of 4 tasks completed: P10-1, P10-2, P10-3, P10-4) — PHASE COMPLETE ✅
 - **Phase 11 — HITL Approval API and Dispatch:** 100% (3 of 3 tasks completed: P11-1, P11-2, P11-3) — PHASE COMPLETE ✅
-- **Phase 12 — Frontend Operations Control Center:** 75% (3 of 4 tasks completed: P12-1, P12-2, P12-3)
-- **Overall Platform Progress:** 52 / 63 tasks completed (~82.5%)
+- **Phase 12 — Frontend Operations Control Center:** 100% (4 of 4 tasks completed: P12-1, P12-2, P12-3, P12-4) — PHASE COMPLETE ✅
+- **Overall Platform Progress:** 53 / 63 tasks completed (~84.1%)
 
 ### Honest Status
 - **Implemented:**
@@ -69,14 +69,15 @@
   - P12-1: Next.js 15 App Router shell, layout, navigation, and Tailwind CSS theme (`frontend/`): scaffolded `package.json` (Next.js 15, React 19, TypeScript, Tailwind CSS, port `:3001`), `next.config.ts`, `tsconfig.json`, `tailwind.config.ts` (NEXORA dark OCC theme tokens), `AppShell`/`SidebarNav`/`TopHeader` components, and App Router pages (`/`, `/workflows`, `/approvals`, `/accounts`, `/knowledge`) with zero secrets or direct cloud SDKs.
   - P12-2: Typed TypeScript API client (`frontend/src/lib/api/`): implemented `types.ts`, `client.ts` (`NexoraApiClient`, `NexoraApiError`, `apiClient`), `sse.ts` (`streamWorkflowEvents` with Bearer auth & `Last-Event-ID`), and `index.ts` mirroring every route across all 8 groups of `docs/API_CONTRACT.md` with `Decimal`-safe `string` monetary types and automatic `X-Request-ID`/`X-Trace-Id` correlation.
   - P12-3: Auth state, JWT handling, login page, and role-aware UI controls (`frontend/src/lib/auth/`, `frontend/src/components/auth/RoleGuard.tsx`, `frontend/src/app/login/page.tsx`): implemented `AuthProvider`/`useAuth` with `sessionStorage` JWT lifecycle & automatic `/auth/refresh` rotation, `canApproveHitl`/`canManageKnowledge` RBAC helpers, `ApproveActionButton` disabling HITL approve/reject/modify for `viewer`/`sdr`, full-screen `/login` page with demo persona quick-fill, and role-aware `TopHeader` proving F20.
+  - P12-4: Account browser, contact dossier view, and workflow session list (`frontend/src/components/ui/StatusBadge.tsx`, `frontend/src/app/accounts/page.tsx`, `frontend/src/app/accounts/[id]/page.tsx`, `frontend/src/app/workflows/page.tsx`): implemented `WorkflowStatusBadge` & `IcpTierBadge`, paginated & searchable enterprise account browser, full account & stakeholder contact dossier detail view, and status-filtered workflow session list linking to live trace pages.
 - **Validated Locally:**
-  - 437 unit and API integration tests passing across the full offline suite (`pytest tests/ -q`), including frontend shell, API contract, and RBAC auth layout tests.
+  - 441 unit and API integration tests passing across the full offline suite (`pytest tests/ -q`).
   - `make demo` and `make demo BODY="..."` verified end-to-end offline with exit code 0.
-  - Linters clean (`ruff check`, `ruff format --check` across 146 files, `mypy` with 0 issues).
+  - Linters clean (`ruff check`, `ruff format --check` across 147 files, `mypy` with 0 issues).
   - Note: `npm --prefix frontend install && npm --prefix frontend run build` requires a network-enabled shell (sandbox blocks npm registry).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 12 Task P12-4: Account browser, contact dossier view, and workflow session list with status badges on branch `feature/frontend-browse-views`.
+  - Phase 13 Task P13-1: Workflow detail page (`/workflows/[id]`): live status polling, prospect dossier panel, generated draft preview on branch `feature/frontend-workflow-detail`.
