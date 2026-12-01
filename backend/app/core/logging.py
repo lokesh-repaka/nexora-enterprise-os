@@ -14,6 +14,9 @@ _request_id_ctx: ContextVar[str | None] = ContextVar("request_id", default=None)
 # Regular expressions for PII identification
 EMAIL_REGEX = re.compile(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+")
 PHONE_REGEX = re.compile(r"(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}")
+UUID_REGEX = re.compile(
+    r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+)
 
 
 def set_trace_id(trace_id: str | None) -> None:
@@ -39,6 +42,8 @@ def get_request_id() -> str | None:
 def mask_pii(text: Any) -> Any:
     """Mask email addresses and phone numbers in text or dict structures."""
     if isinstance(text, str):
+        if UUID_REGEX.fullmatch(text):
+            return text
         text = EMAIL_REGEX.sub("[EMAIL_MASKED]", text)
         text = PHONE_REGEX.sub("[PHONE_MASKED]", text)
         return text

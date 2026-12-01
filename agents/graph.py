@@ -40,6 +40,7 @@ from agents.nodes import (
     research_enrichment_node,
     response_generator_node,
 )
+from agents.nodes.hitl_wait import ApprovalPersister
 from agents.state import AgentState
 from backend.app.core.logging import get_logger
 from backend.app.core.observability import NodeTracer, get_tracer
@@ -128,6 +129,7 @@ def build_graph(
     email_adapter: Any | None = None,
     storage_dir: Path | str | None = None,
     tracer: NodeTracer | None = None,
+    approval_persister: ApprovalPersister | None = None,
 ) -> CompiledStateGraph:
     """Construct, wire, and compile the 12-node NEXORA LangGraph StateGraph.
 
@@ -220,6 +222,7 @@ def build_graph(
         return await hitl_wait_node(
             state=state,
             memory_service=memory_service,
+            approval_persister=approval_persister,
             tracer=effective_tracer,
         )
 
