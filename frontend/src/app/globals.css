@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-nexora-bg text-nexora-text antialiased;
+  }
+
+  * {
+    @apply border-nexora-border;
+  }
+}
+
+@layer components {
+  .occ-panel {
+    @apply rounded-xl border border-nexora-border bg-nexora-surface shadow-nexora-card;
+  }
+
+  .occ-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide;
+  }
+}

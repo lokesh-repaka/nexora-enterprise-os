@@ -12,7 +12,8 @@
 - **Phase 9 — Workflow Agent Nodes:** 100% (12 of 12 tasks completed: P9-1 through P9-12) — PHASE COMPLETE ✅
 - **Phase 10 — LangGraph Workflow Engine:** 100% (4 of 4 tasks completed: P10-1, P10-2, P10-3, P10-4) — PHASE COMPLETE ✅
 - **Phase 11 — HITL Approval API and Dispatch:** 100% (3 of 3 tasks completed: P11-1, P11-2, P11-3) — PHASE COMPLETE ✅
-- **Overall Platform Progress:** 49 / 63 tasks completed (~77.8%)
+- **Phase 12 — Frontend Operations Control Center:** 25% (1 of 4 tasks completed: P12-1)
+- **Overall Platform Progress:** 50 / 63 tasks completed (~79.4%)
 
 ### Honest Status
 - **Implemented:**
@@ -65,13 +66,15 @@
   - P11-1: HITL approval queue API and service layer (`backend/app/api/approvals.py`, `backend/app/services/approval_service.py`, `backend/app/schemas/approval.py`, `backend/app/repositories/approval.py`): implemented `GET /api/v1/approvals`, `GET /api/v1/approvals/{id}`, and `POST /api/v1/approvals/{id}/approve`, `/reject`, `/modify` strictly RBAC-gated to `operator`/`admin` (403 for `viewer`/`sdr`), anti-replay 409 Conflict enforcement, exact `Decimal` monetary precision, linked `WorkflowSession` synchronization, and immutable append-only `ExecutionAuditLog` entries with 100% statement coverage on `approvals.py`, `approval_service.py`, and `schemas/approval.py` proving F11, F12, and F20.
   - P11-2: `hitl_wait` node, idempotent HITL queue persistence, and OCC SSE push (`agents/nodes/hitl_wait.py`, `agents/graph.py`, `backend/app/services/approval_service.py`, `backend/app/api/inbound.py`, `backend/app/core/logging.py`): enhanced `hitl_wait_node` with decoupled `ApprovalPersister` protocol, exact `Decimal` ACV extraction, `HITL_PAUSED` SSE telemetry push containing `hitl_queue_id`, clean resumption handling (`APPROVED`/`MODIFIED`/`REJECTED`), idempotent `ApprovalService.enqueue_from_agent_state`, automatic HITL queue persistence on `interrupt_before=["hitl_wait"]` in `inbound.py`, and UUID-safe `mask_pii()` protection preventing numeric UUIDs from matching `PHONE_REGEX` proving F11.
   - P11-3: Canonical `make demo` CLI end-to-end runner (`scripts/demo.py`, `agents/nodes/intake_classify.py`): runs the complete 12-node TechOps Corp Enterprise Reference Scenario 100% offline using real `HybridRetriever` (indexed from `sample_data/`), `RedisSaver` (`fakeredis`), `ApprovalService` DB persistence/approval, and `NodeTracer`; prints every stage with timings, grounded citations (`[compliance:soc2_summary:scope]`, `[pricing:enterprise_rate_card:tier_3]`), golden ICP score `88/100` (`TIER_1_ENTERPRISE`), HITL pause/approval, and dispatch artifacts; validates executed trace (`TRACE VALIDATION: PASSED`); supports `make demo BODY="..."`, `--reject`, and `--json` proving N4.
+  - P12-1: Next.js 15 App Router shell, layout, navigation, and Tailwind CSS theme (`frontend/`): scaffolded `package.json` (Next.js 15, React 19, TypeScript, Tailwind CSS, port `:3001`), `next.config.ts`, `tsconfig.json`, `tailwind.config.ts` (NEXORA dark OCC theme tokens), `AppShell`/`SidebarNav`/`TopHeader` components, and App Router pages (`/`, `/workflows`, `/approvals`, `/accounts`, `/knowledge`) with zero secrets or direct cloud SDKs.
 - **Validated Locally:**
-  - 425 unit and API integration tests passing across the full offline suite (`COVERAGE_CORE=sysmon pytest tests/ --cov=backend/app --cov=agents --cov-fail-under=80`) with **92.60%** combined statement coverage.
+  - 429 unit and API integration tests passing across the full offline suite (`pytest tests/ -q`), including 4 structural/security tests for `frontend/`.
   - `make demo` and `make demo BODY="..."` verified end-to-end offline with exit code 0.
   - Linters clean (`ruff check`, `ruff format --check` across 144 files, `mypy` with 0 issues).
+  - Note: `npm --prefix frontend install && npm --prefix frontend run build` requires a network-enabled shell (sandbox blocks npm registry).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 12 Task P12-1: Next.js 15 App Router shell, layout, navigation, and Tailwind CSS theme on branch `feature/frontend-app-shell`.
+  - Phase 12 Task P12-2: Typed API client mirroring every route in `docs/API_CONTRACT.md` on branch `feature/frontend-api-client`.

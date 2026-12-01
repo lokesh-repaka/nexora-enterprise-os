@@ -181,7 +181,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P12-1 · Next.js 15 App Router shell, layout, navigation, and Tailwind CSS theme | `feature/frontend-app-shell` | P4-1 | — | Pending ❌ |
+| P12-1 · Next.js 15 App Router shell, layout, navigation, and Tailwind CSS theme | `feature/frontend-app-shell` | P4-1 | — | Completed ✅ |
 | P12-2 · Typed API client mirroring every route in `docs/API_CONTRACT.md` | `feature/frontend-api-client` | P4-1 | — | Pending ❌ |
 | P12-3 · Auth state, JWT handling, login page, and role-aware UI controls (disable approve for `viewer`/`sdr`) | `feature/frontend-auth-layout` | P12-1, P12-2, P3-2 | F20 | Pending ❌ |
 | P12-4 · Account browser, contact dossier view, and workflow session list with status badges | `feature/frontend-browse-views` | P12-3 | — | Pending ❌ |
@@ -322,7 +322,7 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 9 | Workflow agent nodes | 12 | 12 ✅ (100%) |
 | 10 | LangGraph workflow engine | 4 | 4 ✅ (100%) |
 | 11 | HITL approval API and dispatch | 3 | 3 ✅ (100%) |
-| 12 | Frontend Operations Control Center | 4 | 0 ❌ (0%) |
+| 12 | Frontend Operations Control Center | 4 | 1 ⏳ (25%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ (0%) |
 | 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **49 (77.8%)** |
+| **Total** | | **63** | **50 (79.4%)** |
