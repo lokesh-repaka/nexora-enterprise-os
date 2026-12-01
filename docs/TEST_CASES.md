@@ -335,3 +335,10 @@
 | TC-EVAL-002 | `tests/evaluation/evaluate.py` | Executes all eval cases 100% offline against real HybridRetriever, GuardrailsSanitizer, `agents/rules.py`, and citation verifier; all 6 CI thresholds pass (§3.3) | PASSED | 2026-12-01 |
 | TC-EVAL-003 | `tests/evaluation/evaluate.py` | `check_thresholds` detects metric regressions below CI floors across all 6 metrics | PASSED | 2026-12-01 |
 | TC-EVAL-004 | `tests/evaluation/evaluate.py` | `python3 -m tests.evaluation.evaluate --json` (`make eval`) exits 0 and emits structured JSON scorecard | PASSED | 2026-12-01 |
+| TC-INT-001 | `tests/integration/test_platform_requirements.py` | Canonical enterprise scenario end-to-end offline proving F1-F2, F4-F16, F18-F19, N1, N4 (<= 10s), N10 | PASSED | 2026-12-01 |
+| TC-INT-002 | `tests/integration/test_platform_requirements.py` | SPAM auto-archive short-circuit without HITL escalation or outbound dispatch (F3) | PASSED | 2026-12-01 |
+| TC-INT-003 | `tests/integration/test_platform_requirements.py` | Follow-Up Agent stale-lead re-engagement scheduling after `FOLLOWUP_SILENCE_DAYS` (F17) | PASSED | 2026-12-01 |
+| TC-INT-004 | `tests/integration/test_platform_requirements.py` | RBAC approval gate (F20), `X-Request-ID`/`X-Trace-Id` headers (N5), and Redis token-bucket rate limiter (N6) | PASSED | 2026-12-01 |
+| TC-INT-005 | `tests/integration/test_platform_requirements.py` | 8 provider-agnostic LLM backends (N2) and replaceable `VectorStoreService` protocol compliance (N3) | PASSED | 2026-12-01 |
+| TC-INT-006 | `tests/integration/test_platform_requirements.py` | Upload extension/10 MB size cap (N7) and `hostile_vendor_note.md` prompt injection containment & HITL immunity (N8) | PASSED | 2026-12-01 |
+| TC-INT-007 | `tests/integration/test_platform_requirements.py` | `ApprovalService.expire_stale_items` auto-rejects PENDING items older than `HITL_EXPIRY_HOURS` (48h), syncs session, and logs immutable audit event (N9) | PASSED | 2026-12-01 |
