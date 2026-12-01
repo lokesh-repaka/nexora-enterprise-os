@@ -322,3 +322,6 @@
 | TC-WF-FE-001 | `frontend/src/app/workflows/[id]` | Workflow detail page, `ProspectDossierPanel`, and `DraftPreviewPanel` exist | PASSED | 2026-12-01 |
 | TC-WF-FE-002 | `frontend/src/app/workflows/[id]/page.tsx` | Live 2s status polling (`apiClient.workflows.get`) with terminal-state stop guard and 12-node pipeline bar (F1, F19) | PASSED | 2026-12-01 |
 | TC-WF-FE-003 | `frontend/src/components/workflows` | `ProspectDossierPanel` & `DraftPreviewPanel` render ICP score, tier, Decimal ACV, HITL banner, draft, and grounded citations | PASSED | 2026-12-01 |
+| TC-TRACE-FE-001 | `frontend/src/components/workflows/EventTimeline.tsx` | Live SSE `EventTimeline` component exists | PASSED | 2026-12-01 |
+| TC-TRACE-FE-002 | `frontend/src/components/workflows/EventTimeline.tsx` | Connects via `streamWorkflowEvents` with `AbortController`, renders tool call cards, `[DocID:Section]` citation links to `/knowledge`, and proportional latency bars (F19) | PASSED | 2026-12-01 |
+| TC-TRACE-FE-003 | `frontend/src/app/workflows/[id]/page.tsx` | Workflow detail page mounts `EventTimeline` below dossier and draft panels | PASSED | 2026-12-01 |
