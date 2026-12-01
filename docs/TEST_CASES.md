@@ -298,3 +298,8 @@
 | TC-HW-003 | `agents.nodes.hitl_wait` | Resuming `hitl_wait` on `APPROVED`/`MODIFIED` skips re-enqueue, suppresses duplicate `HITL_PAUSED`, and preserves `human_edited_draft` override (F12) | PASSED | 2026-12-01 |
 | TC-HW-004 | `agents.nodes.hitl_wait` | Resuming `hitl_wait` on `REJECTED` sets `workflow_status=REJECTED` for direct routing to `audit_close` | PASSED | 2026-12-01 |
 | TC-HW-005 | `backend.app.api.inbound` | End-to-end F11 loop: `POST /api/v1/inbound/email` -> LangGraph `interrupt_before=["hitl_wait"]` -> `hitl_approval_queue` -> `GET /api/v1/approvals` -> SSE `event: hitl_paused` -> `POST /api/v1/approvals/{id}/approve` | PASSED | 2026-12-01 |
+| TC-DEMO-001 | `scripts.demo` | Canonical `make demo` executes all 12 LangGraph nodes offline, reproduces golden ICP=88 (`TIER_1_ENTERPRISE`), ACV > $25k, HITL pause/approve, dispatch, and passes trace validation (N4) | PASSED | 2026-12-01 |
+| TC-DEMO-002 | `scripts.demo` | `format_demo_report` prints every node stage in exact canonical order with telemetry timings, citations, ICP score, and `TRACE VALIDATION: PASSED` | PASSED | 2026-12-01 |
+| TC-DEMO-003 | `scripts.demo` | Custom `BODY` override and `--reject` mode halt outbound dispatch (`email_sent=False`, `workflow_status=REJECTED`) | PASSED | 2026-12-01 |
+| TC-DEMO-004 | `scripts.demo` | `validate_demo_trace` catches missing nodes and violated golden invariants | PASSED | 2026-12-01 |
+| TC-DEMO-005 | `scripts.demo` | `python3 -m scripts.demo --json` CLI returns exit code 0 with structured JSON trace summary | PASSED | 2026-12-01 |
