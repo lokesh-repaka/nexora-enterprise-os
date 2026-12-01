@@ -41,6 +41,31 @@ SPAM_KEYWORDS = (
 # Disposable or notorious spam domain suffix heuristic
 SPAM_DOMAINS = (".xyz", ".biz", ".top", ".click")
 
+# Deterministic title extraction fallback for email signatures (offline/fake LLM support)
+_ROLE_SIGNATURE_REGEX = re.compile(
+    r"\b("
+    r"(?:chief\s+\w+\s+officer|ceo|cto|cio|coo|cfo|ciso|cpo)"
+    r"|(?:(?:evp|svp|vp|vice\s+president)(?:\s+of\s+[a-zA-Z&\s]{2,30})?)"
+    r"|(?:(?:senior\s+)?director(?:\s+of\s+[a-zA-Z&\s]{2,30})?)"
+    r"|(?:head\s+of\s+[a-zA-Z&\s]{2,30})"
+    r"|(?:engineering\s+manager|product\s+manager|staff\s+engineer)"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def _extract_sender_role_from_body(body: str) -> str | None:
+    """Extract a sender's executive or managerial title from an email signature."""
+    if not body:
+        return None
+    # Check signature lines (bottom-up) first for highest precision
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    for line in reversed(lines[-6:]):
+        match = _ROLE_SIGNATURE_REGEX.search(line)
+        if match:
+            return match.group(1).strip().rstrip(",.")
+    return None
+
 
 def _parse_sender_components(raw_sender: str) -> tuple[str | None, str, str | None]:
     """Parse sender string into (display_name, email_address, domain)."""
@@ -196,13 +221,17 @@ async def intake_classify_node(
         if "intake_classify" not in node_history:
             node_history.append("intake_classify")
 
+        effective_role = classification.sender_role or _extract_sender_role_from_body(
+            body
+        )
+
         output_state: dict[str, Any] = {
             "inbound_email": inbound_email,
             "intent": intent,
             "sentiment": classification.sentiment,
             "urgency": classification.urgency,
             "sender_name": classification.sender_name or parsed_name,
-            "sender_role": classification.sender_role,
+            "sender_role": effective_role,
             "sender_domain": classification.sender_domain or effective_domain,
             "is_spam": is_spam,
             "injection_risk": scan_result.injection_risk,
