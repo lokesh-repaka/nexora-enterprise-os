@@ -293,3 +293,8 @@
 | TC-HITL-008 | `backend.app.api.approvals` | `POST /api/v1/approvals/{id}/reject` enforces non-blank rationale (422), sets `REJECTED`, and halts linked workflow dispatch | PASSED | 2026-12-01 |
 | TC-HITL-009 | `backend.app.api.approvals` | `POST /api/v1/approvals/{id}/modify` persists human-edited draft override (`human_edited_draft`) and resumes dispatch (F12) | PASSED | 2026-12-01 |
 | TC-HITL-010 | `backend.app.schemas.approval` | Exact `Decimal` monetary precision (`NUMERIC(12,2)`) preserved with zero float drift across DB and JSON serialization | PASSED | 2026-12-01 |
+| TC-HW-001 | `agents.nodes.hitl_wait` | Entering `hitl_wait` in `PENDING` state persists `HitlApprovalQueue` row with exact `Decimal` ACV, pushes `HITL_PAUSED` SSE event with `hitl_queue_id`, and updates working memory (F11, F18, F19) | PASSED | 2026-12-01 |
+| TC-HW-002 | `backend.app.services.approval_service` | `enqueue_from_agent_state` is idempotent on duplicate `task_id` without violating unique anti-replay constraint | PASSED | 2026-12-01 |
+| TC-HW-003 | `agents.nodes.hitl_wait` | Resuming `hitl_wait` on `APPROVED`/`MODIFIED` skips re-enqueue, suppresses duplicate `HITL_PAUSED`, and preserves `human_edited_draft` override (F12) | PASSED | 2026-12-01 |
+| TC-HW-004 | `agents.nodes.hitl_wait` | Resuming `hitl_wait` on `REJECTED` sets `workflow_status=REJECTED` for direct routing to `audit_close` | PASSED | 2026-12-01 |
+| TC-HW-005 | `backend.app.api.inbound` | End-to-end F11 loop: `POST /api/v1/inbound/email` -> LangGraph `interrupt_before=["hitl_wait"]` -> `hitl_approval_queue` -> `GET /api/v1/approvals` -> SSE `event: hitl_paused` -> `POST /api/v1/approvals/{id}/approve` | PASSED | 2026-12-01 |

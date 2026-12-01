@@ -23,7 +23,10 @@ from backend.app.core.logging import (
     get_trace_id,
 )
 from backend.app.core.observability import (
+    WorkflowEvent,
+    WorkflowEventType,
     get_current_trace_id,
+    get_event_writer,
     trace_context,
 )
 from backend.app.models.workflow import InboundInquiry, WorkflowSession
@@ -32,6 +35,7 @@ from backend.app.repositories.workflow import (
     WorkflowSessionRepository,
 )
 from backend.app.schemas.inbound import InboundEmailRequest, InboundEmailResponse
+from backend.app.services.approval_service import ApprovalService
 
 logger = get_logger(__name__)
 
@@ -131,6 +135,33 @@ async def run_workflow_background(
                 session_repo = WorkflowSessionRepository(session)
                 inquiry_repo = InboundInquiryRepository(session)
 
+                inquiry = await inquiry_repo.get_by_task_id(task_id)
+
+                # When paused at interrupt_before=["hitl_wait"], persist queue item & push SSE event (F11)
+                if final_status == "PAUSED_HITL":
+                    approval_service = ApprovalService(session)
+                    queue_item = await approval_service.enqueue_from_agent_state(
+                        final_state,
+                        workflow_session_id=session_id,
+                        inquiry_id=inquiry.id if inquiry else None,
+                    )
+                    serialized_snapshot["hitl_queue_id"] = str(queue_item.id)
+                    await get_event_writer().write_event(
+                        WorkflowEvent(
+                            event_type=WorkflowEventType.HITL_PAUSED,
+                            task_id=task_id,
+                            workflow_session_id=str(session_id),
+                            trace_id=trace_id,
+                            node="hitl_wait",
+                            agent="Supervisor",
+                            payload={
+                                "hitl_queue_id": str(queue_item.id),
+                                "deal_size": f"{queue_item.deal_value_estimate:.2f}",
+                                "hitl_reasons": list(queue_item.trigger_reasons),
+                            },
+                        )
+                    )
+
                 await session_repo.update_status(
                     task_id=task_id,
                     status=final_status,
@@ -138,7 +169,6 @@ async def run_workflow_background(
                     state_snapshot=serialized_snapshot,
                 )
 
-                inquiry = await inquiry_repo.get_by_task_id(task_id)
                 if inquiry:
                     inquiry.status = final_status
                     inquiry.intent = final_state.get("intent")

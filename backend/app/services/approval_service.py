@@ -8,8 +8,10 @@ Enforces:
 """
 
 import uuid
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
+from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -63,6 +65,88 @@ class ApprovalService:
                 f"HITL approval item with ID '{approval_id}' not found"
             )
         return item
+
+    async def enqueue_from_agent_state(
+        self,
+        state: Mapping[str, Any],
+        *,
+        workflow_session_id: uuid.UUID | None = None,
+        inquiry_id: uuid.UUID | None = None,
+    ) -> HitlApprovalQueue:
+        """Idempotently persist a PENDING HITL approval queue item from LangGraph AgentState (F11)."""
+        task_id = str(state.get("task_id") or f"task-hitl-{uuid.uuid4().hex[:10]}")
+
+        existing = await self.approval_repo.get_by_task_id(task_id)
+        if existing is not None:
+            return existing
+
+        raw_acv = state.get("estimated_acv")
+        try:
+            deal_value = (
+                raw_acv
+                if isinstance(raw_acv, Decimal)
+                else Decimal(str(raw_acv))
+                if raw_acv is not None
+                else Decimal("0.00")
+            )
+        except (InvalidOperation, ValueError, TypeError):
+            deal_value = Decimal("0.00")
+
+        effective_wf_id = workflow_session_id
+        if effective_wf_id is None and state.get("workflow_session_id"):
+            try:
+                effective_wf_id = uuid.UUID(str(state["workflow_session_id"]))
+            except (ValueError, TypeError):
+                effective_wf_id = None
+
+        inbound = state.get("inbound_email") or {}
+        inbound_subject = (
+            str(inbound.get("subject") or "").strip()
+            if isinstance(inbound, Mapping)
+            else ""
+        )
+        draft_subject = str(state.get("draft_subject") or "").strip() or (
+            f"Re: {inbound_subject}" if inbound_subject else "Enterprise Proposal"
+        )
+        draft_body = str(state.get("draft_response") or "").strip() or (
+            "Draft proposal pending operator review."
+        )
+
+        raw_reasons = state.get("hitl_reasons") or []
+        trigger_reasons = [str(r) for r in raw_reasons if str(r).strip()]
+
+        raw_citations = state.get("citations") or []
+        cited_sources: list[dict[str, Any]] = []
+        for item_cit in raw_citations:
+            if isinstance(item_cit, Mapping):
+                cited_sources.append(dict(item_cit))
+            elif isinstance(item_cit, str) and item_cit.strip():
+                cited_sources.append({"citation_str": item_cit.strip()})
+
+        queue_item = HitlApprovalQueue(
+            task_id=task_id,
+            workflow_session_id=effective_wf_id,
+            inquiry_id=inquiry_id,
+            deal_value_estimate=deal_value,
+            trigger_reasons=trigger_reasons,
+            proposed_draft_subject=draft_subject,
+            proposed_draft_body=draft_body,
+            cited_sources=cited_sources,
+            status="PENDING",
+        )
+        self.session.add(queue_item)
+        await self.session.commit()
+        await self.session.refresh(queue_item)
+
+        logger.info(
+            "Enqueued HITL approval queue item",
+            extra={
+                "task_id": task_id,
+                "approval_id": str(queue_item.id),
+                "deal_value_estimate": f"{deal_value:.2f}",
+            },
+        )
+        return queue_item
 
     async def approve(
         self,

@@ -11,8 +11,8 @@
 - **Phase 8 — Memory System:** 100% (3 of 3 tasks completed: P8-1, P8-2, P8-3) — PHASE COMPLETE ✅
 - **Phase 9 — Workflow Agent Nodes:** 100% (12 of 12 tasks completed: P9-1 through P9-12) — PHASE COMPLETE ✅
 - **Phase 10 — LangGraph Workflow Engine:** 100% (4 of 4 tasks completed: P10-1, P10-2, P10-3, P10-4) — PHASE COMPLETE ✅
-- **Phase 11 — HITL Approval API and Dispatch:** 33% (1 of 3 tasks completed: P11-1)
-- **Overall Platform Progress:** 47 / 63 tasks completed (~74.6%)
+- **Phase 11 — HITL Approval API and Dispatch:** 67% (2 of 3 tasks completed: P11-1, P11-2)
+- **Overall Platform Progress:** 48 / 63 tasks completed (~76.2%)
 
 ### Honest Status
 - **Implemented:**
@@ -63,12 +63,13 @@
   - P10-3: Inbound email webhook and background task runner (`backend/app/schemas/inbound.py`, `backend/app/api/inbound.py`): implemented `POST /api/v1/inbound/email` webhook endpoint returning HTTP 202 Accepted (`InboundEmailResponse`), immediate persistence of `WorkflowSession` and `InboundInquiry` database records, untrusted content encapsulation in `<untrusted_inbound_data>` (N8), and asynchronous invocation of compiled LangGraph workflow via FastAPI `BackgroundTasks` proving F1.
   - P10-4: Workflow status polling and SSE telemetry event stream (`backend/app/api/workflows.py`, `backend/app/schemas/workflow.py`, `backend/app/core/observability.py`): enhanced `GET /api/v1/workflows/{id}` to cleanly normalize live LangGraph `AgentState` snapshots (`icp_score`, `hitl_reasons`, citation dicts, `node_history`) and implemented `GET /api/v1/workflows/{id}/events` Server-Sent Events stream with RBAC (`require_viewer`), short-lived DB lookup (zero held pool connections during streaming), race-free `subscription_queue` registration, historical replay, `Last-Event-ID` reconnection, W3C `id:` framing, keepalive comments, PII masking, and clean termination on `workflow_complete` / `hitl_paused` / `node_error` proving F1 and F19.
   - P11-1: HITL approval queue API and service layer (`backend/app/api/approvals.py`, `backend/app/services/approval_service.py`, `backend/app/schemas/approval.py`, `backend/app/repositories/approval.py`): implemented `GET /api/v1/approvals`, `GET /api/v1/approvals/{id}`, and `POST /api/v1/approvals/{id}/approve`, `/reject`, `/modify` strictly RBAC-gated to `operator`/`admin` (403 for `viewer`/`sdr`), anti-replay 409 Conflict enforcement, exact `Decimal` monetary precision, linked `WorkflowSession` synchronization, and immutable append-only `ExecutionAuditLog` entries with 100% statement coverage on `approvals.py`, `approval_service.py`, and `schemas/approval.py` proving F11, F12, and F20.
+  - P11-2: `hitl_wait` node, idempotent HITL queue persistence, and OCC SSE push (`agents/nodes/hitl_wait.py`, `agents/graph.py`, `backend/app/services/approval_service.py`, `backend/app/api/inbound.py`, `backend/app/core/logging.py`): enhanced `hitl_wait_node` with decoupled `ApprovalPersister` protocol, exact `Decimal` ACV extraction, `HITL_PAUSED` SSE telemetry push containing `hitl_queue_id`, clean resumption handling (`APPROVED`/`MODIFIED`/`REJECTED`), idempotent `ApprovalService.enqueue_from_agent_state`, automatic HITL queue persistence on `interrupt_before=["hitl_wait"]` in `inbound.py`, and UUID-safe `mask_pii()` protection preventing numeric UUIDs from matching `PHONE_REGEX` proving F11.
 - **Validated Locally:**
-  - 415 unit and API integration tests passing across the full offline suite (`pytest tests/`), with 100% statement coverage on `backend/app/api/approvals.py`, `backend/app/services/approval_service.py`, `backend/app/schemas/approval.py`, `backend/app/core/guardrails.py`, and `agents/graph.py`.
-  - Linters clean (`ruff check`, `ruff format --check` across 140 files, `mypy` with 0 issues).
+  - 420 unit and API integration tests passing across the full offline suite (`COVERAGE_CORE=sysmon pytest tests/ --cov=backend/app --cov=agents --cov-fail-under=80`) with **92.61%** combined statement coverage (`approvals.py` 100%, `guardrails.py` 100%, `logging.py` 100%, `graph.py` 100%).
+  - Linters clean (`ruff check`, `ruff format --check` across 141 files, `mypy` with 0 issues).
 - **Needs Credentials:**
   - Live LLM providers (`openai`, `anthropic`, `google`, `azure`, `mistral`, `groq`, `ollama`) need respective API keys for live cloud execution; default `LLM_PROVIDER=fake` runs 100% offline.
 - **Actually Deployed:**
   - None yet (local development phase).
 - **Next Task:**
-  - Phase 11 Task P11-2: `hitl_wait` node: pause graph via interrupt; persist to `hitl_approval_queue`; push WebSocket/SSE event to OCC on branch `feature/agent-node-hitl-wait`.
+  - Phase 11 Task P11-3: `make demo` — canonical scenario end-to-end runner that prints every node stage; validates against expected trace on branch `feature/cli-demo-runner`.

@@ -1,3 +1,4 @@
+
 # NEXORA — Task Tracker
 
 > **The Autonomous Enterprise Operating System**
@@ -168,7 +169,7 @@ Sub-tasks in the same phase that do not share files can be branched and opened i
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
 | P11-1 · `GET /api/v1/approvals` queue listing and `POST /api/v1/approvals/{id}/approve` + `/reject` + `/modify` endpoints; RBAC-gated to `operator`/`admin` | `feature/api-hitl-approvals` | P10-1, P3-1 | F11, F12, F20 | Completed ✅ |
-| P11-2 · `hitl_wait` node: pause graph via interrupt; persist to `hitl_approval_queue`; push WebSocket/SSE event to OCC | `feature/agent-node-hitl-wait` | P10-1 | F11 | Pending ❌ |
+| P11-2 · `hitl_wait` node: pause graph via interrupt; persist to `hitl_approval_queue`; push WebSocket/SSE event to OCC | `feature/agent-node-hitl-wait` | P10-1 | F11 | Completed ✅ |
 | P11-3 · `make demo` — canonical scenario end-to-end runner that prints every node stage; validates against expected trace | `feature/cli-demo-runner` | P11-1, P11-2, P10-4 | N4 | Pending ❌ |
 
 ---
@@ -320,8 +321,8 @@ Every F-requirement and N-requirement from `CLAUDE.md §3` must be covered by at
 | 8 | Memory system | 3 | 3 ✅ (100%) |
 | 9 | Workflow agent nodes | 12 | 12 ✅ (100%) |
 | 10 | LangGraph workflow engine | 4 | 4 ✅ (100%) |
-| 11 | HITL approval API and dispatch | 3 | 1 ⏳ (33%) |
+| 11 | HITL approval API and dispatch | 3 | 2 ⏳ (67%) |
 | 12 | Frontend Operations Control Center | 4 | 0 ❌ (0%) |
 | 13 | Workflow trace, HITL review, and knowledge UI | 4 | 0 ❌ (0%) |
 | 14 | Evaluation, testing, and delivery | 6 | 0 ❌ (0%) |
-| **Total** | | **63** | **47 (74.6%)** |
+| **Total** | | **63** | **48 (76.2%)** |
