@@ -319,3 +319,6 @@
 | TC-BROWSE-FE-002 | `frontend/src/components/ui/StatusBadge.tsx` | Supports all canonical workflow lifecycle statuses and ICP tier badges | PASSED | 2026-12-01 |
 | TC-BROWSE-FE-003 | `frontend/src/app/accounts` | Account browser & contact dossier wire `apiClient.accounts.list`, `get`, and `listContacts` with search/tier filters | PASSED | 2026-12-01 |
 | TC-BROWSE-FE-004 | `frontend/src/app/workflows/page.tsx` | Workflow session list wires `apiClient.workflows.list` with status filter pills, `WorkflowStatusBadge`, and trace links | PASSED | 2026-12-01 |
+| TC-WF-FE-001 | `frontend/src/app/workflows/[id]` | Workflow detail page, `ProspectDossierPanel`, and `DraftPreviewPanel` exist | PASSED | 2026-12-01 |
+| TC-WF-FE-002 | `frontend/src/app/workflows/[id]/page.tsx` | Live 2s status polling (`apiClient.workflows.get`) with terminal-state stop guard and 12-node pipeline bar (F1, F19) | PASSED | 2026-12-01 |
+| TC-WF-FE-003 | `frontend/src/components/workflows` | `ProspectDossierPanel` & `DraftPreviewPanel` render ICP score, tier, Decimal ACV, HITL banner, draft, and grounded citations | PASSED | 2026-12-01 |
