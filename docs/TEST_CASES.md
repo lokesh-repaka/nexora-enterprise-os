@@ -303,3 +303,7 @@
 | TC-DEMO-003 | `scripts.demo` | Custom `BODY` override and `--reject` mode halt outbound dispatch (`email_sent=False`, `workflow_status=REJECTED`) | PASSED | 2026-12-01 |
 | TC-DEMO-004 | `scripts.demo` | `validate_demo_trace` catches missing nodes and violated golden invariants | PASSED | 2026-12-01 |
 | TC-DEMO-005 | `scripts.demo` | `python3 -m scripts.demo --json` CLI returns exit code 0 with structured JSON trace summary | PASSED | 2026-12-01 |
+| TC-FE-001 | `frontend/package.json` | Declares Next.js 15, React 19, TypeScript, Tailwind CSS, port `:3001` dev script, `build`, `lint`, and `type-check` | PASSED | 2026-12-01 |
+| TC-FE-002 | `frontend/src/app` | App Router layout, `AppShell`/`SidebarNav`/`TopHeader`, and primary OCC routes (`/`, `/workflows`, `/approvals`, `/accounts`, `/knowledge`) exist | PASSED | 2026-12-01 |
+| TC-FE-003 | `frontend/tailwind.config.ts` | Tailwind CSS config and `globals.css` define NEXORA OCC design tokens and directives | PASSED | 2026-12-01 |
+| TC-FE-004 | `frontend/src` | Layering & security audit: zero `SUPABASE_SERVICE_ROLE_KEY` or LLM API keys present in frontend source | PASSED | 2026-12-01 |

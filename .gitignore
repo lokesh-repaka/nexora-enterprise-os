@@ -55,3 +55,10 @@ coverage.xml
 *.tfstate
 *.tfstate.*
 .terraform.lock.hcl
+
+# Frontend / Next.js
+node_modules/
+.next/
+out/
+frontend/next-env.d.ts
+frontend/.env*.local
