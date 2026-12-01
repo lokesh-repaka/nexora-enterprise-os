@@ -346,3 +346,6 @@
 | TC-DOC-002 | `backend/Dockerfile` | Enforces 2-stage Python 3.12-slim build (`builder` -> `runtime`), non-root `USER nexora`, `/health` HEALTHCHECK, port 8000, and zero embedded secrets | PASSED | 2026-12-01 |
 | TC-DOC-003 | `frontend/Dockerfile` | Enforces 3-stage Node 22-alpine standalone build (`deps` -> `builder` -> `runner`), non-root `USER nextjs`, HEALTHCHECK, port 3001, and `output: "standalone"` | PASSED | 2026-12-01 |
 | TC-DOC-004 | `.dockerignore` | Root and frontend `.dockerignore` exclude `.git`, `.env`, `.venv`, caches, `node_modules`, and `.terraform` state | PASSED | 2026-12-01 |
+| TC-CMP-001 | `docker-compose.yml` | Valid Compose v2 YAML declaring `postgres`, `redis`, `backend`, and `frontend` services | PASSED | 2026-12-01 |
+| TC-CMP-002 | `docker-compose.yml` | Wires `pgvector/pgvector:pg16` + `schema.sql`, `redis:7-alpine`, FastAPI `:8000`, Next.js `:3001`, `service_healthy` dependencies, persistent volumes, and `nexora_net` | PASSED | 2026-12-01 |
+| TC-CMP-003 | `docker-compose.yml` | Zero hardcoded live API keys or service-role secrets in Compose definition | PASSED | 2026-12-01 |
