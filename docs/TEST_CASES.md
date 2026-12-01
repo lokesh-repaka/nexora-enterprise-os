@@ -315,3 +315,7 @@
 | TC-AUTH-FE-002 | `frontend/src/components/auth/RoleGuard.tsx` | Proves F20: `canApproveHitl` permits only `operator`/`admin` and disables `ApproveActionButton` for `viewer`/`sdr` | PASSED | 2026-12-01 |
 | TC-AUTH-FE-003 | `frontend/src/lib/auth/AuthContext.tsx` | Wires `apiClient.setTokenGetter`, `sessionStorage` JWT lifecycle, `/auth/me` hydration, and `/auth/refresh` rotation | PASSED | 2026-12-01 |
 | TC-AUTH-FE-004 | `frontend/src/app/layout.tsx` | RootLayout wraps in `AuthProvider`, `TopHeader` displays RBAC role pill & auth actions, `/login` provides persona quick-fill | PASSED | 2026-12-01 |
+| TC-BROWSE-FE-001 | `frontend/src/app` | `StatusBadge.tsx`, `/accounts`, `/accounts/[id]`, and `/workflows` browse views exist | PASSED | 2026-12-01 |
+| TC-BROWSE-FE-002 | `frontend/src/components/ui/StatusBadge.tsx` | Supports all canonical workflow lifecycle statuses and ICP tier badges | PASSED | 2026-12-01 |
+| TC-BROWSE-FE-003 | `frontend/src/app/accounts` | Account browser & contact dossier wire `apiClient.accounts.list`, `get`, and `listContacts` with search/tier filters | PASSED | 2026-12-01 |
+| TC-BROWSE-FE-004 | `frontend/src/app/workflows/page.tsx` | Workflow session list wires `apiClient.workflows.list` with status filter pills, `WorkflowStatusBadge`, and trace links | PASSED | 2026-12-01 |
