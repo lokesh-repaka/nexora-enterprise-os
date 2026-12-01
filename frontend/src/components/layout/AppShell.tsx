@@ -1,8 +1,17 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { SidebarNav } from "./SidebarNav";
 import { TopHeader } from "./TopHeader";
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+
+  if (pathname === "/login") {
+    return <>{children}</>;
+  }
+
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-nexora-bg text-nexora-text">
       <SidebarNav />
