@@ -19,6 +19,7 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { WorkflowStatusBadge } from "@/components/ui/StatusBadge";
 import { ProspectDossierPanel } from "@/components/workflows/ProspectDossierPanel";
 import { DraftPreviewPanel } from "@/components/workflows/DraftPreviewPanel";
+import { EventTimeline } from "@/components/workflows/EventTimeline";
 
 const POLL_INTERVAL_MS = 2000;
 
@@ -188,6 +189,9 @@ export default function WorkflowDetailPage() {
             <ProspectDossierPanel workflow={workflow} />
             <DraftPreviewPanel workflow={workflow} />
           </div>
+
+          {/* Live SSE Event Tracer & Timing Bars (F19) */}
+          <EventTimeline workflowId={workflow.id} />
         </>
       ) : null}
     </div>
